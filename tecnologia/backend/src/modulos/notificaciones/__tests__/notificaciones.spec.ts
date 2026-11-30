@@ -21,4 +21,18 @@ describe('Notificaciones · Observer (RF13)', () => {
     await listener.alCambiarEtapa({ expedienteId: 1, numero: 'EXP-2026-00001', postulanteId: 10, etapaAnterior: 'PAGO', etapaNueva: 'CITA' });
     expect(avisos.guardar).toHaveBeenCalledWith(expect.objectContaining({ enviadoPorCorreo: false, texto: expect.stringContaining('elegir cita') }));
   });
+
+  it('avisa el número de la licencia registrada para su carga en el SNC (RF24)', async () => {
+    const { servicio, listener } = crear(true);
+    await listener.alRegistrarLicencia({ expedienteId: 1, numeroExpediente: 'EXP-2026-00001', postulanteId: 10, numeroLicencia: 'Q45892014' });
+    expect(servicio.enviar).toHaveBeenCalledWith(expect.objectContaining({ asunto: 'Tu licencia Q45892014 fue registrada', texto: expect.stringContaining('SNC') }));
+  });
+
+  it('avisa que el gestor respondió y acorta las preguntas largas (RF15)', async () => {
+    const { avisos, listener } = crear(true);
+    await listener.alResponderConsulta({ consultaId: 3, postulanteId: 10, pregunta: '¿Dónde pago?' } as never);
+    expect(avisos.guardar).toHaveBeenLastCalledWith(expect.objectContaining({ asunto: 'El gestor respondió tu consulta', texto: expect.stringContaining('«¿Dónde pago?»') }));
+    await listener.alResponderConsulta({ consultaId: 4, postulanteId: 10, pregunta: 'a'.repeat(120) } as never);
+    expect(avisos.guardar).toHaveBeenLastCalledWith(expect.objectContaining({ texto: expect.stringContaining(`«${'a'.repeat(77)}...»`) }));
+  });
 });

@@ -118,7 +118,7 @@ const secciones = especificaciones.map((sdd) => {
   return [`## [${sdd.titulo}](${sdd.archivo})`, '', '| Criterio | Escenario y resultado esperado | Regla o endpoint | Pruebas | Resultado |', '|---|---|---|---|---|', ...filas, ''].join('\n');
 });
 
-const fecha = new Date().toISOString().slice(0, 10);
+const fecha = new Date().toLocaleDateString('sv-SE'); // fecha local (AAAA-MM-DD)
 const md = [
   '# Matriz de trazabilidad de las especificaciones SDD',
   '',

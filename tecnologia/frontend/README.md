@@ -20,6 +20,7 @@ src/
 ├── sesion/       sesión y redirección por rol
 ├── componentes/  diseño base, tabla de expedientes y hooks de datos
 └── paginas/      publico · postulante · gestor · evaluador · supervisor · admin · compartido
+src/**/__tests__/ pruebas unitarias con Vitest
 e2e/              pruebas de punta a punta con Playwright
 ```
 
@@ -34,6 +35,15 @@ npm run dev               # http://localhost:5173
 ```
 
 Cuentas de demostración (clave `demo123`): `45892014` (postulante), `gestor`, `evaluador`, `supervisor`, `admin`.
+
+## Pruebas unitarias
+
+Cliente de la API, sesión, componentes compartidos, cambio de categoría, solicitud en PDF e inicio de sesión. No necesitan la API.
+
+```bash
+npm test                           # Vitest
+npm run test:cov                   # con cobertura en cobertura/index.html
+```
 
 ## Pruebas E2E
 

@@ -50,9 +50,10 @@ Cada operación declara con `@Contrato` su respuesta exitosa y los errores que p
 
 | Comando | Qué ejecuta |
 |---|---|
-| `npm test` | Pruebas unitarias de dominio, casos de uso, formato de errores y reglas del contrato (Jest) |
+| `npm test` | Pruebas unitarias (Jest): dominio, casos de uso, controladores, adaptadores externos, seguridad, formato de errores y reglas del contrato |
 | `npm run test:cov` | Las mismas, con reporte de cobertura en `coverage/index.html` |
 | `npm run test:e2e` | Pruebas de la API con PostgreSQL real (Jest + Supertest), base `licencias_test` |
+| `npm run test:e2e:cov` | Las mismas, con la cobertura de los repositorios TypeORM en `coverage-api/` |
 | `npm run arquitectura` | Reglas de Clean Architecture y del monolito modular (dependency-cruiser) |
 
 La colección de Postman está en [`tecnologia/pruebas-calidad/postman`](../pruebas-calidad/postman/README.md). GitHub Actions ejecuta todo en cada push (`.github/workflows/ci.yml`).

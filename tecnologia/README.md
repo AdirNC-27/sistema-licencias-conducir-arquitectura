@@ -24,7 +24,8 @@ Stack tecnológico definido para implementar el Sistema de Licencias de Conducir
 
 | Herramienta | Qué prueba | Escenario |
 |---|---|---|
-| Jest | Reglas de negocio del dominio y casos de uso, con reporte de cobertura | EQ-06, EQ-09 |
+| Jest | Reglas de negocio, casos de uso, controladores, adaptadores externos y seguridad, con reporte de cobertura | EQ-06, EQ-09 |
+| Vitest + Testing Library | Cliente de la API, sesión y componentes del portal, con reporte de cobertura | EQ-06 |
 | Jest + Supertest | Endpoints de la API, roles y auditoría | EQ-01, EQ-07, EQ-09 |
 | dependency-cruiser | Que el dominio no dependa de NestJS ni de la infraestructura | EQ-06 |
 | Playwright | Trámite completo en el navegador con los 5 roles, control de acceso y vista móvil | EQ-02, EQ-05 |
@@ -51,7 +52,7 @@ tecnologia/
 │   ├── src/paginas/          # pantallas por rol: postulante, gestor, evaluador, supervisor, admin
 │   └── e2e/                  # pruebas E2E y de accesibilidad (Playwright + axe-core)
 ├── pruebas-calidad/k6/       # pruebas de carga hasta 2,000 usuarios
-├── pruebas-calidad/postman/  # colección de Postman: 145 solicitudes con validación del contrato
+├── pruebas-calidad/postman/  # colección de Postman: 151 solicitudes con validación del contrato
 ├── pruebas-calidad/promptfoo/ # EQ-08: 30 preguntas al asistente con IA
 ├── postgres/init.sql         # base de pruebas y pg_stat_statements
 ├── postgres/analisis/        # volumen, EXPLAIN ANALYZE y prueba de concurrencia

@@ -18,6 +18,7 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json --runInBand",
+    "test:e2e:cov": "jest --config ./test/jest-e2e.json --runInBand --rootDir . --coverage --collectCoverageFrom=\"src/**/*.typeorm.ts\" --collectCoverageFrom=\"src/**/*.sql.ts\" --coverageDirectory=coverage-api",
     "migracion:generar": "typeorm-ts-node-commonjs migration:generate -d src/configuracion/data-source.ts",
     "migracion:ejecutar": "typeorm-ts-node-commonjs migration:run -d src/configuracion/data-source.ts",
     "arquitectura": "depcruise src --config .dependency-cruiser.cjs",
@@ -42,7 +43,7 @@
     "class-transformer": "^0.5.1",
     "class-validator": "^0.15.1",
     "dotenv": "^18.0.10",
-    "nodemailer": "^6.10.1",
+    "nodemailer": "10.5.0",
     "passport": "^0.7.0",
     "passport-jwt": "^4.0.1",
     "pg": "^8.23.1",
@@ -92,9 +93,17 @@
       "^.+\\.(t|j)s$": "ts-jest"
     },
     "collectCoverageFrom": [
-      "modulos/**/dominio/**/*.ts",
-      "modulos/**/aplicacion/**/*.ts",
-      "compartido/dominio/**/*.ts"
+      "**/*.ts",
+      "!main.ts",
+      "!migraciones/**",
+      "!**/__tests__/**",
+      "!test-utils/**",
+      "!**/*.module.ts",
+      "!**/*.orm-entity.ts",
+      "!**/*.typeorm.ts",
+      "!**/*.sql.ts",
+      "!**/presentacion/respuestas.ts",
+      "!configuracion/data-source.ts"
     ],
     "coverageDirectory": "../coverage",
     "testEnvironment": "node",

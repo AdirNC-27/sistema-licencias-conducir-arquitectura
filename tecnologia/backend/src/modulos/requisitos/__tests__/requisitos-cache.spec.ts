@@ -1,5 +1,6 @@
 import { Categoria, TipoTramite } from '../../../compartido/dominio/categoria';
-import { RepositorioRequisitosCacheado, TTL_REQUISITOS_MS } from '../infraestructura/repositorios';
+import { RepositorioRequisitosCacheado, RepositorioRequisitosTypeOrm, TTL_REQUISITOS_MS } from '../infraestructura/repositorios';
+import { IsNull } from 'typeorm';
 
 /** SDD-03 CA2 · patrón Decorator (ADR-009): la segunda consulta se responde desde la memoria. */
 describe('Requisitos con caché (RF22, EQ-03)', () => {
@@ -28,5 +29,17 @@ describe('Requisitos con caché (RF22, EQ-03)', () => {
     await repositorio.listar(TipoTramite.EMISION, Categoria.II_B);
     await repositorio.listar(TipoTramite.EMISION, Categoria.II_C);
     expect(real.listar).toHaveBeenCalledTimes(2);
+  });
+
+  it('el repositorio trae los requisitos de la categoría y los comunes a ambas, en orden', async () => {
+    const orm = { find: jest.fn(async () => []) };
+    await new RepositorioRequisitosTypeOrm(orm as never).listar(TipoTramite.EMISION, Categoria.II_B);
+    expect(orm.find).toHaveBeenCalledWith({
+      where: [
+        { tipoTramite: TipoTramite.EMISION, categoria: Categoria.II_B },
+        { tipoTramite: TipoTramite.EMISION, categoria: IsNull() },
+      ],
+      order: { orden: 'ASC' },
+    });
   });
 });

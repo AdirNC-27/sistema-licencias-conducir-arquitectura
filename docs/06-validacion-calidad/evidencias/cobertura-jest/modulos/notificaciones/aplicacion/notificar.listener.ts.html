@@ -23,30 +23,30 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">86.95% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>20/23</span>
+                <span class='fraction'>23/23</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">50% </span>
+                <span class="strong">83.33% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>3/6</span>
+                <span class='fraction'>5/6</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">66.66% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Functions</span>
-                <span class='fraction'>4/6</span>
+                <span class='fraction'>6/6</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">85.71% </span>
+                <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>18/21</span>
+                <span class='fraction'>21/21</span>
             </div>
         
             
@@ -122,9 +122,9 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
+<span class="cline-any cline-yes">4x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -145,20 +145,20 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-yes">1x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-no">&nbsp;</span>
-<span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
+<span class="cline-any cline-yes">5x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { Inject, Injectable } from '@nestjs/common';
@@ -193,15 +193,15 @@ export class NotificarListener {
 &nbsp;
   /** RF24: el número de la licencia registrada para su carga en el SNC. */
   @OnEvent(EVENTOS.LICENCIA_REGISTRADA, { async: true, promisify: true })
-  async <span class="fstat-no" title="function not covered" >alRegistrarLicencia(</span>e: LicenciaRegistrada): Promise&lt;void&gt; {
-<span class="cstat-no" title="statement not covered" >    await this.avisar(e.postulanteId, `Tu licencia ${e.numeroLicencia} fue registrada`, `La licencia del trámite ${e.numeroExpediente} quedó registrada con el número ${e.numeroLicencia} para su carga en el SNC del MTC.`);</span>
+  async alRegistrarLicencia(e: LicenciaRegistrada): Promise&lt;void&gt; {
+    await this.avisar(e.postulanteId, `Tu licencia ${e.numeroLicencia} fue registrada`, `La licencia del trámite ${e.numeroExpediente} quedó registrada con el número ${e.numeroLicencia} para su carga en el SNC del MTC.`);
   }
 &nbsp;
   /** RF15: el gestor respondió una consulta que el asistente le derivó. */
   @OnEvent(EVENTOS.CONSULTA_RESPONDIDA, { async: true, promisify: true })
-  async <span class="fstat-no" title="function not covered" >alResponderConsulta(</span>e: ConsultaRespondida): Promise&lt;void&gt; {
-    const pregunta = <span class="cstat-no" title="statement not covered" >e.pregunta.length &gt; 80 ? `${e.pregunta.slice(0, 77)}...` : e.pregunta;</span>
-<span class="cstat-no" title="statement not covered" >    await this.avisar(e.postulanteId, 'El gestor respondió tu consulta', `El gestor de trámites respondió tu consulta «${pregunta}». Puedes leer la respuesta en el asistente.`);</span>
+  async alResponderConsulta(e: ConsultaRespondida): Promise&lt;void&gt; {
+    const pregunta = e.pregunta.length &gt; 80 ? `${e.pregunta.slice(0, 77)}...` : e.pregunta;
+    await this.avisar(e.postulanteId, 'El gestor respondió tu consulta', `El gestor de trámites respondió tu consulta «${pregunta}». Puedes leer la respuesta en el asistente.`);
   }
 &nbsp;
   private async avisar(postulanteId: number, asunto: string, texto: string): Promise&lt;void&gt; {
@@ -217,7 +217,7 @@ export class NotificarListener {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-26T15:06:05.954Z
+                at 2026-11-30T02:43:18.546Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

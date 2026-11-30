@@ -4,11 +4,11 @@
 
 | Dato | Valor |
 |---|---|
-| Commit evaluado | `bf1b230 + rama cambio-categoria-guia-requisitos` |
-| Fecha de ejecución | 2026-11-26 |
+| Commit evaluado | `ecc8d87 + cierre-sprint2` |
+| Fecha de ejecución | 2026-11-29 |
 | Criterios de aceptación | 66 en 13 especificaciones |
 | Criterios con al menos una prueba ejecutada que pasa | **65 de 66** |
-| Pruebas unitarias (Jest) | 194 de 194 pasan |
+| Pruebas unitarias (Jest) | 261 de 261 pasan |
 | Pruebas de la API con PostgreSQL (Jest + Supertest) | 44 de 44 pasan |
 | Pruebas del portal (Playwright) | 21 de 21 pasan |
 

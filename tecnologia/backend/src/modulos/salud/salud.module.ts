@@ -5,7 +5,7 @@ import { Publico } from '../../compartido/seguridad/decoradores';
 
 @ApiTags('Salud')
 @Controller('health')
-class SaludController {
+export class SaludController {
   constructor(
     private readonly salud: HealthCheckService,
     private readonly bd: TypeOrmHealthIndicator,

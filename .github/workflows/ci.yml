@@ -56,14 +56,16 @@ jobs:
         run: npm run contrato:verificar
       - name: Pruebas unitarias con cobertura (Jest)
         run: npm run test:cov
-      - name: Pruebas de la API con PostgreSQL (Jest + Supertest)
-        run: npm run test:e2e
-      - name: Guardar el reporte de cobertura
+      - name: Pruebas de la API con PostgreSQL (Jest + Supertest) y cobertura de los repositorios
+        run: npm run test:e2e:cov
+      - name: Guardar los reportes de cobertura
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cobertura-jest
-          path: tecnologia/backend/coverage
+          path: |
+            tecnologia/backend/coverage
+            tecnologia/backend/coverage-api
 
   postman:
     name: Contrato y Postman (Newman)
@@ -96,7 +98,7 @@ jobs:
         run: |
           node dist/main.js > api.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:3000/api/health && exit 0; sleep 1; done; cat api.log; exit 1
-      - name: Colección de Postman con Newman (138 solicitudes, validación del contrato)
+      - name: Colección de Postman con Newman (151 solicitudes, validación del contrato)
         working-directory: tecnologia/pruebas-calidad/postman
         run: |
           npm install -g newman@6 newman-reporter-htmlextra@1

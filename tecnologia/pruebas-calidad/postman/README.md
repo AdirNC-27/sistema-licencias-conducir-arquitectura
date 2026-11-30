@@ -8,7 +8,7 @@ Colección de pruebas funcionales y de contrato de la API. Recorre el trámite c
 
 | Archivo | Contenido |
 |---|---|
-| `licencias-clase-b.postman_collection.json` | 145 solicitudes en 11 carpetas |
+| `licencias-clase-b.postman_collection.json` | 151 solicitudes en 11 carpetas |
 | `local.postman_environment.json` | Variable `baseUrl` = `http://localhost:3000/api` |
 | `archivos/` | PDF de prueba y un `.txt` para el caso de formato no permitido |
 | `generar-coleccion.mjs` | Genera la colección a partir del contrato OpenAPI |
