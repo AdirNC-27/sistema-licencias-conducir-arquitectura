@@ -1,5 +1,5 @@
-# Integración continua del portal: compila, revisa el código y recorre el trámite completo
-# en un navegador real contra la API y PostgreSQL (pruebas E2E con Playwright).
+# Integración continua del portal: compila, revisa el código, ejecuta las pruebas unitarias (Vitest)
+# y recorre el trámite completo en un navegador real contra la API y PostgreSQL (pruebas E2E con Playwright).
 name: CI · Portal web
 
 on:
@@ -52,6 +52,9 @@ jobs:
       - name: Portal · instalar, revisar y compilar
         working-directory: tecnologia/frontend
         run: npm ci && npm run lint && npm run build
+      - name: Portal · pruebas unitarias con cobertura (Vitest)
+        working-directory: tecnologia/frontend
+        run: npm run test:cov
         env:
           VITE_API_URL: http://localhost:3000/api
       - name: Portal · iniciar
@@ -70,6 +73,12 @@ jobs:
         with:
           name: reporte-e2e
           path: tecnologia/frontend/reporte-e2e
+      - name: Guardar la cobertura de Vitest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-portal
+          path: tecnologia/frontend/cobertura
 
   imagen:
     name: Imagen Docker del portal

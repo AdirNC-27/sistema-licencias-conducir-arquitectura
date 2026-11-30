@@ -1,0 +1,10 @@
+{
+  "name": "lighthouse-portal",
+  "private": true,
+  "type": "module",
+  "description": "EQ-03 y EQ-05: Lighthouse sobre el portal con sesión iniciada",
+  "dependencies": {
+    "lighthouse": "12.6.1",
+    "puppeteer-core": "24.10.0"
+  }
+}

@@ -6,7 +6,7 @@ Resultados de las pruebas basadas en los escenarios de `08-escenarios-atributos-
 
 ## Resumen
 
-**Origen del resultado:** *Medido 26/11* = ejecutado sobre el código actual (commit `60affa8` y esta rama); *Registro* = medición anterior guardada en `evidencias/`, con su fecha; *Pendiente* = falta la medición y se indica qué evidencia se necesita. La corrida de GitHub Actions del commit `60affa8` está [aquí](#corrida-de-github-actions).
+**Origen del resultado:** *Medido 26/11* o *Medido 29/11* = ejecutado sobre el código de esa fecha (la última revisión, del 29/11, es la rama `cierre-sprint2`); *Registro* = medición anterior guardada en `evidencias/`, con su fecha; *Pendiente* = falta la medición y se indica qué evidencia se necesita. La corrida de GitHub Actions del commit `60affa8` está [aquí](#corrida-de-github-actions).
 
 | Escenario | Herramienta | Medida comprometida | Resultado | Estado | Origen | Módulos donde se aplicó |
 |---|---|---|---|---|---|---|
@@ -15,38 +15,40 @@ Resultados de las pruebas basadas en los escenarios de `08-escenarios-atributos-
 | EQ-03 Rendimiento | k6 (perfil completo de 9 min) | p95 ≤ 1 s hasta 1,000 usuarios; con 2,000, p95 ≤ 3 s y errores < 1 % | **Hasta 1,000:** p95 ≤ 9.0 ms. **2,000 sostenidos 2 min:** p95 = 108.6 ms, 985 peticiones/s, 0 % de errores. 295,747 peticiones con 200 cuentas y 30,000 expedientes ([detalle](evidencias/k6/README.md)) | Cumple | Medido 26/11 | `requisitos`, `expedientes` (detalle y bandeja del gestor), `identidad` (login) |
 | EQ-03 Caché | k6 (200 usuarios, 30 s) | Con caché, al menos 50 % más rápido | p95 de 167.6 ms a 81.7 ms (51 % menos); de 1,695 a 4,366 peticiones/s | Cumple | Registro 19/11 | `requisitos` |
 | EQ-03 Volumen | k6 + `EXPLAIN ANALYZE` | p95 ≤ 1 s con 1,000 usuarios y 30,000 expedientes | p95 = 11.3 ms, 0 % de errores; 2 índices nuevos ([análisis](analisis-base-de-datos.md)). Confirmado el 26/11 en la carga de 9 min: p95 ≤ 9.0 ms hasta 1,000 usuarios | Cumple | Registro 19/11 y medido 26/11 | `expedientes` (bandeja) y base de datos |
-| EQ-03 Portal | Lighthouse | Rendimiento ≥ 80 | 99 (antes 55: se quitó una fuente de íconos de 4.5 MB) | Cumple | Registro 19/11 | Portal (frontend) |
+| EQ-03 Portal | Lighthouse 12 (modo móvil) | Rendimiento ≥ 80 | **95 a 100** en 4 pantallas, con sesión iniciada: inicio de sesión 95, inicio del postulante 100, bandeja del gestor 97 y panel del supervisor 100 ([reportes](evidencias/lighthouse/)). En la primera medición (19/11) el portal tenía 55 por una fuente de íconos de 4.5 MB | Cumple | Medido 29/11, después del rediseño de pantallas | Portal (frontend) |
 | EQ-04 Disponibilidad | pg_dump, Terminus, UptimeRobot | Restauración ≤ 30 min; reinicio ≤ 2 min; 99 % en horario durante 2 semanas | **Restauración: 2.3 s** con 30,000 expedientes, 17 de 17 tablas iguales y la API funcionando sobre la copia. Reinicio automático y `/api/health` configurados; falta medirlos en el servidor ([evidencia y alcance](evidencias/eq04-disponibilidad/README.md)) | Parcial: restauración cumple; monitoreo y reinicio en Sprint 3 | Medido 26/11 · Pendiente | `salud` (`/api/health`) y base de datos (las 17 tablas) |
-| EQ-05 Accesibilidad | Lighthouse y axe-core | ≥ 90 | Lighthouse 100; axe sin fallas graves WCAG 2.1 AA en 22 pantallas (incluye el chat de Lucía abierto) | Cumple | Lighthouse: registro 19/11 · axe: medido 26/11 | Portal: pantallas de los 5 actores y chat de Lucía |
+| EQ-05 Accesibilidad | Lighthouse y axe-core | ≥ 90 | **Lighthouse 100** en las 4 pantallas (se corrigió un título gris con contraste 4.47:1 en la bandeja del gestor); axe sin fallas graves WCAG 2.1 AA en 22 pantallas (incluye el chat de Lucía abierto) | Cumple | Medido 29/11 | Portal: pantallas de los 5 actores y chat de Lucía |
 | EQ-05 Usabilidad | Prueba con 5 usuarios y SUS | 4 de 5 sin ayuda en ≤ 10 min; SUS ≥ 68 | Material listo: [guía](prueba-usabilidad.md), hoja para imprimir, plantillas y cálculo automático del SUS y de la meta | Sprint 3 (con el sistema desplegado) | Pendiente: 5 participantes | Portal: postulante y gestor |
-| EQ-06 Mantenibilidad | dependency-cruiser, Jest y `git diff --stat` | Reglas al 100 %; cobertura ≥ 80 %; cambiar un adaptador toca ≤ 2 archivos | 0 violaciones en 153 módulos; cobertura de líneas 99.7 %; **proveedor de correo Brevo agregado tocando 2 archivos de código**, sin cambios en dominio ni aplicación, y todas las pruebas de API con cada proveedor ([evidencia](evidencias/eq06-cambio-de-adaptador/README.md)) | Cumple | Medido 26/11 | Los 12 módulos (reglas y cobertura); `notificaciones` (adaptador Brevo) |
+| EQ-06 Mantenibilidad | dependency-cruiser, Jest y `git diff --stat` | Reglas al 100 %; cobertura ≥ 80 %; cambiar un adaptador toca ≤ 2 archivos | 0 violaciones en 153 módulos; **cobertura de todo el backend** (dominio, aplicación, controladores, adaptadores y seguridad): 99.7 % de líneas con 261 pruebas unitarias; repositorios con PostgreSQL: 96.6 % con las 44 pruebas de API; portal: 98.9 % con 36 pruebas de Vitest; **proveedor de correo Brevo agregado tocando 2 archivos de código**, sin cambios en dominio ni aplicación, y todas las pruebas de API con cada proveedor ([evidencia](evidencias/eq06-cambio-de-adaptador/README.md)) | Cumple | Medido 29/11 | Los 12 módulos y el portal (reglas y cobertura); `notificaciones` (adaptador Brevo) |
 | EQ-07 Trazabilidad | Jest + Supertest | 17 de 17 operaciones auditadas | 17 de 17, con usuario, fecha, valor anterior y nuevo (incluye el cambio de categoría con su motivo) | Cumple | Medido 26/11 | `auditoria`, con operaciones de `documentos`, `pagos`, `evaluaciones`, `expedientes`, `revision`, `asistente` e `identidad` |
 | EQ-08 IA | promptfoo | ≥ 90 % correctas; 100 % derivadas; 0 acciones | **Con Gemini (26/11):** 20 de 20 correctas y 10 de 10 derivadas (30 de 30). Sin clave: también 30 de 30 con el texto aprobado. 0 acciones: la auditoría no cambia tras un pedido de acción (Jest + Supertest) | Cumple | Registro 26/11 ([salida](evidencias/promptfoo/eq08-ejecucion.txt)) | `asistente` (Lucía) |
 | EQ-09 Integridad | Jest + Supertest y Postman | 100 % de modificaciones a un validado con 409 | Corrección y segunda validación con 409 en ambas herramientas; el resultado no cambia | Cumple | Medido 26/11 | `evaluaciones` y `revision` |
 | Contrato de la API | Postman + Newman y Jest | Cada respuesta cumple el contrato OpenAPI | 151 solicitudes y 528 aserciones sin fallas; 41 rutas y 49 operaciones (48 de negocio más `/health`); la tabla de la [guía](../07-contrato-api/README.md#operaciones) se genera desde el contrato y la CI verifica que coincidan | Cumple | Medido 26/11 (CI) | Los 12 módulos (41 rutas) |
-| Trazabilidad SDD | Jest y Playwright | Cada criterio de aceptación con una prueba | 65 de 66 criterios con una prueba ejecutada que pasa; 1 respaldado por la medición de k6 ([matriz](../05-especificaciones-sdd/matriz-trazabilidad.md)) | Cumple | Medido 26/11 | Los 12 módulos (13 especificaciones) |
+| Trazabilidad SDD | Jest y Playwright | Cada criterio de aceptación con una prueba | 65 de 66 criterios con una prueba ejecutada que pasa; 1 respaldado por la medición de k6 ([matriz](../05-especificaciones-sdd/matriz-trazabilidad.md)) | Cumple | Medido 29/11 | Los 12 módulos (13 especificaciones) |
 
 ## Corrida de GitHub Actions
 
-Commit `60affa8` en `main` (26/11/2026), todas las tareas en verde:
+Cada push y cada pull request ejecutan los dos flujos. Las corridas de `main` están en [CI · Backend](https://github.com/AdirNC-27/sistema-licencias-conducir-arquitectura/actions/workflows/ci.yml?query=branch%3Amain) y [CI · Portal web](https://github.com/AdirNC-27/sistema-licencias-conducir-arquitectura/actions/workflows/ci-frontend.yml?query=branch%3Amain).
 
-| Flujo | Tareas | Resultado | Artefactos |
+| Flujo | Tareas | Resultado esperado (verificado el 29/11 con los mismos comandos) | Artefactos |
 |---|---|---|---|
-| [CI · Backend](https://github.com/AdirNC-27/sistema-licencias-conducir-arquitectura/actions/runs/45872448984) | Arquitectura, Jest y contrato · Contrato y Postman (Newman) · Imagen Docker de la API · Publicar la imagen en GHCR | 0 violaciones (153 módulos) · 192 unitarias · 39 de API · cobertura de líneas 99.73 % · Newman 145 solicitudes y 506 aserciones | `cobertura-jest`, `reporte-newman` |
-| [CI · Portal web](https://github.com/AdirNC-27/sistema-licencias-conducir-arquitectura/actions/runs/45872449309) | e2e · Imagen Docker del portal | 21 pruebas de Playwright | `reporte-e2e` |
+| CI · Backend | Arquitectura, Jest y contrato · Contrato y Postman (Newman) · Imagen Docker de la API · Publicar la imagen en GHCR | 0 violaciones (153 módulos) · 261 unitarias con 99.7 % de líneas · 44 de API con 96.6 % de los repositorios · Newman 151 solicitudes y 528 aserciones | `cobertura-jest` (unitarias y API), `reporte-newman` |
+| CI · Portal web | e2e · Imagen Docker del portal | 36 pruebas unitarias de Vitest con 98.9 % de líneas · 21 pruebas de Playwright | `cobertura-portal`, `reporte-e2e` |
 
-Los artefactos se descargan desde cada corrida y se conservan hasta el 24/02/2027. Esta rama agrega 4 pruebas de API (matriz de roles y escritura ajena): su corrida aparece en el pull request.
+Corrida anterior de referencia: commit `60affa8` (26/11), [backend](https://github.com/AdirNC-27/sistema-licencias-conducir-arquitectura/actions/runs/45872448984) y [portal](https://github.com/AdirNC-27/sistema-licencias-conducir-arquitectura/actions/runs/45872449309), todas las tareas en verde.
 
 ## Evidencias guardadas (laptop del entorno de prueba)
 
 | Archivo | Contenido |
 |---|---|
-| [`evidencias/01-pruebas-unitarias-jest.txt`](evidencias/01-pruebas-unitarias-jest.txt) | Pruebas unitarias aprobadas y la tabla de cobertura por archivo |
-| [`evidencias/02-pruebas-api-jest-supertest.txt`](evidencias/02-pruebas-api-jest-supertest.txt) | Pruebas de la API con PostgreSQL: flujo completo, 401/403, 409, auditoría, pendientes y Lucía |
+| [`evidencias/01-pruebas-unitarias-jest.txt`](evidencias/01-pruebas-unitarias-jest.txt) | Backend: 261 pruebas unitarias aprobadas y la tabla de cobertura por archivo |
+| [`evidencias/02-pruebas-api-jest-supertest.txt`](evidencias/02-pruebas-api-jest-supertest.txt) | Pruebas de la API con PostgreSQL: flujo completo, 401/403, 409, auditoría, pendientes, Lucía y la cobertura de los repositorios |
+| [`evidencias/04-pruebas-unitarias-portal-vitest.txt`](evidencias/04-pruebas-unitarias-portal-vitest.txt) | Portal: 36 pruebas unitarias de Vitest y su cobertura |
 | [`evidencias/03-reglas-arquitectura.txt`](evidencias/03-reglas-arquitectura.txt) | dependency-cruiser: violaciones encontradas por módulo |
 | [`evidencias/cobertura-jest/index.html`](evidencias/cobertura-jest/index.html) | Reporte de cobertura navegable (abrir en el navegador) |
 | [`evidencias/base-de-datos/`](evidencias/base-de-datos/) | Planes de ejecución antes y después de los índices, prueba de concurrencia y `pg_stat_statements` durante la carga |
-| [`evidencias/postman/newman-ejecucion.txt`](evidencias/postman/newman-ejecucion.txt) | Salida completa de Newman: 145 solicitudes, 506 aserciones |
+| [`evidencias/postman/newman-ejecucion.txt`](evidencias/postman/newman-ejecucion.txt) | Salida completa de Newman: 151 solicitudes, 528 aserciones |
+| [`evidencias/lighthouse/`](evidencias/lighthouse/) | Lighthouse del 29/11: un reporte HTML por pantalla y `resumen.json` |
 | [`evidencias/promptfoo/eq08-ejecucion.txt`](evidencias/promptfoo/eq08-ejecucion.txt) | promptfoo: las 30 preguntas de EQ-08 con la respuesta y su origen |
 | [`evidencias/k6/`](evidencias/k6/) | k6 con el perfil completo de 9 minutos (EQ-03): salida completa, resumen JSON y resultados por etapa y por consulta |
 | [`evidencias/trazabilidad/`](evidencias/trazabilidad/) | Reportes JSON de Jest y Playwright con los que se genera la [matriz de trazabilidad SDD](../05-especificaciones-sdd/matriz-trazabilidad.md) |
@@ -83,7 +85,11 @@ Los artefactos se descargan desde cada corrida y se conservan hasta el 24/02/202
 
 ![Newman](evidencias/capturas/08-postman-newman-eq02.png)
 
-**Lighthouse del portal**
+**Pruebas unitarias del portal (Vitest)**
+
+![Pruebas unitarias del portal con Vitest](evidencias/capturas/09-pruebas-unitarias-portal-vitest.png)
+
+**Lighthouse del portal** (primera medición, 19/11; la del 29/11 está en [`evidencias/lighthouse/`](evidencias/lighthouse/))
 
 ![Lighthouse](evidencias/capturas/07-lighthouse-portal.png)
 
@@ -95,25 +101,26 @@ Los artefactos se descargan desde cada corrida y se conservan hasta el 24/02/202
 
 | Tipo | Cantidad | Comando |
 |---|---|---|
-| Unitarias (dominio, casos de uso, adaptadores de IA y de correo, caché, Lucía, pendientes, formato de errores y contrato) | 194 | `npm run test:cov` (backend) |
-| De API con PostgreSQL real (incluye la matriz rol × operación) | 44 | `npm run test:e2e` (backend) |
+| Unitarias del backend (dominio, casos de uso, controladores, adaptadores de API Perú, IA y correo, seguridad JWT y roles, auditoría, caché, Lucía, pendientes, formato de errores y contrato) | 261 | `npm run test:cov` (backend) |
+| De API con PostgreSQL real (incluye la matriz rol × operación y cubre los repositorios) | 44 | `npm run test:e2e:cov` (backend) |
+| Unitarias del portal (cliente de la API, sesión, componentes, cambio de categoría, solicitud en PDF e inicio de sesión) | 36 | `npm run test:cov` (frontend) |
 | Funcionales y de contrato (Postman + Newman) | 151 solicitudes | ver `tecnologia/pruebas-calidad/postman` |
 | Asistente con IA (promptfoo, EQ-08) | 30 preguntas | ver `tecnologia/pruebas-calidad/promptfoo` |
 | Reglas de arquitectura | 4 reglas | `npm run arquitectura` (backend) |
 | E2E del portal en el navegador | 15 | `npm run e2e` (frontend) |
 | Accesibilidad WCAG 2.1 AA (axe-core) | 22 pantallas | `npm run e2e` (frontend) |
 
-Los archivos 01 a 03 se regeneran con `tecnologia/pruebas-calidad/generar-evidencias.ps1`. La primera medición (19/11) tenía 54 unitarias y 23 de API; después se agregaron los endpoints de consulta del portal, el formato único de errores, el contrato OpenAPI, la revisión del expediente, Lucía y los pendientes por rol.
+Los archivos 01 a 04 se regeneran con `tecnologia/pruebas-calidad/generar-evidencias.ps1`. La primera medición (19/11) tenía 54 unitarias y 23 de API; después se agregaron los endpoints de consulta del portal, el formato único de errores, el contrato OpenAPI, la revisión del expediente, Lucía y los pendientes por rol.
 
-**Cobertura de Jest** (dominio y aplicación): sentencias 99.7 %, ramas 96.3 %, funciones 99.2 %, líneas 99.7 % (corrida del 26/11 con 194 pruebas). Umbrales configurados en `package.json`: 80 % de líneas, sentencias y funciones, y 70 % de ramas; si bajan, GitHub Actions falla.
+**Cobertura de las pruebas unitarias** (29/11). Backend, 261 pruebas: sentencias 99.3 %, ramas 93.2 %, funciones 98.5 %, líneas 99.7 %. Se mide sobre todo el código del backend (dominio, aplicación, controladores, adaptadores externos, seguridad y configuración); quedan fuera solo la persistencia con TypeORM, las entidades, los módulos de NestJS, las migraciones y los esquemas de Swagger, porque solo tienen sentido contra PostgreSQL: los repositorios los cubren las 44 pruebas de API (96.6 % de líneas, `npm run test:e2e:cov`). Hasta el 26/11 la cobertura se medía solo sobre dominio y aplicación (194 pruebas). Portal, 36 pruebas de Vitest: 98.9 % de líneas en el cliente de la API, la sesión, los componentes compartidos, el cambio de categoría, la solicitud en PDF y el inicio de sesión; el resto de pantallas lo recorren las 21 pruebas de Playwright. Umbrales: 80 % de líneas, sentencias y funciones, y 70 % de ramas, en el backend y en el portal; si bajan, GitHub Actions falla.
 
-**Trazabilidad SDD:** los 65 criterios de aceptación de las 13 especificaciones están en la [matriz de trazabilidad](../05-especificaciones-sdd/matriz-trazabilidad.md): 64 con al menos una prueba ejecutada que pasa y 1 respaldado por la medición de k6 (caché).
+**Trazabilidad SDD:** los 66 criterios de aceptación de las 13 especificaciones están en la [matriz de trazabilidad](../05-especificaciones-sdd/matriz-trazabilidad.md): 65 con al menos una prueba ejecutada que pasa y 1 respaldado por la medición de k6 (caché).
 
 ## Lo que encontraron las pruebas
 
 - **dependency-cruiser:** ver abajo.
 - **Playwright:** al guardar un resultado, el formulario del evaluador se desmontaba al recargar la lista y el mensaje de confirmación se perdía. Se corrigió en el hook `useDatos`: la recarga posterior a una acción ya no muestra "Cargando".
-- **Lighthouse:** la fuente completa de íconos (4.5 MB) bloqueaba el primer pintado: 24 s en 4G simulado. Se reemplazó por íconos SVG empaquetados solo cuando se usan: 150 KB en total y 1.8 s.
+- **Lighthouse:** la fuente completa de íconos (4.5 MB) bloqueaba el primer pintado: 24 s con la red móvil (4G) que aplica Lighthouse. Se reemplazó por íconos SVG empaquetados solo cuando se usan: 150 KB en total y 1.8 s.
 - **axe-core:** el botón naranja (blanco sobre `#FF7A00`, contraste 2.6:1) y algunos textos grises no llegaban a 4.5:1. Se ajustaron los colores.
 - **Contrato OpenAPI:** la API devolvía los errores en dos formatos distintos (`{estado, mensaje}` y `{statusCode, message}`) y con mensajes en inglés. Se unificaron en `ErrorRespuesta`, en español.
 - **Postman:** crear un horario repetido devolvía 500 (error interno) en vez de 409. Se corrigió en el repositorio de cupos y se agregó una red de seguridad en el filtro de errores.
@@ -125,6 +132,10 @@ Los archivos 01 a 03 se regeneran con `tecnologia/pruebas-calidad/generar-eviden
 - **OWASP ZAP:** la API anunciaba el framework con `X-Powered-By: Express` y no enviaba `X-Content-Type-Options`. Se corrigieron en `configurarAplicacion`; el segundo escaneo quedó sin alertas altas, medias ni bajas.
 - **Prueba de restauración:** la base restaurada quedaba a nombre del administrador de PostgreSQL y la API no podía usarla. El procedimiento ahora restaura a nombre del usuario de la API y verifica el respaldo antes de usarlo.
 - **Revisión de la documentación (26/11):** la guía de la API citaba 32 rutas y su tabla tenía 31 de las 48 operaciones; ahora la tabla y los conteos se generan desde el contrato. La especificación SDD-13 tenía 11 criterios y el índice decía 7. La auditoría (EQ-07) no tenía una prueba de API para «observar documento»; se agregó, junto con pruebas de la caché de requisitos (SDD-03) y de la auditoría de solo lectura (SDD-10).
+- **Revisión del 29/11 (cierre del Sprint 2):** la cobertura de 99.7 % se medía solo sobre dominio y aplicación; los controladores, los adaptadores de API Perú y Gmail, las guardas de JWT y roles y la auditoría no tenían prueba unitaria, y el portal no tenía ninguna. Se agregaron 67 pruebas al backend y 36 al portal (Vitest), y ahora se mide todo el código salvo la persistencia, que cubren las pruebas de API.
+- **Lighthouse (29/11):** en la bandeja del gestor, el título «Tus pendientes» tenía contraste 4.47:1 (mínimo 4.5:1). Se oscureció el gris; la accesibilidad pasó de 96 a 100.
+- **Docker:** el contenedor del portal aparecía `unhealthy` aunque funcionaba: la verificación consultaba `localhost`, que en Alpine apunta a IPv6, y Nginx solo escucha en IPv4. Ahora consulta `127.0.0.1`.
+- **Dependencias (`npm audit`, solo las que se ejecutan en producción):** nodemailer tenía una vulnerabilidad alta (correo a un dominio no previsto): se actualizó de 6.10 a 10.5. react-router-dom tenía una moderada (redirección abierta): se actualizó a la versión 7 y las 21 pruebas de Playwright pasan igual. Quedan 3 moderadas en `glob` y `minimatch`, que trae TypeORM 0.3: solo afectan si un usuario controla los patrones de archivos, y aquí son fijos en el código. Se aceptan hasta migrar a TypeORM 1.x.
 - **EXPLAIN ANALYZE:** la bandeja sin filtro y los resultados por validar recorrían la tabla completa. Se agregaron dos índices ([detalle](analisis-base-de-datos.md)).
 
 ## Lo que encontró la regla de arquitectura

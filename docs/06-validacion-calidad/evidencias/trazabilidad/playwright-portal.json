@@ -1,152 +1,1045 @@
 {
- "stats": {
-  "startTime": "2026-11-26T22:16:45.270Z",
-  "duration": 71362.353,
-  "expected": 21,
-  "skipped": 0,
-  "unexpected": 0,
-  "flaky": 0
- },
- "suites": [
-  {
-   "title": "accesibilidad.spec.ts",
-   "file": "accesibilidad.spec.ts",
-   "specs": [
-    {
-     "title": "sin fallas graves de accesibilidad · público",
-     "ok": true,
-     "file": "accesibilidad.spec.ts"
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "tecnologia/frontend/node_modules/.bin/playwright",
+      "test",
+      "--reporter=json,list"
+    ],
+    "configFile": "tecnologia/frontend/playwright.config.ts",
+    "rootDir": "tecnologia/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
     },
-    {
-     "title": "sin fallas graves de accesibilidad · 45892014",
-     "ok": true,
-     "file": "accesibilidad.spec.ts"
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "tecnologia/frontend/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "tecnologia/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "json"
+      ],
+      [
+        "list"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
     },
-    {
-     "title": "sin fallas graves de accesibilidad · gestor",
-     "ok": true,
-     "file": "accesibilidad.spec.ts"
-    },
-    {
-     "title": "sin fallas graves de accesibilidad · evaluador",
-     "ok": true,
-     "file": "accesibilidad.spec.ts"
-    },
-    {
-     "title": "sin fallas graves de accesibilidad · supervisor",
-     "ok": true,
-     "file": "accesibilidad.spec.ts"
-    },
-    {
-     "title": "sin fallas graves de accesibilidad · admin",
-     "ok": true,
-     "file": "accesibilidad.spec.ts"
-    }
-   ],
-   "suites": []
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
   },
-  {
-   "title": "flujo-tramite.spec.ts",
-   "file": "flujo-tramite.spec.ts",
-   "specs": [],
-   "suites": [
+  "suites": [
     {
-     "title": "Trámite de licencia II-C de inicio a fin",
-     "file": "flujo-tramite.spec.ts",
-     "specs": [
-      {
-       "title": "el login rechaza una clave incorrecta",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      },
-      {
-       "title": "el postulante inicia el trámite y adjunta sus documentos",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      },
-      {
-       "title": "el gestor revisa y aprueba los documentos",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      },
-      {
-       "title": "el postulante registra su pago y el gestor lo verifica",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      },
-      {
-       "title": "conocimientos: cita, resultado y validación",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      },
-      {
-       "title": "manejo: cita, resultado y validación",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      },
-      {
-       "title": "el gestor verifica en el SNC y en el récord de sanciones (RF24, RF27)",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      },
-      {
-       "title": "el supervisor revisa, devuelve el expediente y el gestor lo atiende (RF11)",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      },
-      {
-       "title": "el supervisor autoriza la emisión, el gestor registra la licencia y queda en la auditoría",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      },
-      {
-       "title": "el postulante ve su licencia emitida y sus resultados",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      },
-      {
-       "title": "Lucía saluda, orienta, deriva al gestor y muestra su respuesta (RF14, RF15)",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      },
-      {
-       "title": "el personal ve sus pendientes y consulta a Lucía",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      }
-     ],
-     "suites": []
+      "title": "accesibilidad.spec.ts",
+      "file": "accesibilidad.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sin fallas graves de accesibilidad · público",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2109,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T02:36:12.226Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "40fa4071676a3a15be2d-5fd9c63273c189c6114b",
+          "file": "accesibilidad.spec.ts",
+          "line": 26,
+          "column": 3
+        },
+        {
+          "title": "sin fallas graves de accesibilidad · 45892014",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8529,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T02:36:14.426Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "40fa4071676a3a15be2d-12eb791e53f0577aef35",
+          "file": "accesibilidad.spec.ts",
+          "line": 26,
+          "column": 3
+        },
+        {
+          "title": "sin fallas graves de accesibilidad · gestor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4158,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T02:36:22.965Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "40fa4071676a3a15be2d-4ec412c363dc779be7e2",
+          "file": "accesibilidad.spec.ts",
+          "line": 26,
+          "column": 3
+        },
+        {
+          "title": "sin fallas graves de accesibilidad · evaluador",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2572,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T02:36:27.130Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "40fa4071676a3a15be2d-fcc22753df48c7c1e129",
+          "file": "accesibilidad.spec.ts",
+          "line": 26,
+          "column": 3
+        },
+        {
+          "title": "sin fallas graves de accesibilidad · supervisor",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4730,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T02:36:29.710Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "40fa4071676a3a15be2d-e2f4a704a2758720e581",
+          "file": "accesibilidad.spec.ts",
+          "line": 26,
+          "column": 3
+        },
+        {
+          "title": "sin fallas graves de accesibilidad · admin",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5977,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-30T02:36:34.462Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "40fa4071676a3a15be2d-6fa4b824864dab6fc6a3",
+          "file": "accesibilidad.spec.ts",
+          "line": 26,
+          "column": 3
+        }
+      ]
     },
     {
-     "title": "Control de acceso en el portal (EQ-02)",
-     "file": "flujo-tramite.spec.ts",
-     "specs": [
-      {
-       "title": "un postulante no entra al área del administrador",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      },
-      {
-       "title": "sin sesión se redirige al login",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      }
-     ],
-     "suites": []
-    },
-    {
-     "title": "Vista móvil",
-     "file": "flujo-tramite.spec.ts",
-     "specs": [
-      {
-       "title": "el postulante navega con la barra inferior",
-       "ok": true,
-       "file": "flujo-tramite.spec.ts"
-      }
-     ],
-     "suites": []
+      "title": "flujo-tramite.spec.ts",
+      "file": "flujo-tramite.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Trámite de licencia II-C de inicio a fin",
+          "file": "flujo-tramite.spec.ts",
+          "line": 46,
+          "column": 15,
+          "specs": [
+            {
+              "title": "el login rechaza una clave incorrecta",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                        "line": 46,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 492,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:36:40.470Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                            "line": 46,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-f91ac3bdb8ee60e9926b",
+              "file": "flujo-tramite.spec.ts",
+              "line": 47,
+              "column": 3
+            },
+            {
+              "title": "el postulante inicia el trámite y adjunta sus documentos",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                        "line": 46,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2234,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:36:40.970Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                            "line": 46,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-79e2b94926691b526ed1",
+              "file": "flujo-tramite.spec.ts",
+              "line": 56,
+              "column": 3
+            },
+            {
+              "title": "el gestor revisa y aprueba los documentos",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                        "line": 46,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2707,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:36:43.216Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                            "line": 46,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-1cf86c5c8d69a34e4c45",
+              "file": "flujo-tramite.spec.ts",
+              "line": 78,
+              "column": 3
+            },
+            {
+              "title": "el postulante registra su pago y el gestor lo verifica",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                        "line": 46,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2421,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:36:45.936Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                            "line": 46,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-7ebbd4e6f48ab9fb9717",
+              "file": "flujo-tramite.spec.ts",
+              "line": 105,
+              "column": 3
+            },
+            {
+              "title": "conocimientos: cita, resultado y validación",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                        "line": 46,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3368,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:36:48.378Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                            "line": 46,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-14cca560e0de794f6f19",
+              "file": "flujo-tramite.spec.ts",
+              "line": 122,
+              "column": 3
+            },
+            {
+              "title": "manejo: cita, resultado y validación",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                        "line": 46,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2916,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:36:51.766Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                            "line": 46,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-d922a5ffdb6ee98567f5",
+              "file": "flujo-tramite.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "el gestor verifica en el SNC y en el récord de sanciones (RF24, RF27)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                        "line": 46,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1123,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:36:54.689Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                            "line": 46,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-5e3b408ff4f2aa955b2f",
+              "file": "flujo-tramite.spec.ts",
+              "line": 143,
+              "column": 3
+            },
+            {
+              "title": "el supervisor revisa, devuelve el expediente y el gestor lo atiende (RF11)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                        "line": 46,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2341,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:36:55.822Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                            "line": 46,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-186b64c8c49dde9dd8c7",
+              "file": "flujo-tramite.spec.ts",
+              "line": 153,
+              "column": 3
+            },
+            {
+              "title": "el supervisor autoriza la emisión, el gestor registra la licencia y queda en la auditoría",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                        "line": 46,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2590,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:36:58.179Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                            "line": 46,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-d9c0c0968132dd52127f",
+              "file": "flujo-tramite.spec.ts",
+              "line": 174,
+              "column": 3
+            },
+            {
+              "title": "el postulante ve su licencia emitida y sus resultados",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                        "line": 46,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 737,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:37:00.781Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                            "line": 46,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-0eee16db5151ff53fad3",
+              "file": "flujo-tramite.spec.ts",
+              "line": 192,
+              "column": 3
+            },
+            {
+              "title": "Lucía saluda, orienta, deriva al gestor y muestra su respuesta (RF14, RF15)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                        "line": 46,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2626,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:37:01.526Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                            "line": 46,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-d86fc3d3a5318deed93c",
+              "file": "flujo-tramite.spec.ts",
+              "line": 201,
+              "column": 3
+            },
+            {
+              "title": "el personal ve sus pendientes y consulta a Lucía",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                        "line": 46,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1233,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:37:04.160Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "tecnologia/frontend/e2e/flujo-tramite.spec.ts",
+                            "line": 46,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-b059a9ad688e5f7ef6e0",
+              "file": "flujo-tramite.spec.ts",
+              "line": 234,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Control de acceso en el portal (EQ-02)",
+          "file": "flujo-tramite.spec.ts",
+          "line": 248,
+          "column": 6,
+          "specs": [
+            {
+              "title": "un postulante no entra al área del administrador",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 585,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:37:05.402Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-c2493522766a065ba379",
+              "file": "flujo-tramite.spec.ts",
+              "line": 249,
+              "column": 3
+            },
+            {
+              "title": "sin sesión se redirige al login",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 225,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:37:05.994Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-3b82b1dcfdc514b39d49",
+              "file": "flujo-tramite.spec.ts",
+              "line": 255,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Vista móvil",
+          "file": "flujo-tramite.spec.ts",
+          "line": 261,
+          "column": 6,
+          "specs": [
+            {
+              "title": "el postulante navega con la barra inferior",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "",
+                  "projectName": "",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 552,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-30T02:37:06.228Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f7bddbf42431a52f0adb-e82a4e2d9007fa1afbec",
+              "file": "flujo-tramite.spec.ts",
+              "line": 263,
+              "column": 3
+            }
+          ]
+        }
+      ]
     }
-   ]
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-30T02:36:11.704Z",
+    "duration": 55325.555,
+    "expected": 21,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
   }
- ]
 }

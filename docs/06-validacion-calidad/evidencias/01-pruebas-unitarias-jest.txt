@@ -2,34 +2,74 @@
 > licencias-clase-b-backend@0.0.1 test:cov
 > jest --coverage
 
-PASS src/modulos/evaluaciones/__tests__/evaluacion.spec.ts (9.203 s)
-PASS src/modulos/asistente/__tests__/conversacion.spec.ts (10.746 s)
-PASS src/compartido/__tests__/filtro-errores.spec.ts (10.952 s)
-PASS src/modulos/postulantes/__tests__/postulantes.spec.ts (11.201 s)
-PASS src/modulos/evaluaciones/__tests__/casos-de-uso.spec.ts (11.257 s)
-PASS src/modulos/notificaciones/__tests__/notificaciones.spec.ts (11.288 s)
-PASS src/modulos/documentos/__tests__/documentos.spec.ts (11.348 s)
-PASS src/modulos/pagos/__tests__/pagos.spec.ts (11.369 s)
-PASS src/modulos/citas/__tests__/citas.spec.ts (11.38 s)
-PASS src/modulos/identidad/__tests__/identidad.spec.ts (11.382 s)
-PASS src/modulos/expedientes/__tests__/expediente.spec.ts (11.387 s)
-PASS src/modulos/revision/__tests__/revision.spec.ts (11.502 s)
-PASS src/modulos/asistente/__tests__/adaptador-ia-gemini.spec.ts (11.576 s)
-[Nest] 34540  - 26/11/2026, 10:05:55 a. m.    WARN [AdaptadorIAGemini] La IA respondió 429: cuota agotada
-[Nest] 34540  - 26/11/2026, 10:05:55 a. m.    WARN [AdaptadorIAGemini] No se pudo consultar la IA: timeout
-PASS src/modulos/asistente/__tests__/pendientes.spec.ts (11.734 s)
-PASS src/modulos/asistente/__tests__/asistente.spec.ts (11.796 s)
-[Nest] 20920  - 26/11/2026, 10:05:55 a. m.    WARN [ConsultarAsistentePersonalUseCase] La IA afirmó haber realizado una acción; se entrega el contenido aprobado
-[Nest] 13436  - 26/11/2026, 10:05:55 a. m.    WARN [ConsultarAsistenteUseCase] La IA afirmó haber realizado una acción; se entrega el contenido aprobado
-PASS src/configuracion/__tests__/contrato-openapi.spec.ts (14.109 s)
+PASS src/configuracion/__tests__/contrato-openapi.spec.ts
+PASS src/modulos/identidad/__tests__/controlador-y-adaptadores.spec.ts
+PASS src/modulos/documentos/__tests__/controlador.spec.ts
+PASS src/modulos/auditoria/__tests__/auditoria.spec.ts
+PASS src/modulos/asistente/__tests__/adaptador-ia-gemini.spec.ts
+[Nest] 10282  - 11/29/2026, 9:43:16 PM    WARN [AdaptadorIAGemini] La IA respondió 429: cuota agotada
+[Nest] 10282  - 11/29/2026, 9:43:16 PM    WARN [AdaptadorIAGemini] No se pudo consultar la IA: timeout
+[Nest] 10282  - 11/29/2026, 9:43:16 PM    WARN [ConsultarAsistenteUseCase] La IA afirmó haber realizado una acción; se entrega el contenido aprobado
+PASS src/modulos/asistente/__tests__/asistente.spec.ts
+PASS src/modulos/revision/__tests__/revision.spec.ts
+PASS src/modulos/asistente/__tests__/pendientes.spec.ts
+[Nest] 10282  - 11/29/2026, 9:43:16 PM    WARN [ConsultarAsistentePersonalUseCase] La IA afirmó haber realizado una acción; se entrega el contenido aprobado
+PASS src/modulos/notificaciones/__tests__/controlador.spec.ts
+PASS src/modulos/citas/__tests__/controlador.spec.ts
+PASS src/modulos/revision/__tests__/controlador.spec.ts
+PASS src/modulos/asistente/__tests__/controlador.spec.ts
+PASS src/modulos/evaluaciones/__tests__/controlador.spec.ts
+PASS src/modulos/expedientes/__tests__/controlador.spec.ts
+PASS src/modulos/expedientes/__tests__/expediente.spec.ts
+PASS src/compartido/__tests__/filtro-errores.spec.ts
+PASS src/configuracion/__tests__/aplicacion.spec.ts
+PASS src/compartido/__tests__/seguridad.spec.ts
+PASS src/modulos/postulantes/__tests__/controlador.spec.ts
+PASS src/modulos/requisitos/__tests__/requisitos-cache.spec.ts
+PASS src/modulos/requisitos/__tests__/controlador.spec.ts
+PASS src/modulos/pagos/__tests__/controlador.spec.ts
+PASS src/modulos/salud/__tests__/salud.spec.ts
+PASS src/modulos/citas/__tests__/citas.spec.ts
+PASS src/modulos/notificaciones/__tests__/notificaciones.spec.ts
+PASS src/modulos/pagos/__tests__/pagos.spec.ts
+PASS src/modulos/documentos/__tests__/documentos.spec.ts
+PASS src/modulos/postulantes/__tests__/api-peru-dni.spec.ts
+[Nest] 10282  - 11/29/2026, 9:43:18 PM   ERROR [NotificadorCorreo] No se pudo enviar el correo a ana@correo.pe: Invalid login
+PASS src/modulos/notificaciones/__tests__/notificador-correo.spec.ts
+[Nest] 10282  - 11/29/2026, 9:43:18 PM    WARN [ApiPeruDniAdapter] API Perú no validó el DNI 00000000: No se encontraron resultados
+[Nest] 10282  - 11/29/2026, 9:43:18 PM    WARN [ApiPeruDniAdapter] API Perú no validó el DNI 00000000: 500
+[Nest] 10282  - 11/29/2026, 9:43:18 PM    WARN [NotificadorCorreo] SMTP no configurado: no se envió "Tu trámite avanzó" a ana@correo.pe
+PASS src/modulos/identidad/__tests__/identidad.spec.ts
+PASS src/modulos/evaluaciones/__tests__/casos-de-uso.spec.ts
+[Nest] 10282  - 11/29/2026, 9:43:18 PM   ERROR [NotificadorBrevo] Brevo rechazó el correo a ana@correo.pe: HTTP 401
+[Nest] 10282  - 11/29/2026, 9:43:18 PM   ERROR [NotificadorBrevo] No se pudo enviar el correo a ana@correo.pe: timeout
+PASS src/modulos/notificaciones/__tests__/notificador-brevo.spec.ts
+PASS src/modulos/postulantes/__tests__/postulantes.spec.ts
+PASS src/modulos/asistente/__tests__/conversacion.spec.ts
+[Nest] 10282  - 11/29/2026, 9:43:18 PM    WARN [NotificadorBrevo] BREVO_API_KEY no configurada: no se envió "Tu trámite avanzó" a ana@correo.pe
+PASS src/modulos/evaluaciones/__tests__/evaluacion.spec.ts
 -------------------------------------------|---------|----------|---------|---------|---------------------------------
 File                                       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s               
 -------------------------------------------|---------|----------|---------|---------|---------------------------------
-All files                                  |    99.7 |     96.3 |   99.24 |   99.73 |                                 
+All files                                  |   99.26 |    93.23 |   98.46 |   99.71 |                                 
  compartido/dominio                        |     100 |      100 |     100 |     100 |                                 
   categoria.ts                             |     100 |      100 |     100 |     100 |                                 
   errores.ts                               |     100 |      100 |     100 |     100 |                                 
   rol.ts                                   |     100 |      100 |     100 |     100 |                                 
+ compartido/eventos                        |     100 |      100 |     100 |     100 |                                 
+  eventos.ts                               |     100 |      100 |     100 |     100 |                                 
+ compartido/presentacion                   |   96.77 |    86.48 |    87.5 |   96.55 |                                 
+  contrato.ts                              |     100 |      100 |     100 |     100 |                                 
+  filtro-errores.ts                        |   94.73 |       80 |   66.66 |   94.44 | 78-79                           
+  mensajes-validacion.ts                   |     100 |      100 |     100 |     100 |                                 
+ compartido/seguridad                      |     100 |      100 |     100 |     100 |                                 
+  decoradores.ts                           |     100 |      100 |     100 |     100 |                                 
+  guardas.ts                               |     100 |      100 |     100 |     100 |                                 
+  jwt.strategy.ts                          |     100 |      100 |     100 |     100 |                                 
+ configuracion                             |   95.94 |    40.74 |   89.47 |   97.05 |                                 
+  aplicacion.ts                            |   94.44 |      100 |      80 |   94.11 | 36                              
+  base-de-datos.ts                         |   93.75 |        0 |       0 |   93.75 | 37                              
+  contrato-openapi.ts                      |    97.5 |       75 |     100 |     100 | 57-60,95                        
  modulos/asistente/aplicacion              |     100 |    96.77 |     100 |     100 |                                 
   casos-de-uso.ts                          |     100 |    96.77 |     100 |     100 | 195                             
  modulos/asistente/dominio                 |   99.72 |    94.57 |     100 |     100 |                                 
@@ -41,18 +81,28 @@ All files                                  |    99.7 |     96.3 |   99.24 |   99
   estado-tramite.ts                        |     100 |      100 |     100 |     100 |                                 
   intencion.ts                             |     100 |      100 |     100 |     100 |                                 
   pendientes.ts                            |     100 |    92.03 |     100 |     100 | 81,87,90-96,174,182,210,233,242 
+ modulos/asistente/infraestructura         |   97.67 |    83.33 |     100 |   97.14 |                                 
+  adaptador-ia-gemini.ts                   |   97.67 |    83.33 |     100 |   97.14 | 98                              
+ modulos/asistente/presentacion            |   97.82 |       75 |     100 |     100 |                                 
+  asistente.controller.ts                  |   97.82 |       75 |     100 |     100 | 119                             
  modulos/auditoria/dominio                 |     100 |      100 |     100 |     100 |                                 
   registro-auditoria.ts                    |     100 |      100 |     100 |     100 |                                 
+ modulos/auditoria/presentacion            |      95 |      100 |   66.66 |     100 |                                 
+  auditoria.controller.ts                  |      95 |      100 |   66.66 |     100 |                                 
  modulos/citas/aplicacion                  |     100 |      100 |     100 |     100 |                                 
   casos-de-uso.ts                          |     100 |      100 |     100 |     100 |                                 
  modulos/citas/dominio                     |     100 |      100 |     100 |     100 |                                 
   contratos.ts                             |     100 |      100 |     100 |     100 |                                 
   cupo.ts                                  |     100 |      100 |     100 |     100 |                                 
+ modulos/citas/presentacion                |     100 |      100 |     100 |     100 |                                 
+  citas.controller.ts                      |     100 |      100 |     100 |     100 |                                 
  modulos/documentos/aplicacion             |     100 |      100 |     100 |     100 |                                 
   casos-de-uso.ts                          |     100 |      100 |     100 |     100 |                                 
  modulos/documentos/dominio                |     100 |      100 |     100 |     100 |                                 
   contratos.ts                             |     100 |      100 |     100 |     100 |                                 
   documento.ts                             |     100 |      100 |     100 |     100 |                                 
+ modulos/documentos/presentacion           |     100 |      100 |     100 |     100 |                                 
+  documentos.controller.ts                 |     100 |      100 |     100 |     100 |                                 
  modulos/evaluaciones/aplicacion           |     100 |      100 |     100 |     100 |                                 
   casos-de-uso.ts                          |     100 |      100 |     100 |     100 |                                 
  modulos/evaluaciones/dominio/calificacion |     100 |      100 |     100 |     100 |                                 
@@ -63,6 +113,8 @@ All files                                  |    99.7 |     96.3 |   99.24 |   99
   errores.ts                               |     100 |      100 |     100 |     100 |                                 
   evaluacion.ts                            |     100 |      100 |     100 |     100 |                                 
   tipos.ts                                 |     100 |      100 |     100 |     100 |                                 
+ modulos/evaluaciones/presentacion         |     100 |      100 |     100 |     100 |                                 
+  evaluaciones.controller.ts               |     100 |      100 |     100 |     100 |                                 
  modulos/expedientes/aplicacion            |     100 |    93.33 |     100 |     100 |                                 
   casos-de-uso.ts                          |     100 |      100 |     100 |     100 |                                 
   expedientes.facade.ts                    |     100 |       75 |     100 |     100 | 30                              
@@ -71,28 +123,49 @@ All files                                  |    99.7 |     96.3 |   99.24 |   99
   etapa.ts                                 |     100 |      100 |     100 |     100 |                                 
   expediente.ts                            |     100 |      100 |     100 |     100 |                                 
   plazo.ts                                 |     100 |      100 |     100 |     100 |                                 
+ modulos/expedientes/presentacion          |   89.74 |      100 |      75 |     100 |                                 
+  expedientes.controller.ts                |   89.74 |      100 |      75 |     100 |                                 
  modulos/identidad/aplicacion              |     100 |      100 |     100 |     100 |                                 
   cambiar-rol.use-case.ts                  |     100 |      100 |     100 |     100 |                                 
   iniciar-sesion.use-case.ts               |     100 |      100 |     100 |     100 |                                 
  modulos/identidad/dominio                 |     100 |      100 |     100 |     100 |                                 
   contratos.ts                             |     100 |      100 |     100 |     100 |                                 
   usuario.ts                               |     100 |      100 |     100 |     100 |                                 
- modulos/notificaciones/aplicacion         |   86.95 |       50 |   66.66 |   85.71 |                                 
-  notificar.listener.ts                    |   86.95 |       50 |   66.66 |   85.71 | 34,40-41                        
+ modulos/identidad/infraestructura         |     100 |      100 |     100 |     100 |                                 
+  adaptadores.ts                           |     100 |      100 |     100 |     100 |                                 
+ modulos/identidad/presentacion            |     100 |      100 |     100 |     100 |                                 
+  identidad.controller.ts                  |     100 |      100 |     100 |     100 |                                 
+ modulos/notificaciones/aplicacion         |     100 |    83.33 |     100 |     100 |                                 
+  notificar.listener.ts                    |     100 |    83.33 |     100 |     100 | 18                              
  modulos/notificaciones/dominio            |     100 |      100 |     100 |     100 |                                 
   servicio-notificaciones.ts               |     100 |      100 |     100 |     100 |                                 
+ modulos/notificaciones/infraestructura    |     100 |       90 |     100 |     100 |                                 
+  notificador-brevo.ts                     |     100 |    83.33 |     100 |     100 | 21                              
+  notificador-correo.ts                    |     100 |      100 |     100 |     100 |                                 
+ modulos/notificaciones/presentacion       |     100 |      100 |     100 |     100 |                                 
+  notificaciones.controller.ts             |     100 |      100 |     100 |     100 |                                 
  modulos/pagos/aplicacion                  |     100 |      100 |     100 |     100 |                                 
   casos-de-uso.ts                          |     100 |      100 |     100 |     100 |                                 
  modulos/pagos/dominio                     |     100 |      100 |     100 |     100 |                                 
   pago.ts                                  |     100 |      100 |     100 |     100 |                                 
+ modulos/pagos/presentacion                |     100 |      100 |     100 |     100 |                                 
+  pagos.controller.ts                      |     100 |      100 |     100 |     100 |                                 
  modulos/postulantes/aplicacion            |     100 |      100 |     100 |     100 |                                 
   consultar-postulantes.use-case.ts        |     100 |      100 |     100 |     100 |                                 
   registrar-postulante.use-case.ts         |     100 |      100 |     100 |     100 |                                 
  modulos/postulantes/dominio               |     100 |       75 |     100 |     100 |                                 
   contratos.ts                             |     100 |      100 |     100 |     100 |                                 
   postulante.ts                            |     100 |       75 |     100 |     100 | 6                               
+ modulos/postulantes/infraestructura       |     100 |      100 |     100 |     100 |                                 
+  api-peru-dni.adapter.ts                  |     100 |      100 |     100 |     100 |                                 
+ modulos/postulantes/presentacion          |     100 |      100 |     100 |     100 |                                 
+  postulantes.controller.ts                |     100 |      100 |     100 |     100 |                                 
  modulos/requisitos/dominio                |     100 |      100 |     100 |     100 |                                 
   requisito.ts                             |     100 |      100 |     100 |     100 |                                 
+ modulos/requisitos/infraestructura        |     100 |      100 |     100 |     100 |                                 
+  repositorios.ts                          |     100 |      100 |     100 |     100 |                                 
+ modulos/requisitos/presentacion           |      90 |      100 |     100 |     100 |                                 
+  requisitos.controller.ts                 |      90 |      100 |     100 |     100 |                                 
  modulos/revision/aplicacion               |     100 |    94.44 |     100 |     100 |                                 
   casos-de-uso.ts                          |     100 |    94.44 |     100 |     100 | 127                             
  modulos/revision/dominio                  |     100 |      100 |     100 |     100 |                                 
@@ -100,22 +173,19 @@ All files                                  |    99.7 |     96.3 |   99.24 |   99
   observacion.ts                           |     100 |      100 |     100 |     100 |                                 
   revision.ts                              |     100 |      100 |     100 |     100 |                                 
   verificacion.ts                          |     100 |      100 |     100 |     100 |                                 
+ modulos/revision/presentacion             |     100 |      100 |     100 |     100 |                                 
+  revision.controller.ts                   |     100 |      100 |     100 |     100 |                                 
 -------------------------------------------|---------|----------|---------|---------|---------------------------------
 
 =============================== Coverage summary ===============================
-Statements   : 99.7% ( 1353/1357 )
-Branches     : 96.3% ( 522/542 )
-Functions    : 99.24% ( 263/265 )
-Lines        : 99.73% ( 1112/1115 )
+Statements   : 99.26% ( 2036/2051 )
+Branches     : 93.23% ( 662/710 )
+Functions    : 98.46% ( 385/391 )
+Lines        : 99.71% ( 1721/1726 )
 ================================================================================
 
-Test Suites: 16 passed, 16 total
-Tests:       185 passed, 185 total
+Test Suites: 35 passed, 35 total
+Tests:       261 passed, 261 total
 Snapshots:   0 total
-Time:        29.655 s
+Time:        6.52 s, estimated 11 s
 Ran all test suites.
-npm notice
-npm notice New minor version of npm available! 11.6.2 -> 11.21.3
-npm notice Changelog: https://github.com/npm/cli/releases/tag/v11.21.3
-npm notice To update run: npm install -g npm@11.21.3
-npm notice

@@ -53,7 +53,7 @@ export function Pendientes({ titulo = 'Tus pendientes', vacio, lista = false }: 
   }
   return (
     <section aria-label={titulo}>
-      <h2 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-slate-500"><Icono nombre="pendientes" className="text-base" />{titulo}</h2>
+      <h2 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-slate-600"><Icono nombre="pendientes" className="text-base" />{titulo}</h2>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-3">
         {datos.map((p) => {
           const { numero, etiqueta, detalle } = partes(p);

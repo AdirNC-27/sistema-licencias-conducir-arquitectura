@@ -14,7 +14,7 @@ Cada cambio pasa por verificaciones automáticas en GitHub Actions antes de inte
 
 | Job | Qué comprueba | Si falla |
 |---|---|---|
-| Arquitectura, Jest y contrato | Compila; reglas de arquitectura (dependency-cruiser); `openapi.json` igual al código; pruebas unitarias con cobertura ≥ 80 %; pruebas de la API con PostgreSQL | No se ejecuta nada más |
+| Arquitectura, Jest y contrato | Compila; reglas de arquitectura (dependency-cruiser); `openapi.json` igual al código; pruebas unitarias con cobertura ≥ 80 %; pruebas de la API con PostgreSQL y la cobertura de los repositorios | No se ejecuta nada más |
 | Contrato y Postman | Levanta la API con la base recién migrada y ejecuta las 151 solicitudes de Newman | No se publica la imagen |
 | Imagen Docker de la API | Construye la imagen, la inicia junto a PostgreSQL y comprueba que migra y responde al login | No se publica la imagen |
 | Publicar la imagen en GHCR | Solo en `main` y solo si los anteriores pasan. Publica `latest` y la etiqueta del commit (`sha-xxxxxxx`) | — |
@@ -23,7 +23,7 @@ Cada cambio pasa por verificaciones automáticas en GitHub Actions antes de inte
 
 | Job | Qué comprueba |
 |---|---|
-| e2e | Lint y compilación del portal; API y PostgreSQL reales; 20 pruebas de Playwright (trámite completo, control de acceso, vista móvil y accesibilidad con axe) |
+| e2e | Lint y compilación del portal; 36 pruebas unitarias de Vitest con cobertura ≥ 80 %; API y PostgreSQL reales; 21 pruebas de Playwright (trámite completo, control de acceso, vista móvil y accesibilidad con axe) |
 | Imagen Docker del portal | Construye la imagen Nginx y comprueba que sirve el portal |
 
 ## Reglas del pipeline
