@@ -92,7 +92,14 @@ describe('Seguridad · GuardaRoles (EQ-01)', () => {
 
 describe('Seguridad · JwtStrategy', () => {
   it('exige el secreto en la configuración', () => {
-    expect(() => new JwtStrategy(new ConfigService({}))).toThrow();
+    // ConfigService también lee las variables de entorno: en la CI JWT_SECRETO existe, así que se quita durante la prueba
+    const secreto = process.env.JWT_SECRETO;
+    delete process.env.JWT_SECRETO;
+    try {
+      expect(() => new JwtStrategy(new ConfigService({}))).toThrow();
+    } finally {
+      if (secreto !== undefined) process.env.JWT_SECRETO = secreto;
+    }
   });
 
   it('convierte la carga del token en el usuario actual', () => {
