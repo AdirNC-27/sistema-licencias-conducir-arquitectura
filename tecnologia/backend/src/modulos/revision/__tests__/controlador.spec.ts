@@ -40,6 +40,7 @@ describe('Revisión · controlador (RF11, RF12, RF24, RF27)', () => {
       autorizar as never,
       licenciar as never,
       consultar as never,
+      { ejecutar: jest.fn() } as never,
     );
     return {
       verificar,

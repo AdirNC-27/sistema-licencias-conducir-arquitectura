@@ -1,4 +1,4 @@
-import { Categoria } from '../../../compartido/dominio/categoria';
+import { Categoria, TipoTramite } from '../../../compartido/dominio/categoria';
 import { ConflictoError, RecursoNoEncontradoError, ReglaNegocioError } from '../../../compartido/dominio/errores';
 import { Rol } from '../../../compartido/dominio/rol';
 import { eventosFalsos, expediente, ExpedientesEnMemoria, usuario } from '../../../test-utils/fakes';
@@ -75,5 +75,15 @@ describe('Casos de uso de Pagos', () => {
     const p = await new RegistrarPagoUseCase(repo, exp).ejecutar(1, 'OP-9', 69.9, new Date('2026-11-18'), postulante);
     await new VerificarPagoUseCase(repo, exp, eventosFalsos()).ejecutar(p.id, EstadoPago.OBSERVADO, 'ilegible', gestor);
     expect(exp.actual.etapa).toBe(Etapa.PAGO);
+  });
+});
+
+describe('Pago según el trámite (RF25, RF26)', () => {
+  it('la revalidación cuesta S/ 59.70 y el duplicado S/ 38.10, para cualquier categoría', () => {
+    const fecha = new Date('2026-11-10');
+    expect(() => Pago.validarRegistro(Categoria.II_C, 59.7, fecha, new Date(), TipoTramite.REVALIDACION)).not.toThrow();
+    expect(() => Pago.validarRegistro(Categoria.II_B, 69.9, fecha, new Date(), TipoTramite.REVALIDACION)).toThrow('El monto para la revalidación es S/ 59.70');
+    expect(() => Pago.validarRegistro(Categoria.II_B, 38.1, fecha, new Date(), TipoTramite.DUPLICADO)).not.toThrow();
+    expect(() => Pago.validarRegistro(Categoria.II_B, 59.7, fecha, new Date(), TipoTramite.DUPLICADO)).toThrow('El monto para el duplicado es S/ 38.10');
   });
 });

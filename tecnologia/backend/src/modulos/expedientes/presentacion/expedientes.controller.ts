@@ -7,12 +7,22 @@ import { Rol, ROLES_PERSONAL, UsuarioActual } from '../../../compartido/dominio/
 import { Roles, Usuario } from '../../../compartido/seguridad/decoradores';
 import { CambiarCategoriaUseCase, ConsultarExpedienteUseCase, CrearExpedienteUseCase } from '../aplicacion/casos-de-uso';
 import { Etapa } from '../dominio/etapa';
+import { MotivoDuplicado } from '../dominio/expediente';
 import { Contrato } from '../../../compartido/presentacion/contrato';
 import { ExpedienteRespuesta, PaginaExpedientesRespuesta } from './respuestas';
 
 class CrearExpedienteDto {
   @ApiProperty({ enum: TipoTramite, example: TipoTramite.EMISION }) @IsEnum(TipoTramite) tipoTramite!: TipoTramite;
   @ApiProperty({ enum: Categoria, example: Categoria.II_C }) @IsEnum(Categoria) categoria!: Categoria;
+  @ApiPropertyOptional({ description: 'Revalidación y duplicado (RF25, RF26): número de la licencia actual', example: 'Q45892014', minLength: 6, maxLength: 15 })
+  @IsOptional()
+  @IsString()
+  @Length(6, 15)
+  licenciaAnterior?: string;
+  @ApiPropertyOptional({ enum: MotivoDuplicado, description: 'Duplicado (RF26): pérdida, robo o deterioro' })
+  @IsOptional()
+  @IsEnum(MotivoDuplicado)
+  motivoDuplicado?: MotivoDuplicado;
 }
 
 class CambiarCategoriaDto {
@@ -42,9 +52,9 @@ export class ExpedientesController {
 
   @Post()
   @Roles(Rol.POSTULANTE)
-  @Contrato({ resumen: 'Registrar una solicitud de licencia (RF02)', exito: { estado: 201, descripcion: 'Expediente creado en la etapa DOCUMENTOS', tipo: ExpedienteRespuesta }, errores: [400, [403, 'Solo un postulante puede iniciar un trámite'], [409, 'Ya tiene un trámite en curso'], [422, 'En esta versión solo se atiende la emisión']] })
+  @Contrato({ resumen: 'Registrar una solicitud de emisión, revalidación o duplicado (RF02, RF25, RF26)', exito: { estado: 201, descripcion: 'Expediente creado en la etapa DOCUMENTOS', tipo: ExpedienteRespuesta }, errores: [400, [403, 'Solo un postulante puede iniciar un trámite'], [409, 'Ya tiene un trámite en curso'], [422, 'Falta el número de la licencia actual o el motivo del duplicado']] })
   registrar(@Body() dto: CrearExpedienteDto, @Usuario() usuario: UsuarioActual) {
-    return this.crear.ejecutar(usuario, dto.tipoTramite, dto.categoria);
+    return this.crear.ejecutar(usuario, { tipoTramite: dto.tipoTramite, categoria: dto.categoria, licenciaAnterior: dto.licenciaAnterior ?? null, motivoDuplicado: dto.motivoDuplicado ?? null });
   }
 
   @Get('mios')

@@ -98,7 +98,7 @@ jobs:
         run: |
           node dist/main.js > api.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://localhost:3000/api/health && exit 0; sleep 1; done; cat api.log; exit 1
-      - name: Colección de Postman con Newman (151 solicitudes, validación del contrato)
+      - name: Colección de Postman con Newman (173 solicitudes, validación del contrato)
         working-directory: tecnologia/pruebas-calidad/postman
         run: |
           npm install -g newman@6 newman-reporter-htmlextra@1

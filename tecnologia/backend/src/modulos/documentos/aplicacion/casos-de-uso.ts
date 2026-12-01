@@ -25,7 +25,9 @@ export class SubirDocumentoUseCase {
     const expediente = await this.expedientes.obtener(expedienteId);
     expediente.verificarAcceso(usuario);
     expediente.exigirEtapa(Etapa.DOCUMENTOS);
-    if (!documentosObligatorios(expediente.categoria).includes(tipo)) throw new ReglaNegocioError(`${tipo} no corresponde a la categoría ${expediente.categoria}`);
+    if (!documentosObligatorios(expediente.categoria, expediente.tipoTramite).includes(tipo)) {
+      throw new ReglaNegocioError(`${tipo} no corresponde a este trámite (${expediente.tipoTramite}, ${expediente.categoria})`);
+    }
     if (!TIPOS_PERMITIDOS.includes(archivo.tipoMime)) throw new ReglaNegocioError('Solo se aceptan PDF, JPG o PNG');
     if (archivo.contenido.length > TAMANO_MAXIMO) throw new ReglaNegocioError('El archivo supera 2 MB');
     if (tipo === TipoDocumento.CERTIFICADO_MEDICO && !fechaEmision) throw new ReglaNegocioError('Indique la fecha de emisión del certificado');
@@ -62,7 +64,7 @@ export class RevisarDocumentoUseCase {
 
     const expediente = await this.expedientes.obtener(documento.expedienteId);
     const aprobados = (await this.documentos.listarDeExpediente(expediente.id)).filter((d) => d.estado === EstadoDocumento.APROBADO).map((d) => d.tipo);
-    const completo = documentosObligatorios(expediente.categoria).every((t) => aprobados.includes(t));
+    const completo = documentosObligatorios(expediente.categoria, expediente.tipoTramite).every((t) => aprobados.includes(t));
     if (completo && expediente.etapa === Etapa.DOCUMENTOS) await this.expedientes.avanzarEtapa(expediente.id, Etapa.DOCUMENTOS, gestor.id);
     return { ...vista(documento), expedienteCompleto: completo };
   }

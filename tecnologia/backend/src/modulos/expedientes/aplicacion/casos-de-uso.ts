@@ -2,10 +2,10 @@ import { Inject, Injectable } from '@nestjs/common';
 import { EventEmitter2 } from '@nestjs/event-emitter';
 import { EVENTOS, OperacionAuditable } from '../../../compartido/eventos/eventos';
 import { Categoria, TipoTramite } from '../../../compartido/dominio/categoria';
-import { AccesoDenegadoError, ConflictoError, ReglaNegocioError } from '../../../compartido/dominio/errores';
+import { AccesoDenegadoError, ConflictoError } from '../../../compartido/dominio/errores';
 import { Rol, UsuarioActual } from '../../../compartido/dominio/rol';
 import { FiltroExpedientes, REPOSITORIO_EXPEDIENTES, RepositorioExpedientes } from '../dominio/contratos';
-import { Expediente } from '../dominio/expediente';
+import { DatosSolicitud, Expediente, MotivoDuplicado, validarSolicitud } from '../dominio/expediente';
 import { calcularPlazo, EstadoPlazo } from '../dominio/plazo';
 import { Etapa } from '../dominio/etapa';
 
@@ -16,6 +16,10 @@ export interface ExpedienteVista {
   tipoTramite: TipoTramite;
   categoria: Categoria;
   etapa: Etapa;
+  /** Etapas que recorre este trámite (la emisión tiene 7; la revalidación, 6; el duplicado, 4). */
+  ruta: Etapa[];
+  licenciaAnterior: string | null;
+  motivoDuplicado: MotivoDuplicado | null;
   creadoEn: Date;
   plazo: EstadoPlazo;
 }
@@ -28,27 +32,28 @@ export function aVista(e: Expediente, hoy = new Date()): ExpedienteVista {
     tipoTramite: e.tipoTramite,
     categoria: e.categoria,
     etapa: e.etapa,
+    ruta: e.ruta,
+    licenciaAnterior: e.licenciaAnterior,
+    motivoDuplicado: e.motivoDuplicado,
     creadoEn: e.creadoEn,
-    plazo: calcularPlazo(e.creadoEn, hoy),
+    plazo: calcularPlazo(e.creadoEn, hoy, e.diasPlazo),
   };
 }
 
-/** RF02: el postulante registra su solicitud y obtiene un número de trámite. */
+/** RF02, RF25 y RF26: el postulante registra su solicitud (emisión, revalidación o duplicado) y obtiene un número de trámite. */
 @Injectable()
 export class CrearExpedienteUseCase {
   constructor(@Inject(REPOSITORIO_EXPEDIENTES) private readonly repositorio: RepositorioExpedientes) {}
 
-  async ejecutar(usuario: UsuarioActual, tipoTramite: TipoTramite, categoria: Categoria): Promise<ExpedienteVista> {
+  async ejecutar(usuario: UsuarioActual, solicitud: DatosSolicitud): Promise<ExpedienteVista> {
     if (usuario.rol !== Rol.POSTULANTE || !usuario.postulanteId) {
       throw new AccesoDenegadoError('Solo un postulante registrado puede iniciar un trámite');
     }
-    if (tipoTramite !== TipoTramite.EMISION) {
-      throw new ReglaNegocioError('En esta versión solo se atiende la emisión (revalidación y duplicado: sprint 3)');
-    }
+    const datos = validarSolicitud(solicitud);
     if (await this.repositorio.tieneTramiteActivo(usuario.postulanteId)) {
       throw new ConflictoError('Ya tiene un trámite en curso');
     }
-    return aVista(await this.repositorio.crear({ postulanteId: usuario.postulanteId, tipoTramite, categoria }));
+    return aVista(await this.repositorio.crear({ postulanteId: usuario.postulanteId, ...datos }));
   }
 }
 

@@ -56,7 +56,7 @@ test.describe.serial('Trámite de licencia II-C de inicio a fin', () => {
   test('el postulante inicia el trámite y adjunta sus documentos', async ({ page }) => {
     await ingresar(page, '45892014', /\/postulante$/);
     await page.getByRole('radio', { name: /Mototaxi/ }).click();
-    await page.getByRole('button', { name: 'Iniciar trámite' }).click();
+    await page.getByRole('button', { name: 'Iniciar emisión' }).click();
     await expect(page.getByText('EXP-2026-00001')).toBeVisible();
     await capturar(page, '02-postulante-inicio');
 
@@ -243,6 +243,63 @@ test.describe.serial('Trámite de licencia II-C de inicio a fin', () => {
     await expect(chat.getByText('Información oficial')).toBeVisible();
     await capturar(page, '17-supervisor-lucia');
   });
+
+  test('con la licencia emitida pide un duplicado, el supervisor lo rechaza y lo ve en el reporte (RF26, RF18)', async ({ page, browser }) => {
+    await ingresar(page, '45892014', /\/postulante$/);
+    await expect(page.getByText('Inicia un trámite nuevo')).toBeVisible();
+    await page.getByRole('radio', { name: /Duplicado/ }).click();
+    await page.getByLabel('Número de tu licencia actual').fill('Q45892014');
+    await page.getByText('Pérdida', { exact: true }).click();
+    await page.getByRole('button', { name: 'Iniciar duplicado' }).click();
+    await expect(page.getByText('EXP-2026-00002')).toBeVisible();
+    await expect(page.getByText('Día 0 de 5')).toBeVisible();
+    await capturar(page, '18-postulante-duplicado');
+    await page.goto('/postulante/documentos');
+    const fila = page.locator('li', { has: page.locator('input[type=file]') });
+    await expect(fila).toHaveCount(1); // solo la declaración jurada
+    await fila.locator('input[type=file]').setInputFiles({ name: 'declaracion.pdf', mimeType: 'application/pdf', buffer: PDF });
+    await fila.getByRole('button', { name: /Adjuntar/ }).click();
+    await expect(fila).toHaveCount(0);
+
+    const gestor = await browser.newPage();
+    await ingresar(gestor, 'gestor', /\/gestor$/);
+    await gestor.goto('/gestor/expedientes/2');
+    await gestor.getByRole('button', { name: 'Aprobar' }).click();
+    await expect(gestor.getByRole('button', { name: 'Aprobar' })).toHaveCount(0);
+
+    await page.goto('/postulante/pago');
+    await page.getByLabel('Número de operación').fill('0098765432');
+    await page.getByLabel('Fecha de pago').fill(new Date().toISOString().slice(0, 10));
+    await page.getByRole('button', { name: 'Registrar pago de S/ 38.10' }).click();
+    await expect(page.getByText('Operación 0098765432')).toBeVisible();
+
+    await gestor.reload();
+    await gestor.getByRole('button', { name: 'Verificar' }).click();
+    await expect(gestor.getByText('Pago verificado')).toBeVisible();
+    await gestor.reload();
+    await gestor.getByLabel('Detalle de Licencia no retenida ni suspendida').fill('Retenida por la papeleta M-02');
+    await gestor.getByRole('button', { name: 'No conforme: Licencia no retenida ni suspendida' }).click();
+    await expect(gestor.getByText('Licencia no retenida ni suspendida: no conforme')).toBeVisible();
+    await gestor.close();
+
+    const supervisor = await browser.newPage();
+    await ingresar(supervisor, 'supervisor', /\/supervisor$/);
+    await supervisor.goto('/supervisor/expedientes/2');
+    await supervisor.getByLabel('Rechazar el trámite').fill('La licencia está retenida según el récord del conductor');
+    await supervisor.getByRole('button', { name: 'Rechazar trámite' }).click();
+    await expect(supervisor.getByText(/Trámite EXP-2026-00002 rechazado/)).toBeVisible();
+    await capturar(supervisor, '19-supervisor-rechazo');
+    await supervisor.getByRole('link', { name: 'Reportes' }).first().click();
+    const porTramite = supervisor.getByRole('region', { name: 'Por trámite' });
+    await expect(porTramite.getByText('Duplicado')).toBeVisible();
+    await expect(supervisor.getByRole('region', { name: 'Por etapa' }).getByText('Trámite rechazado')).toBeVisible();
+    await capturar(supervisor, '20-supervisor-reportes');
+    await supervisor.close();
+
+    await page.goto('/postulante');
+    await expect(page.getByText('Trámite terminado')).toBeVisible();
+    await expect(page.getByRole('link', { name: /Ver el motivo/ })).toBeVisible();
+  });
 });
 
 test.describe('Control de acceso en el portal (EQ-02)', () => {
@@ -262,7 +319,7 @@ test.describe('Vista móvil', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
   test('el postulante navega con la barra inferior', async ({ page }) => {
     await ingresar(page, '45892014', /\/postulante$/);
-    await expect(page.getByText('EXP-2026-00001')).toBeVisible();
+    await expect(page.getByText('EXP-2026-00002', { exact: true })).toBeVisible();
     await capturar(page, '16-movil-inicio');
   });
 });

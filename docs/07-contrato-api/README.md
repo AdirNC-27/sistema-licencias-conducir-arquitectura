@@ -64,7 +64,7 @@ Todos los errores, sean del dominio, de validación o de seguridad, responden co
 
 <!-- operaciones:inicio (generado por "npm run contrato"; no editar a mano) -->
 
-**41 rutas y 49 operaciones**: 48 de negocio declaradas con `@Contrato` más `GET /health`, que genera `@nestjs/terminus`. 4 son públicas y 45 exigen token.
+**44 rutas y 52 operaciones**: 51 de negocio declaradas con `@Contrato` más `GET /health`, que genera `@nestjs/terminus`. 4 son públicas y 48 exigen token.
 
 | Recurso | Método | Ruta | Operación | Éxito | Errores | Acceso |
 |---|---|---|---|---|---|---|
@@ -77,7 +77,7 @@ Todos los errores, sean del dominio, de validación o de seguridad, responden co
 | Postulantes | GET | `/postulantes/{id}` | Datos de un postulante (el propio o, para el personal, cualquiera) | 200 | 400 401 403 404 | Token |
 | Requisitos (TUPA) | GET | `/requisitos` | Requisitos del TUPA por trámite y categoría (RF22) | 200 | 400 | Pública |
 | Expedientes y seguimiento | GET | `/expedientes` | Bandeja de expedientes del personal, con filtros y paginación | 200 | 400 401 403 | Token |
-| Expedientes y seguimiento | POST | `/expedientes` | Registrar una solicitud de licencia (RF02) | 201 | 400 401 403 409 422 | Token |
+| Expedientes y seguimiento | POST | `/expedientes` | Registrar una solicitud de emisión, revalidación o duplicado (RF02, RF25, RF26) | 201 | 400 401 403 409 422 | Token |
 | Expedientes y seguimiento | GET | `/expedientes/mios` | Mis trámites con etapa y plazo (RF10) | 200 | 401 403 | Token |
 | Expedientes y seguimiento | GET | `/expedientes/{id}` | Estado, etapa y plazo de un expediente (RF10) | 200 | 400 401 403 404 | Token |
 | Expedientes y seguimiento | PATCH | `/expedientes/{id}/categoria` | Cambiar la categoría elegida (II-B o II-C) mientras el trámite está en documentos | 200 | 400 401 403 404 409 422 | Token |
@@ -104,6 +104,7 @@ Todos los errores, sean del dominio, de validación o de seguridad, responden co
 | Revisión y emisión | GET | `/observaciones/abiertas` | Expedientes devueltos por el supervisor y aún no atendidos | 200 | 401 403 | Token |
 | Revisión y emisión | PATCH | `/observaciones/{id}/atencion` | Atender una observación del supervisor (RF11, auditable) | 200 | 400 401 403 404 409 422 | Token |
 | Revisión y emisión | PATCH | `/expedientes/{id}/emision` | Autorizar la emisión de la licencia (RF12, auditable) | 200 | 400 401 403 404 409 422 | Token |
+| Revisión y emisión | PATCH | `/expedientes/{id}/rechazo` | Rechazar el trámite (RF26, auditable) | 200 | 400 401 403 404 409 422 | Token |
 | Revisión y emisión | GET | `/expedientes/{id}/licencia` | Licencia emitida del expediente | 200 | 400 401 403 404 | Token |
 | Revisión y emisión | POST | `/expedientes/{id}/licencia` | Registrar la licencia emitida para su carga en el SNC (RF24, auditable) | 201 | 400 401 403 404 409 422 | Token |
 | Asistente virtual | GET | `/asistente/pendientes` | Mis pendientes y recordatorios | 200 | 401 | Token |
@@ -116,6 +117,8 @@ Todos los errores, sean del dominio, de validación o de seguridad, responden co
 | Asistente virtual | POST | `/asistente/contenidos` | Agregar contenido aprobado (HU25, auditable) | 201 | 400 401 403 422 | Token |
 | Asistente virtual | PUT | `/asistente/contenidos/{id}` | Modificar o desactivar contenido aprobado (HU25, auditable) | 200 | 400 401 403 404 422 | Token |
 | Notificaciones | GET | `/notificaciones/mias` | Avisos del postulante (RF13) | 200 | 401 403 | Token |
+| Reportes | GET | `/reportes/resumen` | Reporte de solicitudes, pagos, citas y evaluaciones en un periodo (RF18) | 200 | 400 401 403 422 | Token |
+| Reportes | GET | `/reportes/resumen.csv` | Descargar el reporte del periodo en CSV (RF18) | 200 | 400 401 403 422 | Token |
 | Salud | GET | `/health` | Estado de la API y de PostgreSQL (EQ-04, monitoreo con UptimeRobot) | 200 | 503 | Pública |
 
 <!-- operaciones:fin -->

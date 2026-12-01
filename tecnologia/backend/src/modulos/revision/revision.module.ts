@@ -6,6 +6,7 @@ import {
   AutorizarEmisionUseCase,
   ConsultarRevisionUseCase,
   ObservarExpedienteUseCase,
+  RechazarTramiteUseCase,
   RegistrarLicenciaUseCase,
   RegistrarVerificacionUseCase,
 } from './aplicacion/casos-de-uso';
@@ -24,6 +25,7 @@ import { RevisionController } from './presentacion/revision.controller';
     AutorizarEmisionUseCase,
     RegistrarLicenciaUseCase,
     ConsultarRevisionUseCase,
+    RechazarTramiteUseCase,
     { provide: REPOSITORIO_REVISION, useClass: RepositorioRevisionTypeOrm },
   ],
 })

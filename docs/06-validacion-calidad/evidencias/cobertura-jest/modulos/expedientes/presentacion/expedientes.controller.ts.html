@@ -23,16 +23,16 @@
         <div class='clearfix'>
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">89.74% </span>
+                <span class="strong">90.47% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>35/39</span>
+                <span class='fraction'>38/42</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>0/0</span>
+                <span class='fraction'>4/4</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>33/33</span>
+                <span class='fraction'>36/36</span>
             </div>
         
             
@@ -143,7 +143,18 @@
 <a name='L78'></a><a href='#L78'>78</a>
 <a name='L79'></a><a href='#L79'>79</a>
 <a name='L80'></a><a href='#L80'>80</a>
-<a name='L81'></a><a href='#L81'>81</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<a name='L81'></a><a href='#L81'>81</a>
+<a name='L82'></a><a href='#L82'>82</a>
+<a name='L83'></a><a href='#L83'>83</a>
+<a name='L84'></a><a href='#L84'>84</a>
+<a name='L85'></a><a href='#L85'>85</a>
+<a name='L86'></a><a href='#L86'>86</a>
+<a name='L87'></a><a href='#L87'>87</a>
+<a name='L88'></a><a href='#L88'>88</a>
+<a name='L89'></a><a href='#L89'>89</a>
+<a name='L90'></a><a href='#L90'>90</a>
+<a name='L91'></a><a href='#L91'>91</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-yes">2x</span>
@@ -157,6 +168,15 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -189,7 +209,7 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">2x</span>
-<span class="cline-any cline-yes">1x</span>
+<span class="cline-any cline-yes">2x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -232,12 +252,22 @@ import { Rol, ROLES_PERSONAL, UsuarioActual } from '../../../compartido/dominio/
 import { Roles, Usuario } from '../../../compartido/seguridad/decoradores';
 import { CambiarCategoriaUseCase, ConsultarExpedienteUseCase, CrearExpedienteUseCase } from '../aplicacion/casos-de-uso';
 import { Etapa } from '../dominio/etapa';
+import { MotivoDuplicado } from '../dominio/expediente';
 import { Contrato } from '../../../compartido/presentacion/contrato';
 import { ExpedienteRespuesta, PaginaExpedientesRespuesta } from './respuestas';
 &nbsp;
 class CrearExpedienteDto {
   @ApiProperty({ enum: TipoTramite, example: TipoTramite.EMISION }) @IsEnum(TipoTramite) tipoTramite!: TipoTramite;
   @ApiProperty({ enum: Categoria, example: Categoria.II_C }) @IsEnum(Categoria) categoria!: Categoria;
+  @ApiPropertyOptional({ description: 'Revalidación y duplicado (RF25, RF26): número de la licencia actual', example: 'Q45892014', minLength: 6, maxLength: 15 })
+  @IsOptional()
+  @IsString()
+  @Length(6, 15)
+  licenciaAnterior?: string;
+  @ApiPropertyOptional({ enum: MotivoDuplicado, description: 'Duplicado (RF26): pérdida, robo o deterioro' })
+  @IsOptional()
+  @IsEnum(MotivoDuplicado)
+  motivoDuplicado?: MotivoDuplicado;
 }
 &nbsp;
 class CambiarCategoriaDto {
@@ -267,9 +297,9 @@ export class ExpedientesController {
 &nbsp;
   @Post()
   @Roles(Rol.POSTULANTE)
-  @Contrato({ resumen: 'Registrar una solicitud de licencia (RF02)', exito: { estado: 201, descripcion: 'Expediente creado en la etapa DOCUMENTOS', tipo: ExpedienteRespuesta }, errores: [400, [403, 'Solo un postulante puede iniciar un trámite'], [409, 'Ya tiene un trámite en curso'], [422, 'En esta versión solo se atiende la emisión']] })
+  @Contrato({ resumen: 'Registrar una solicitud de emisión, revalidación o duplicado (RF02, RF25, RF26)', exito: { estado: 201, descripcion: 'Expediente creado en la etapa DOCUMENTOS', tipo: ExpedienteRespuesta }, errores: [400, [403, 'Solo un postulante puede iniciar un trámite'], [409, 'Ya tiene un trámite en curso'], [422, 'Falta el número de la licencia actual o el motivo del duplicado']] })
   registrar(@Body() dto: CrearExpedienteDto, @Usuario() usuario: UsuarioActual) {
-    return this.crear.ejecutar(usuario, dto.tipoTramite, dto.categoria);
+    return this.crear.ejecutar(usuario, { tipoTramite: dto.tipoTramite, categoria: dto.categoria, licenciaAnterior: dto.licenciaAnterior ?? null, motivoDuplicado: dto.motivoDuplicado ?? null });
   }
 &nbsp;
   @Get('mios')
@@ -310,7 +340,7 @@ export class ExpedientesController {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-30T02:43:18.546Z
+                at 2026-12-01T02:14:52.252Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>

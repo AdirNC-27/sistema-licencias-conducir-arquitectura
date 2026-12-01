@@ -137,10 +137,6 @@ const md = [
   'Leyenda: ✅ la prueba se ejecutó y pasó · ❌ falla o no se encontró · 📄 respaldado por una evidencia medida (k6, concurrencia, promptfoo), no por una prueba automática.',
   '',
   ...secciones,
-  '## Fuera de este sprint',
-  '',
-  'RF25 (revalidación), RF26 (duplicado) y RF18 quedan para el Sprint 3, como indica el [índice de especificaciones](README.md); por eso no tienen criterios en esta matriz.',
-  '',
 ].join('\n');
 
 writeFileSync(salida, md);

@@ -19,6 +19,7 @@ export const NOMBRE_ETAPA: Record<string, string> = {
   EXAMEN_MANEJO: 'examen de manejo',
   EMISION: 'emisión de la licencia',
   EMITIDA: 'licencia emitida',
+  RECHAZADA: 'trámite rechazado',
 };
 
 export interface Aviso {

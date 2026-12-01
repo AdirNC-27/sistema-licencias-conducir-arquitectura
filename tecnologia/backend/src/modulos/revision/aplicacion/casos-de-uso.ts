@@ -7,8 +7,8 @@ import { EXPEDIENTES_API, ExpedientesApi } from '../../expedientes/dominio/contr
 import { Etapa } from '../../expedientes/dominio/etapa';
 import { REPOSITORIO_REVISION, RepositorioRevision } from '../dominio/contratos';
 import { EstadoObservacion, ObservacionExpediente } from '../dominio/observacion';
-import { LicenciaEmitida, normalizarNumeroLicencia, pendientesDeEmision } from '../dominio/revision';
-import { ResultadoVerificacion, TipoVerificacion, validarVerificacion, verificacionesObligatorias } from '../dominio/verificacion';
+import { LicenciaEmitida, motivoDeRechazo, normalizarNumeroLicencia, pendientesDeEmision } from '../dominio/revision';
+import { NOMBRE_VERIFICACION, ResultadoVerificacion, TipoVerificacion, validarVerificacion, verificacionesObligatorias } from '../dominio/verificacion';
 
 export const vistaObservacion = (o: ObservacionExpediente) => ({
   id: o.id,
@@ -42,8 +42,8 @@ abstract class OperacionRevision {
 export class RegistrarVerificacionUseCase extends OperacionRevision {
   async ejecutar(expedienteId: number, tipo: TipoVerificacion, resultado: ResultadoVerificacion, detalle: string | null, gestor: UsuarioActual) {
     const expediente = await this.expedientes.obtener(expedienteId);
-    if (expediente.etapa === Etapa.EMITIDA) throw new ConflictoError(`El expediente ${expediente.numero} ya fue emitido`);
-    validarVerificacion(expediente.categoria, tipo, resultado, detalle);
+    if (expediente.terminado) throw new ConflictoError(`El expediente ${expediente.numero} ya terminó (${expediente.etapa})`);
+    validarVerificacion(expediente.categoria, tipo, resultado, detalle, expediente.tipoTramite);
     const v = await this.repositorio.registrarVerificacion({ expedienteId, tipo, resultado, detalle: detalle?.trim() || null, gestorId: gestor.id });
     this.auditar({ usuarioId: gestor.id, accion: 'VERIFICAR_PORTAL_OFICIAL', entidad: 'expediente', entidadId: expedienteId, valorAnterior: null, valorNuevo: { tipo, resultado, detalle: v.detalle } });
     return v;
@@ -84,9 +84,27 @@ export class AutorizarEmisionUseCase extends OperacionRevision {
     const expediente = await this.expedientes.obtener(expedienteId);
     expediente.exigirEtapa(Etapa.EMISION);
     const [verificaciones, observaciones] = await Promise.all([this.repositorio.verificacionesDe(expedienteId), this.repositorio.observacionesDe(expedienteId)]);
-    const pendientes = pendientesDeEmision(expediente.categoria, verificaciones, observaciones);
+    const pendientes = pendientesDeEmision(expediente.categoria, verificaciones, observaciones, expediente.tipoTramite);
     if (pendientes.length > 0) throw new ReglaNegocioError(`No se puede autorizar la emisión: ${pendientes.join('; ')}`);
     return this.expedientes.avanzarEtapa(expedienteId, Etapa.EMISION, supervisor.id);
+  }
+}
+
+/**
+ * RF26 (y cualquier trámite): el supervisor rechaza cuando una verificación oficial salió no conforme,
+ * por ejemplo, la licencia está retenida o suspendida, o hay multas pendientes. El trámite termina en
+ * RECHAZADA, queda auditado con el motivo y se avisa al postulante.
+ */
+@Injectable()
+export class RechazarTramiteUseCase extends OperacionRevision {
+  async ejecutar(expedienteId: number, motivo: string, supervisor: UsuarioActual) {
+    const expediente = await this.expedientes.obtener(expedienteId);
+    expediente.exigirEtapa(Etapa.EMISION);
+    if (motivo.trim().length < 10) throw new ReglaNegocioError('Explique el motivo del rechazo (al menos 10 caracteres)');
+    const base = motivoDeRechazo(expediente.categoria, await this.repositorio.verificacionesDe(expedienteId), expediente.tipoTramite);
+    const texto = `${motivo.trim()} (${NOMBRE_VERIFICACION[base.tipo]}: no conforme${base.detalle ? ` · ${base.detalle}` : ''})`;
+    const rechazado = await this.expedientes.rechazar(expedienteId, supervisor.id, texto);
+    return { expedienteId, numero: rechazado.numero, etapa: rechazado.etapa, motivo: texto };
   }
 }
 
@@ -117,11 +135,12 @@ export class ConsultarRevisionUseCase extends OperacionRevision {
       this.repositorio.observacionesDe(expedienteId),
       this.repositorio.licenciaDe(expedienteId),
     ]);
-    const pendientes = pendientesDeEmision(expediente.categoria, verificaciones, observaciones);
+    const pendientes = pendientesDeEmision(expediente.categoria, verificaciones, observaciones, expediente.tipoTramite);
     return {
       expedienteId,
       etapa: expediente.etapa,
-      verificacionesObligatorias: verificacionesObligatorias(expediente.categoria),
+      tipoTramite: expediente.tipoTramite,
+      verificacionesObligatorias: verificacionesObligatorias(expediente.categoria, expediente.tipoTramite),
       verificaciones,
       observaciones: observaciones.map(vistaObservacion),
       licencia: licencia ? vistaLicencia(licencia) : null,

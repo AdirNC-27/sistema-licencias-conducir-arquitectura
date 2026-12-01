@@ -2,7 +2,9 @@
 
 ## Objetivo
 
-Mostrar dónde se ejecuta cada contenedor del sistema, cómo se comunican y qué puertos expone. Esta versión corresponde al **entorno local con Docker** del Sprint 2 (ADR-010). El despliegue en la nube, con dominio, HTTPS y CDN, se agrega en el Sprint 3.
+Mostrar dónde se ejecuta cada contenedor del sistema, cómo se comunican y qué puertos expone. Hay dos entornos con las mismas imágenes: el **local con Docker** del Sprint 2 (ADR-010) y el de **producción** en un servidor con dominio y HTTPS del Sprint 3 (ADR-018).
+
+## Local
 
 ![Diagrama de despliegue local](../../img/despliegue-local.png)
 
@@ -46,3 +48,21 @@ El navegador llama a la API desde el equipo, por eso el portal usa `localhost:30
 ## Ejecutar
 
 Ver [tecnologia/README.md → Docker](../../tecnologia/README.md#docker).
+
+## Producción
+
+![Diagrama de despliegue en producción](../../img/despliegue-produccion.png)
+
+Fuente editable: [`img/fuentes/despliegue-produccion.html`](../../img/fuentes/despliegue-produccion.html).
+
+| Elemento | Tipo | Qué hace | Puerto publicado |
+|---|---|---|---|
+| Servidor virtual (VPS) | Nodo | Ubuntu 24.04 con Docker Engine; cortafuegos con 22, 80 y 443 | — |
+| `licencias-caddy` | Contenedor `caddy:2.8-alpine` | Proxy inverso: `/api/*` a la API y el resto al portal. Certificado de Let's Encrypt renovado solo, HSTS y encabezados de seguridad | 80 y 443 |
+| `licencias-portal` | Contenedor `nginx:1.27-alpine` | Portal compilado con `VITE_API_URL=/api` | — |
+| `licencias-api` | Contenedor `node:24-alpine` | Monolito NestJS, CORS solo para el dominio | — |
+| `licencias-db` | Contenedor `postgres:16-alpine` | Base de datos con clave propia | — |
+| `licencias-respaldo` | Contenedor `postgres:16-alpine` | `pg_dump` diario y limpieza de copias de más de 14 días (EQ-04) | — |
+| UptimeRobot | Servicio externo | Consulta `/api/health` cada 5 minutos y avisa por correo (EQ-04) | — |
+
+Diferencias con el entorno local: solo Caddy publica puertos, los secretos están en `despliegue/.env` (fuera de Git), el portal y la API comparten el dominio y la base tiene copia diaria. Pasos: [guía de despliegue](../09-despliegue/README.md).

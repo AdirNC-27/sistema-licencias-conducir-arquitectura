@@ -7,9 +7,9 @@
 
 | Medida | Herramienta | Resultado | Evidencia | Origen |
 |---|---|---|---|---|
-| Sin token o con token falso → 401 | Jest + Supertest | **90 de 90**: las 45 operaciones protegidas, sin token y con token falso | [`matriz-roles.e2e-spec.ts`](../../../../tecnologia/backend/test/matriz-roles.e2e-spec.ts) | Ejecutado hoy |
-| Rol sin permiso → 403 | Jest + Supertest | **120 de 120**: las 34 operaciones con `@Roles`, por cada rol que no está permitido | [matriz-rol-operacion.txt](matriz-rol-operacion.txt) | Ejecutado hoy |
-| Las respuestas rechazadas no traen datos | Jest + Supertest | En los 210 casos el cuerpo solo tiene `estado`, `error`, `mensaje` | misma prueba | Ejecutado hoy |
+| Sin token o con token falso → 401 | Jest + Supertest | **96 de 96**: las 48 operaciones protegidas, sin token y con token falso | [`matriz-roles.e2e-spec.ts`](../../../../tecnologia/backend/test/matriz-roles.e2e-spec.ts) | Ejecutado hoy |
+| Rol sin permiso → 403 | Jest + Supertest | **130 de 130**: las 37 operaciones con `@Roles`, por cada rol que no está permitido | [matriz-rol-operacion.txt](matriz-rol-operacion.txt) | Ejecutado hoy |
+| Las respuestas rechazadas no traen datos | Jest + Supertest | En los 226 casos el cuerpo solo tiene `estado`, `error`, `mensaje` | misma prueba | Ejecutado hoy |
 | Intentos de escribir en un expediente ajeno no lo cambian | Jest + Supertest | Adjuntar, pagar y reservar cita en el expediente de otro → 403; el expediente, sus documentos, pagos y citas quedan iguales | prueba «privacidad: los intentos de escribir…» en [`flujo-tramite.e2e-spec.ts`](../../../../tecnologia/backend/test/flujo-tramite.e2e-spec.ts) | Ejecutado hoy |
 | 20 accesos a expedientes ajenos → 403 | Postman + Newman | **20 de 20**: 10 operaciones de cada postulante sobre el expediente del otro (ver, documentos, pagos, citas, evaluaciones, datos personales, adjuntar, pagar, reservar, descargar) | carpeta «10 · Privacidad entre postulantes» de [newman-ejecucion.txt](../postman/newman-ejecucion.txt) | Registro del 26/11 (CI) |
 | Descarga de documentos sin token → 401 | Jest + Supertest y Newman | 401 sin token y 403 para otro postulante | prueba «sube los 4 documentos…» y [newman-ejecucion.txt](../postman/newman-ejecucion.txt) | Ejecutado hoy |

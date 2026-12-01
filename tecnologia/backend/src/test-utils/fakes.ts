@@ -5,12 +5,22 @@ import { OperacionAuditable } from '../compartido/eventos/eventos';
 import { RegistroAuditoria } from '../modulos/auditoria/dominio/registro-auditoria';
 import { ExpedientesApi } from '../modulos/expedientes/dominio/contratos';
 import { Etapa } from '../modulos/expedientes/dominio/etapa';
-import { Expediente } from '../modulos/expedientes/dominio/expediente';
+import { Expediente, MotivoDuplicado } from '../modulos/expedientes/dominio/expediente';
 
 export const usuario = (rol: Rol, extra: Partial<UsuarioActual> = {}): UsuarioActual => ({ id: 1, usuario: rol.toLowerCase(), rol, postulanteId: null, ...extra });
 
-export const expediente = (etapa: Etapa, categoria = Categoria.II_C, postulanteId = 10) =>
-  new Expediente(1, 'EXP-2026-00001', postulanteId, TipoTramite.EMISION, categoria, etapa, new Date('2026-11-16T12:00:00Z'));
+export const expediente = (etapa: Etapa, categoria = Categoria.II_C, postulanteId = 10, tramite = TipoTramite.EMISION) =>
+  new Expediente(
+    1,
+    'EXP-2026-00001',
+    postulanteId,
+    tramite,
+    categoria,
+    etapa,
+    new Date('2026-11-16T12:00:00Z'),
+    tramite === TipoTramite.EMISION ? null : 'Q45892014',
+    tramite === TipoTramite.DUPLICADO ? MotivoDuplicado.PERDIDA : null,
+  );
 
 /** Fachada de expedientes en memoria para probar casos de uso sin base de datos. */
 export class ExpedientesEnMemoria implements ExpedientesApi {
@@ -26,6 +36,12 @@ export class ExpedientesEnMemoria implements ExpedientesApi {
   async avanzarEtapa(id: number, desde: Etapa): Promise<Expediente> {
     this.actual.avanzarDesde(desde);
     this.avances.push({ id, desde });
+    return this.actual;
+  }
+  rechazos: { id: number; motivo: string }[] = [];
+  async rechazar(id: number, _usuarioId: number, motivo: string): Promise<Expediente> {
+    this.actual.rechazar();
+    this.rechazos.push({ id, motivo });
     return this.actual;
   }
 }

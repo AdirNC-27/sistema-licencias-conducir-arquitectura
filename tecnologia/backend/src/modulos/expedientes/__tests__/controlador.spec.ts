@@ -1,5 +1,6 @@
 import { Categoria, TipoTramite } from '../../../compartido/dominio/categoria';
 import { Rol, UsuarioActual } from '../../../compartido/dominio/rol';
+import { MotivoDuplicado } from '../dominio/expediente';
 import { ExpedientesController } from '../presentacion/expedientes.controller';
 
 /** RF02 · RF10 · RF20 · SDD-04: crear, consultar y cambiar la categoría del expediente. */
@@ -30,17 +31,12 @@ describe('Expedientes · controlador (RF02, RF10, RF20)', () => {
     };
   };
 
-  it('crea el trámite con el tipo y la categoría elegidos', async () => {
+  it('crea el trámite con el tipo, la categoría y, si corresponde, la licencia actual y el motivo (RF02, RF25, RF26)', async () => {
     const { crearUc, controlador } = crear();
-    await controlador.registrar(
-      { tipoTramite: TipoTramite.EMISION, categoria: Categoria.II_B },
-      postulante,
-    );
-    expect(crearUc.ejecutar).toHaveBeenCalledWith(
-      postulante,
-      TipoTramite.EMISION,
-      Categoria.II_B,
-    );
+    await controlador.registrar({ tipoTramite: TipoTramite.EMISION, categoria: Categoria.II_B }, postulante);
+    expect(crearUc.ejecutar).toHaveBeenLastCalledWith(postulante, { tipoTramite: TipoTramite.EMISION, categoria: Categoria.II_B, licenciaAnterior: null, motivoDuplicado: null });
+    await controlador.registrar({ tipoTramite: TipoTramite.DUPLICADO, categoria: Categoria.II_C, licenciaAnterior: 'Q45892014', motivoDuplicado: MotivoDuplicado.ROBO }, postulante);
+    expect(crearUc.ejecutar).toHaveBeenLastCalledWith(postulante, { tipoTramite: TipoTramite.DUPLICADO, categoria: Categoria.II_C, licenciaAnterior: 'Q45892014', motivoDuplicado: MotivoDuplicado.ROBO });
   });
 
   it('consulta mis trámites, la bandeja con filtros y el detalle', async () => {

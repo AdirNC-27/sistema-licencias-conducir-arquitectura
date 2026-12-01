@@ -40,7 +40,7 @@ Los requisitos funcionales definen las principales operaciones que debe proporci
 
 ## Relación entre módulos y actores
 
-Los requisitos se agrupan en los doce módulos del monolito definidos en el estilo arquitectónico.
+Los requisitos se agrupan en los trece módulos del monolito definidos en el estilo arquitectónico.
 
 | Módulo | Requisitos | Actores relacionados |
 |---|---|---|

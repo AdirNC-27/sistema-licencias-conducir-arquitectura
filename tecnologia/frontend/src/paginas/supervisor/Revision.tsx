@@ -2,7 +2,7 @@ import { ChipEtapa } from '../../componentes/TablaExpedientes';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../../api/cliente';
-import { fechaHora, NOMBRE_DOCUMENTO, soles, VERIFICACION, vigente } from '../../api/textos';
+import { fechaHora, NOMBRE_DOCUMENTO, nombreTramite, soles, VERIFICACION, vigente } from '../../api/textos';
 import type { Documento, Evaluacion, Expediente, Pago, PostulanteResumen, Revision as RevisionDatos } from '../../api/tipos';
 import { mensajeError, useDatos } from '../../componentes/useDatos';
 import { Avatar, Aviso, Cargando, Chip, ChipEstado, Icono } from '../../componentes/ui';
@@ -17,6 +17,7 @@ export function Revision() {
   const evaluaciones = useDatos(() => api.get<Evaluacion[]>(`/expedientes/${id}/evaluaciones`), [id]);
   const revision = useDatos(() => api.get<RevisionDatos>(`/expedientes/${id}/revision`), [id]);
   const [motivo, setMotivo] = useState('');
+  const [motivoRechazo, setMotivoRechazo] = useState('');
   const [mensaje, setMensaje] = useState<{ tipo: 'ok' | 'error'; texto: string } | null>(null);
 
   const actuar = async (accion: () => Promise<unknown>, texto: string) => {
@@ -25,6 +26,7 @@ export function Revision() {
       await accion();
       setMensaje({ tipo: 'ok', texto });
       setMotivo('');
+      setMotivoRechazo('');
       revision.recargar();
       expediente.recargar();
     } catch (e) {
@@ -37,6 +39,8 @@ export function Revision() {
   const e = expediente.datos;
   const r = revision.datos;
   const abierta = r.observaciones.find((o) => o.estado === 'ABIERTA');
+  // RF26: con una verificación oficial no conforme (licencia retenida, multas) el trámite puede rechazarse
+  const noConforme = r.verificacionesObligatorias.map((t) => vigente(r.verificaciones, t)).find((v) => v?.resultado === 'NO_CONFORME');
 
   return (
     <div className="space-y-6">
@@ -51,7 +55,7 @@ export function Revision() {
         </div>
         <div className="text-right">
           <ChipEtapa etapa={e.etapa} />
-          <p className="mt-2 text-sm text-slate-500">Licencia {e.categoria} · Día {e.plazo.diasTranscurridos}/10</p>
+          <p className="mt-2 text-sm text-slate-500">{nombreTramite(e.tipoTramite)} · licencia {e.categoria}{e.licenciaAnterior ? ` N.° ${e.licenciaAnterior}` : ''} · Día {e.plazo.diasTranscurridos}/{e.plazo.diasPlazo}</p>
         </div>
       </div>
       {mensaje && <Aviso tipo={mensaje.tipo}>{mensaje.texto}</Aviso>}
@@ -121,7 +125,9 @@ export function Revision() {
         <div className="space-y-6">
           <section className="tarjeta h-fit" aria-labelledby="t-decision">
             <h2 id="t-decision" className="mb-2 font-bold text-marca-oscuro">Decisión</h2>
-            {e.etapa === 'EMITIDA' ? (
+            {e.etapa === 'RECHAZADA' ? (
+              <Aviso tipo="error">Trámite rechazado. El postulante recibió el aviso con el motivo.</Aviso>
+            ) : e.etapa === 'EMITIDA' ? (
               <Aviso tipo="ok">Licencia emitida{r.licencia ? ` · N.° ${r.licencia.numero}` : ' · falta que el gestor registre el número para el SNC'}.</Aviso>
             ) : (
               <>
@@ -139,6 +145,16 @@ export function Revision() {
                     <textarea id="motivo" className="campo" rows={3} value={motivo} onChange={(ev) => setMotivo(ev.target.value)} placeholder="Ej.: la constancia COFIPRO del SNC no coincide con el DNI" />
                     <button className="btn-peligro mt-2 w-full" disabled={motivo.trim().length < 10} onClick={() => actuar(() => api.post(`/expedientes/${id}/observaciones`, { motivo }), 'Expediente devuelto al gestor')}>
                       <Icono nombre="undo" className="text-lg" />Devolver al gestor
+                    </button>
+                  </div>
+                )}
+                {noConforme && e.etapa === 'EMISION' && (
+                  <div className="mt-5 border-t border-slate-100 pt-4">
+                    <label htmlFor="rechazo" className="etiqueta">Rechazar el trámite</label>
+                    <p className="mb-2 text-xs text-slate-600">{VERIFICACION[noConforme.tipo].nombre}: no conforme{noConforme.detalle ? ` · ${noConforme.detalle}` : ''}. El postulante recibirá el motivo.</p>
+                    <textarea id="rechazo" className="campo" rows={3} value={motivoRechazo} onChange={(ev) => setMotivoRechazo(ev.target.value)} placeholder="Ej.: la licencia está retenida según el récord del conductor" />
+                    <button className="btn-peligro mt-2 w-full" disabled={motivoRechazo.trim().length < 10} onClick={() => actuar(() => api.patch(`/expedientes/${id}/rechazo`, { motivo: motivoRechazo.trim() }), `Trámite ${e.numero} rechazado. Se notificó al postulante.`)}>
+                      <Icono nombre="cancel" className="text-lg" />Rechazar trámite
                     </button>
                   </div>
                 )}

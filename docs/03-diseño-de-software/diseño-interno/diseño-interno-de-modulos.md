@@ -10,7 +10,7 @@
 
 Este documento describe **cómo se organiza el código dentro de un módulo** del backend. Tiene tres objetivos:
 
-1. Definir una estructura de carpetas común para los 12 módulos.
+1. Definir una estructura de carpetas común para los 13 módulos.
 2. Mostrar cómo se aplica Clean Architecture en un módulo real.
 3. Servir de guía para programar los demás módulos de la misma forma.
 

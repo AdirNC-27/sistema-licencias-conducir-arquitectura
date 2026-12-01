@@ -26,8 +26,8 @@ export interface OpcionesContrato {
     /** Clase de respuesta documentada; se omite solo en descargas de archivo. */
     tipo?: Type<unknown>;
     lista?: boolean;
-    /** La respuesta es el archivo (PDF, JPG o PNG), no JSON. */
-    archivo?: boolean;
+    /** La respuesta es un archivo, no JSON: PDF, JPG o PNG salvo que se indiquen otros tipos. */
+    archivo?: boolean | string[];
   };
   /** Errores que la operación puede devolver. Un código solo usa la descripción por defecto; [código, texto] la reemplaza. */
   errores?: (CodigoError | [CodigoError, string])[];
@@ -54,7 +54,7 @@ export function Contrato(o: OpcionesContrato) {
           status: estado,
           description: o.exito.descripcion,
           content: Object.fromEntries(
-            TIPOS_ARCHIVO.map((t) => [
+            (Array.isArray(o.exito.archivo) ? o.exito.archivo : TIPOS_ARCHIVO).map((t) => [
               t,
               { schema: { type: 'string', format: 'binary' } },
             ]),

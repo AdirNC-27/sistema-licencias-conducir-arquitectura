@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { nombreEtapa } from '../api/textos';
+import { nombreEtapa, nombreTramite } from '../api/textos';
 import type { Etapa, Expediente } from '../api/tipos';
 import { Avatar, Icono } from './ui';
 import { useNombres } from './useNombres';
@@ -12,6 +12,7 @@ const ETAPA: Record<Etapa, [string, string]> = {
   EXAMEN_MANEJO: ['two_wheeler', 'bg-acento-claro text-orange-700 ring-orange-200'],
   EMISION: ['shield', 'bg-amber-50 text-amber-700 ring-amber-200'],
   EMITIDA: ['badge', 'bg-emerald-50 text-emerald-700 ring-emerald-200'],
+  RECHAZADA: ['cancel', 'bg-red-50 text-red-700 ring-red-200'],
 };
 
 export function ChipEtapa({ etapa, corto = false }: { etapa: Etapa; corto?: boolean }) {
@@ -28,7 +29,7 @@ function Plazo({ e }: { e: Expediente }) {
       <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
         <div className={`h-full rounded-full ${color}`} style={{ width: `${Math.min(100, e.plazo.porcentaje)}%` }} />
       </div>
-      <p className={`mt-1 whitespace-nowrap text-xs font-medium ${texto}`}>{e.plazo.vencido ? 'Plazo vencido' : `Día ${e.plazo.diasTranscurridos} de 10`}</p>
+      <p className={`mt-1 whitespace-nowrap text-xs font-medium ${texto}`}>{e.plazo.vencido ? 'Plazo vencido' : `Día ${e.plazo.diasTranscurridos} de ${e.plazo.diasPlazo}`}</p>
     </div>
   );
 }
@@ -48,7 +49,7 @@ export function TablaExpedientes({ expedientes, accion, elegido, compacto = fals
               const p = nombres.get(e.postulanteId);
               return (
                 <tr key={e.id} className={`transition ${elegido === e.id ? 'bg-marca-claro/60' : 'hover:bg-fondo'}`}>
-                  {!compacto && <td className="whitespace-nowrap px-4 py-3 font-bold text-marca">{e.numero}</td>}
+                  {!compacto && <td className="whitespace-nowrap px-4 py-3"><p className="font-bold text-marca">{e.numero}</p>{e.tipoTramite !== 'EMISION' && <p className="text-xs font-semibold text-slate-500">{nombreTramite(e.tipoTramite)}</p>}</td>}
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <Avatar nombre={p?.nombre} />
@@ -75,7 +76,7 @@ export function TablaExpedientes({ expedientes, accion, elegido, compacto = fals
               <div className="flex items-center justify-between gap-2"><p className="font-bold text-marca">{e.numero}</p><ChipEtapa etapa={e.etapa} /></div>
               <div className="mt-2 flex items-center gap-3">
                 <Avatar nombre={p?.nombre} />
-                <div><p className="font-medium capitalize">{p?.nombre.toLowerCase() ?? '…'}</p><p className="text-xs text-slate-500">DNI {p?.dni} · {e.categoria}</p></div>
+                <div><p className="font-medium capitalize">{p?.nombre.toLowerCase() ?? '…'}</p><p className="text-xs text-slate-500">DNI {p?.dni} · {e.categoria}{e.tipoTramite !== 'EMISION' && ` · ${nombreTramite(e.tipoTramite)}`}</p></div>
               </div>
               <div className="my-3"><Plazo e={e} /></div>
               {accion(e)}

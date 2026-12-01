@@ -1,6 +1,6 @@
-# EQ-01 · Matriz rol × operación (test/matriz-roles.e2e-spec.ts) · 2026-11-26
-# 44 operaciones protegidas: 44 sin token → 401 y 44 con token falso → 401.
-# 33 operaciones restringidas por rol: cada rol sin permiso → 403, con solo el formato de error en la respuesta.
+# EQ-01 · Matriz rol × operación (test/matriz-roles.e2e-spec.ts) · 2026-11-30
+# 48 operaciones protegidas: 48 sin token → 401 y 48 con token falso → 401.
+# 37 operaciones restringidas por rol: cada rol sin permiso → 403, con solo el formato de error en la respuesta.
 # Rol · método · ruta (todas respondieron 403)
 GESTOR POST /api/asistente/consultas
 EVALUADOR POST /api/asistente/consultas
@@ -57,6 +57,10 @@ GESTOR POST /api/expedientes
 EVALUADOR POST /api/expedientes
 SUPERVISOR POST /api/expedientes
 ADMINISTRADOR POST /api/expedientes
+GESTOR PATCH /api/expedientes/1/categoria
+EVALUADOR PATCH /api/expedientes/1/categoria
+SUPERVISOR PATCH /api/expedientes/1/categoria
+ADMINISTRADOR PATCH /api/expedientes/1/categoria
 GESTOR POST /api/expedientes/1/citas
 EVALUADOR POST /api/expedientes/1/citas
 SUPERVISOR POST /api/expedientes/1/citas
@@ -85,6 +89,10 @@ GESTOR POST /api/expedientes/1/pagos
 EVALUADOR POST /api/expedientes/1/pagos
 SUPERVISOR POST /api/expedientes/1/pagos
 ADMINISTRADOR POST /api/expedientes/1/pagos
+POSTULANTE PATCH /api/expedientes/1/rechazo
+GESTOR PATCH /api/expedientes/1/rechazo
+EVALUADOR PATCH /api/expedientes/1/rechazo
+ADMINISTRADOR PATCH /api/expedientes/1/rechazo
 POSTULANTE GET /api/expedientes/1/revision
 POSTULANTE POST /api/expedientes/1/verificaciones
 EVALUADOR POST /api/expedientes/1/verificaciones
@@ -110,6 +118,12 @@ EVALUADOR PATCH /api/pagos/1/verificacion
 SUPERVISOR PATCH /api/pagos/1/verificacion
 ADMINISTRADOR PATCH /api/pagos/1/verificacion
 POSTULANTE GET /api/postulantes
+POSTULANTE GET /api/reportes/resumen
+GESTOR GET /api/reportes/resumen
+EVALUADOR GET /api/reportes/resumen
+POSTULANTE GET /api/reportes/resumen.csv
+GESTOR GET /api/reportes/resumen.csv
+EVALUADOR GET /api/reportes/resumen.csv
 POSTULANTE GET /api/usuarios
 GESTOR GET /api/usuarios
 EVALUADOR GET /api/usuarios

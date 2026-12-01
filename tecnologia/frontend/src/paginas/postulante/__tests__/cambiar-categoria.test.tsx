@@ -15,7 +15,10 @@ describe('Cambiar la categoría del trámite', () => {
     categoria: 'II-C',
     etapa: 'DOCUMENTOS',
     creadoEn: '2026-11-20T10:00:00Z',
-    plazo: { diasTranscurridos: 1, diasRestantes: 9, vencido: false, porcentaje: 10 },
+    plazo: { diasPlazo: 10, diasTranscurridos: 1, diasRestantes: 9, vencido: false, porcentaje: 10 },
+    ruta: ['DOCUMENTOS', 'PAGO', 'CITA', 'EXAMEN_CONOCIMIENTOS', 'EXAMEN_MANEJO', 'EMISION', 'EMITIDA'],
+    licenciaAnterior: null,
+    motivoDuplicado: null,
   };
   afterEach(() => vi.restoreAllMocks());
 

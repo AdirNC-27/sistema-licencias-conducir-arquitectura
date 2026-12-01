@@ -35,4 +35,11 @@ describe('Notificaciones · Observer (RF13)', () => {
     await listener.alResponderConsulta({ consultaId: 4, postulanteId: 10, pregunta: 'a'.repeat(120) } as never);
     expect(avisos.guardar).toHaveBeenLastCalledWith(expect.objectContaining({ texto: expect.stringContaining(`«${'a'.repeat(77)}...»`) }));
   });
+
+  it('avisa el rechazo del trámite con su motivo (RF26)', async () => {
+    const { servicio, listener } = crear(true);
+    await listener.alCambiarEtapa({ expedienteId: 1, numero: 'EXP-2026-00001', postulanteId: 10, etapaAnterior: 'EMISION', etapaNueva: 'RECHAZADA', motivo: 'La licencia está retenida' });
+    expect(servicio.enviar).toHaveBeenCalledWith(expect.objectContaining({ asunto: 'Tu trámite EXP-2026-00001 fue rechazado', texto: expect.stringContaining('Motivo: La licencia está retenida.') }));
+  });
 });
+

@@ -21,6 +21,7 @@ import { Registro } from './paginas/publico/Registro';
 import { Emision } from './paginas/supervisor/Emision';
 import { PorValidar } from './paginas/supervisor/PorValidar';
 import { Revision } from './paginas/supervisor/Revision';
+import { Reportes } from './paginas/compartido/Reportes';
 import { INICIO_POR_ROL, ProveedorSesion, useSesion } from './sesion/sesion';
 
 /** Protege cada área por rol. La API vuelve a validar el rol en cada petición (EQ-01, EQ-02). */
@@ -65,12 +66,14 @@ export default function App() {
             <Route index element={<PorValidar />} />
             <Route path="emision" element={<Emision />} />
             <Route path="expedientes/:id" element={<Revision />} />
+            <Route path="reportes" element={<Reportes />} />
             <Route path="auditoria" element={<Auditoria />} />
           </Route>
           <Route path="/admin" element={area('ADMINISTRADOR')}>
             <Route index element={<Usuarios />} />
             <Route path="cupos" element={<Cupos />} />
             <Route path="contenidos" element={<Contenidos />} />
+            <Route path="reportes" element={<Reportes />} />
             <Route path="auditoria" element={<Auditoria />} />
           </Route>
           <Route path="*" element={<Raiz />} />

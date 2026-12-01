@@ -24,5 +24,6 @@ target/
 .env
 .env.*
 !.env.example
+!.env.produccion.ejemplo
 # capturas de Stitch sin corregir
 prototipo/**/*.png

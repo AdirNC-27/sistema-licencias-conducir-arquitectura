@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { DataSource } from 'typeorm';
-import { Categoria } from '../../../compartido/dominio/categoria';
+import { Categoria, TipoTramite } from '../../../compartido/dominio/categoria';
 import { TipoDocumento } from '../../documentos/dominio/documento';
 import { Etapa } from '../../expedientes/dominio/etapa';
 import { ResultadoVerificacion, TipoVerificacion, Verificacion } from '../../revision/dominio/verificacion';
@@ -45,9 +45,11 @@ export class LecturaPendientesSql implements LecturaPendientes {
       [fecha, hasta],
     );
     const consultas: { creado_en: Date }[] = await this.db.query(`SELECT creado_en FROM consultas_asistente WHERE origen = 'DERIVADA' AND respondida_en IS NULL`);
-    const abiertos: { numero: string; creado_en: Date }[] = await this.db.query(`SELECT numero, creado_en FROM expedientes WHERE etapa <> 'EMITIDA'`);
-    const emision: { id: number; numero: string; categoria: Categoria; abierta: boolean }[] = await this.db.query(
-      `SELECT e.id, e.numero, e.categoria,
+    const abiertos: { numero: string; creado_en: Date; tipo_tramite: TipoTramite }[] = await this.db.query(
+      `SELECT numero, creado_en, tipo_tramite FROM expedientes WHERE etapa NOT IN ('EMITIDA', 'RECHAZADA')`,
+    );
+    const emision: { id: number; numero: string; categoria: Categoria; tipo_tramite: TipoTramite; abierta: boolean }[] = await this.db.query(
+      `SELECT e.id, e.numero, e.categoria, e.tipo_tramite,
          EXISTS (SELECT 1 FROM observaciones_expediente o WHERE o.expediente_id = e.id AND o.estado = 'ABIERTA') AS abierta
        FROM expedientes e WHERE e.etapa = 'EMISION'`,
     );
@@ -73,12 +75,13 @@ export class LecturaPendientesSql implements LecturaPendientes {
       enEmision: emision.map((e) => ({
         numero: e.numero,
         categoria: e.categoria,
+        tipoTramite: e.tipo_tramite,
         observacionAbierta: e.abierta,
         verificaciones: verificaciones
           .filter((v) => v.expediente_id === e.id)
           .map((v): Verificacion => ({ id: v.id, expedienteId: v.expediente_id, tipo: v.tipo, resultado: v.resultado, detalle: null, gestorId: 0, registradoEn: v.registrado_en })),
       })),
-      abiertos: abiertos.map((a) => ({ numero: a.numero, creadoEn: new Date(a.creado_en) })),
+      abiertos: abiertos.map((a) => ({ numero: a.numero, creadoEn: new Date(a.creado_en), tipoTramite: a.tipo_tramite })),
       cupos: cupos.map((c) => ({ fecha: c.fecha, tipo: c.tipo, libres: entero(c.libres) })),
     };
   }
@@ -93,8 +96,8 @@ export class LecturaPendientesSql implements LecturaPendientes {
   }
 
   async datosPostulante(postulanteId: number, hoy: Date): Promise<DatosPostulante | null> {
-    const [e]: { id: number; numero: string; categoria: Categoria; etapa: Etapa; creado_en: Date }[] = await this.db.query(
-      `SELECT id, numero, categoria, etapa, creado_en FROM expedientes WHERE postulante_id = $1 ORDER BY id DESC LIMIT 1`,
+    const [e]: { id: number; numero: string; categoria: Categoria; tipo_tramite: TipoTramite; etapa: Etapa; creado_en: Date }[] = await this.db.query(
+      `SELECT id, numero, categoria, tipo_tramite, etapa, creado_en FROM expedientes WHERE postulante_id = $1 ORDER BY id DESC LIMIT 1`,
       [postulanteId],
     );
     if (!e) return null;
@@ -122,6 +125,7 @@ export class LecturaPendientesSql implements LecturaPendientes {
     return {
       numero: e.numero,
       categoria: e.categoria,
+      tipoTramite: e.tipo_tramite,
       etapa: e.etapa,
       creadoEn: new Date(e.creado_en),
       documentos: documentos.map((d) => ({ tipo: d.tipo, estado: d.estado, observacion: d.observacion, fechaEmision: d.fecha_emision ? new Date(`${d.fecha_emision}T00:00:00Z`) : null })),

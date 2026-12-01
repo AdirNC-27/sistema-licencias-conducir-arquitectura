@@ -8,7 +8,7 @@ Colección de pruebas funcionales y de contrato de la API. Recorre el trámite c
 
 | Archivo | Contenido |
 |---|---|
-| `licencias-clase-b.postman_collection.json` | 151 solicitudes en 11 carpetas |
+| `licencias-clase-b.postman_collection.json` | 173 solicitudes en 12 carpetas |
 | `local.postman_environment.json` | Variable `baseUrl` = `http://localhost:3000/api` |
 | `archivos/` | PDF de prueba y un `.txt` para el caso de formato no permitido |
 | `generar-coleccion.mjs` | Genera la colección a partir del contrato OpenAPI |
@@ -28,6 +28,7 @@ Colección de pruebas funcionales y de contrato de la API. Recorre el trámite c
 | 09 Seguridad | Sin token y token falso (401), postulante en áreas del personal (403) | EQ-01 |
 | 10 Privacidad | **20 accesos de un postulante al trámite del otro: 20 de 20 con 403** | EQ-02 |
 | 11 Asistente | Respuesta con contenido aprobado, estado del trámite, pedido de acción y pregunta ajena derivados, respuesta del gestor, contenido del administrador, pendientes por rol y asistente del personal | RF14, RF15, HU25 |
+| 12 Duplicado, revalidación y reportes | Duplicado sin motivo (422), tasa de S/ 38.10, rechazo sin verificación no conforme (422), rechazo por el gestor (403), rechazo (200) y repetido (409), revalidación sin licencia (422), reporte del supervisor, CSV, periodo inválido (422 y 400), gestor sin acceso (403) | RF25, RF26, RF18 |
 
 ## Requisito
 

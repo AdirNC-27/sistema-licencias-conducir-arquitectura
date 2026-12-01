@@ -156,7 +156,7 @@ describe('Asistente · estado del trámite y entidades', () => {
 
   it('describe la etapa, el plazo y el siguiente paso', () => {
     expect(describirEstado(expediente(Etapa.PAGO), hoy)).toBe(
-      'Tu trámite EXP-2026-00001 (II-C) está en la etapa: pago. Lleva 2 de 10 días hábiles del plazo legal. Siguiente paso: paga la tasa en el SAT Huamanga o en el banco y registra el número de operación en «Pago».',
+      'Tu trámite de emisión EXP-2026-00001 (II-C) está en la etapa: pago. Lleva 2 de 10 días hábiles del plazo legal. Siguiente paso: paga la tasa en el SAT Huamanga o en el banco y registra el número de operación en «Pago».',
     );
     expect(describirEstado(expediente(Etapa.EMITIDA, Categoria.II_B), hoy)).toContain('licencia emitida');
     expect(describirEstado(null)).toContain('Aún no tienes un trámite');

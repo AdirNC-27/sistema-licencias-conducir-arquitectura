@@ -379,10 +379,89 @@ describe('Flujo completo del trámite de emisión (e2e)', () => {
     });
   });
 
+  describe('Revalidación, duplicado, rechazo y reportes (RF25, RF26, RF18)', () => {
+    let duplicadoId = 0;
+    let revalidacionId = 0;
+    const hoy = new Date().toISOString().slice(0, 10);
+    const subirYAprobar = async (id: number, rol: string, tipos: string[]) => {
+      for (const tipo of tipos) {
+        await http.post(`/api/expedientes/${id}/documentos`).set(auth(rol)).field('tipo', tipo).field('fechaEmision', hoy).attach('archivo', pdf, { filename: `${tipo}.pdf`, contentType: 'application/pdf' }).expect(201);
+      }
+      for (const d of (await http.get(`/api/expedientes/${id}/documentos`).set(auth('gestor')).expect(200)).body) {
+        await http.patch(`/api/documentos/${d.id}/revision`).set(auth('gestor')).send({ estado: 'APROBADO' }).expect(200);
+      }
+    };
+    const pagarYVerificar = async (id: number, rol: string, monto: number, operacion: string) => {
+      const p = await http.post(`/api/expedientes/${id}/pagos`).set(auth(rol)).send({ numeroOperacion: operacion, monto, fechaPago: hoy }).expect(201);
+      await http.patch(`/api/pagos/${p.body.id}/verificacion`).set(auth('gestor')).send({ estado: 'VERIFICADO' }).expect(200);
+    };
+
+    it('el duplicado pide la licencia y el motivo, y tiene su propia ruta y plazo (RF26)', async () => {
+      await http.post('/api/expedientes').set(auth('ana')).send({ tipoTramite: 'DUPLICADO', categoria: 'II-B', licenciaAnterior: 'Q70112233' }).expect(422);
+      await http.post('/api/expedientes').set(auth('ana')).send({ tipoTramite: 'DUPLICADO', categoria: 'II-B', licenciaAnterior: 'Q70112233', motivoDuplicado: 'OLVIDO' }).expect(400);
+      const r = await http.post('/api/expedientes').set(auth('ana')).send({ tipoTramite: 'DUPLICADO', categoria: 'II-B', licenciaAnterior: 'q70112233', motivoDuplicado: 'ROBO' }).expect(201);
+      duplicadoId = r.body.id;
+      expect(r.body).toMatchObject({ tipoTramite: 'DUPLICADO', licenciaAnterior: 'Q70112233', motivoDuplicado: 'ROBO', ruta: ['DOCUMENTOS', 'PAGO', 'EMISION', 'EMITIDA'] });
+      expect(r.body.plazo.diasPlazo).toBe(5);
+    });
+
+    it('el duplicado solo exige la declaración jurada y la tasa de S/ 38.10; luego pasa a EMISION (RF26)', async () => {
+      await subirYAprobar(duplicadoId, 'ana', ['DECLARACION_JURADA']);
+      const pago = await http.post(`/api/expedientes/${duplicadoId}/pagos`).set(auth('ana')).send({ numeroOperacion: 'E2E-DUP-0', monto: 69.9, fechaPago: hoy }).expect(422);
+      expect(pago.body.mensaje).toContain('S/ 38.10');
+      await pagarYVerificar(duplicadoId, 'ana', 38.1, 'E2E-DUP-1');
+      const revision = await http.get(`/api/expedientes/${duplicadoId}/revision`).set(auth('supervisor')).expect(200);
+      expect(revision.body).toMatchObject({ etapa: 'EMISION', tipoTramite: 'DUPLICADO', verificacionesObligatorias: ['ESTADO_LICENCIA', 'SANCIONES'] });
+    });
+
+    it('con la licencia retenida el supervisor rechaza el trámite indicando el motivo (RF26, RF12)', async () => {
+      const ruta = `/api/expedientes/${duplicadoId}/rechazo`;
+      await http.patch(ruta).set(auth('supervisor')).send({ motivo: 'Licencia retenida en el récord' }).expect(422); // aún no hay verificación no conforme
+      await http.post(`/api/expedientes/${duplicadoId}/verificaciones`).set(auth('gestor')).send({ tipo: 'ESTADO_LICENCIA', resultado: 'NO_CONFORME', detalle: 'Retenida por la papeleta M-02' }).expect(201);
+      await http.post(`/api/expedientes/${duplicadoId}/verificaciones`).set(auth('gestor')).send({ tipo: 'SNC_COFIPRO', resultado: 'CONFORME' }).expect(422);
+      await http.patch(ruta).set(auth('supervisor')).send({ motivo: 'corto' }).expect(400);
+      await http.patch(ruta).set(auth('gestor')).send({ motivo: 'Licencia retenida en el récord' }).expect(403);
+      const r = await http.patch(ruta).set(auth('supervisor')).send({ motivo: 'Licencia retenida en el récord' }).expect(200);
+      expect(r.body).toMatchObject({ expedienteId: duplicadoId, etapa: 'RECHAZADA' });
+      expect(r.body.motivo).toContain('Retenida por la papeleta M-02');
+      await http.patch(ruta).set(auth('supervisor')).send({ motivo: 'Licencia retenida en el récord' }).expect(409);
+      await http.post(`/api/expedientes/${duplicadoId}/verificaciones`).set(auth('gestor')).send({ tipo: 'SANCIONES', resultado: 'CONFORME' }).expect(409);
+      expect((await http.get(`/api/expedientes/${duplicadoId}`).set(auth('ana')).expect(200)).body.etapa).toBe('RECHAZADA');
+    });
+
+    it('la revalidación cobra S/ 59.70 y pasa a la cita de conocimientos (RF25)', async () => {
+      const r = await http.post('/api/expedientes').set(auth('45892014')).send({ tipoTramite: 'REVALIDACION', categoria: 'II-C', licenciaAnterior: 'Q45892014' }).expect(201);
+      revalidacionId = r.body.id;
+      expect(r.body.ruta).toEqual(['DOCUMENTOS', 'PAGO', 'CITA', 'EXAMEN_CONOCIMIENTOS', 'EMISION', 'EMITIDA']);
+      const requisitos = await http.get('/api/requisitos?tramite=REVALIDACION&categoria=II-C').expect(200);
+      expect(requisitos.body).toMatchObject({ tasa: 59.7, plazoDiasHabiles: 10 });
+      await subirYAprobar(revalidacionId, '45892014', ['DECLARACION_JURADA', 'CERTIFICADO_MEDICO', 'FOTOGRAFIA']);
+      await http.post(`/api/expedientes/${revalidacionId}/pagos`).set(auth('45892014')).send({ numeroOperacion: 'E2E-REV-0', monto: 69.4, fechaPago: hoy }).expect(422);
+      await pagarYVerificar(revalidacionId, '45892014', 59.7, 'E2E-REV-1');
+      expect((await http.get(`/api/expedientes/${revalidacionId}`).set(auth('45892014')).expect(200)).body.etapa).toBe('CITA');
+    });
+
+    it('el supervisor y el administrador ven el reporte del periodo; nadie más (RF18)', async () => {
+      await http.get('/api/reportes/resumen').expect(401);
+      for (const rol of ['45892014', 'gestor', 'evaluador']) await http.get('/api/reportes/resumen').set(auth(rol)).expect(403);
+      const r = await http.get('/api/reportes/resumen').set(auth('supervisor')).expect(200);
+      expect(r.body.solicitudes).toMatchObject({ total: 3, emitidas: 1, rechazadas: 1, enCurso: 1, porTipo: { EMISION: 1, REVALIDACION: 1, DUPLICADO: 1 } });
+      expect(r.body.pagos.recaudado).toBe(167.2);
+      expect(r.body.citas.find((c: { tipo: string }) => c.tipo === 'CONOCIMIENTOS').reservadas).toBe(1);
+      expect(r.body.evaluaciones.find((e: { tipo: string }) => e.tipo === 'CONOCIMIENTOS')).toMatchObject({ aprobados: 1, conIntentos: 1, aprobadosAlPrimerIntento: 1 });
+      expect(JSON.stringify(r.body)).not.toMatch(/45892014|70112233|HUAMAN/); // sin datos personales
+      const csv = await http.get('/api/reportes/resumen.csv').set(auth('admin')).expect(200);
+      expect(csv.headers['content-type']).toContain('text/csv');
+      expect(csv.text).toContain('Solicitudes;Rechazadas;1');
+      await http.get('/api/reportes/resumen?desde=2026-12-31&hasta=2026-01-01').set(auth('admin')).expect(422);
+      await http.get('/api/reportes/resumen?desde=31-12-2026').set(auth('admin')).expect(400);
+    });
+  });
+
   it('las operaciones importantes quedan en auditoría con usuario, fecha y valores (EQ-07)', async () => {
     const r = await http.get('/api/auditoria').set(auth('admin')).expect(200);
     const acciones = new Set(r.body.map((a: { accion: string }) => a.accion));
-    // Las 17 operaciones auditables (EQ-07): estas 16 en el trámite y CAMBIAR_ROL en la prueba siguiente
+    // Las 18 operaciones auditables (EQ-07): estas 17 en el trámite y CAMBIAR_ROL en la prueba siguiente
     for (const accion of [
       'APROBAR_DOCUMENTO',
       'OBSERVAR_DOCUMENTO',
@@ -393,6 +472,7 @@ describe('Flujo completo del trámite de emisión (e2e)', () => {
       'CAMBIAR_ETAPA',
       'CAMBIAR_CATEGORIA',
       'AUTORIZAR_EMISION',
+      'RECHAZAR_TRAMITE',
       'INTENTO_MODIFICAR_BLOQUEADO',
       'VERIFICAR_PORTAL_OFICIAL',
       'OBSERVAR_EXPEDIENTE',

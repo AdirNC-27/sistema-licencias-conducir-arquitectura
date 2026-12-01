@@ -1,7 +1,7 @@
 import { Controller, Get, Inject, Query } from '@nestjs/common';
 import { ApiPropertyOptional, ApiTags } from '@nestjs/swagger';
 import { IsEnum, IsOptional } from 'class-validator';
-import { Categoria, TASA_EMISION, TipoTramite } from '../../../compartido/dominio/categoria';
+import { Categoria, PLAZO_POR_TRAMITE, tasaDelTramite, TipoTramite } from '../../../compartido/dominio/categoria';
 import { Publico } from '../../../compartido/seguridad/decoradores';
 import { REPOSITORIO_REQUISITOS, RepositorioRequisitos } from '../dominio/requisito';
 import { Contrato } from '../../../compartido/presentacion/contrato';
@@ -25,8 +25,8 @@ export class RequisitosController {
     return {
       tramite: consulta.tramite,
       categoria: consulta.categoria,
-      tasa: consulta.tramite === TipoTramite.EMISION ? TASA_EMISION[consulta.categoria] : null,
-      plazoDiasHabiles: 10,
+      tasa: tasaDelTramite(consulta.tramite, consulta.categoria),
+      plazoDiasHabiles: PLAZO_POR_TRAMITE[consulta.tramite],
       consultaOficial: 'https://licencias.mtc.gob.pe/#/index',
       requisitos: requisitos.map((r) => ({ orden: r.orden, descripcion: r.descripcion, documento: r.codigoDocumento })),
     };

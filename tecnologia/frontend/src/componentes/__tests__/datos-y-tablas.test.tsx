@@ -15,7 +15,10 @@ const expediente = (id: number, extra: Partial<Expediente> = {}): Expediente => 
   categoria: 'II-B',
   etapa: 'DOCUMENTOS',
   creadoEn: '2026-11-20T10:00:00Z',
-  plazo: { diasTranscurridos: 3, diasRestantes: 7, vencido: false, porcentaje: 30 },
+  plazo: { diasPlazo: 10, diasTranscurridos: 3, diasRestantes: 7, vencido: false, porcentaje: 30 },
+  ruta: ['DOCUMENTOS', 'PAGO', 'CITA', 'EXAMEN_CONOCIMIENTOS', 'EXAMEN_MANEJO', 'EMISION', 'EMITIDA'],
+  licenciaAnterior: null,
+  motivoDuplicado: null,
   ...extra,
 });
 
@@ -83,7 +86,7 @@ describe('Tabla de expedientes del personal', () => {
       { id: 11, dni: '45892014', nombre: 'JUAN QUISPE', correo: '', celular: '' },
       { id: 12, dni: '70123456', nombre: 'ANA HUAMÁN', correo: '', celular: '' },
     ]);
-    const vencido = expediente(2, { etapa: 'PAGO', categoria: 'II-C', plazo: { diasTranscurridos: 12, diasRestantes: 0, vencido: true, porcentaje: 120 } });
+    const vencido = expediente(2, { etapa: 'PAGO', categoria: 'II-C', plazo: { diasPlazo: 10, diasTranscurridos: 12, diasRestantes: 0, vencido: true, porcentaje: 120 } });
     render(<TablaExpedientes expedientes={[expediente(1), vencido]} accion={(e) => <button>Abrir {e.numero}</button>} />);
     expect(get).toHaveBeenCalledTimes(1);
     expect(get).toHaveBeenCalledWith('/postulantes?ids=11,12');

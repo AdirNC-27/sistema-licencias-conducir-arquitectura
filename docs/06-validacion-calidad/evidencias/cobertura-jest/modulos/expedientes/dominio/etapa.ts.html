@@ -25,14 +25,14 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Statements</span>
-                <span class='fraction'>12/12</span>
+                <span class='fraction'>17/17</span>
             </div>
         
             
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>6/6</span>
+                <span class='fraction'>7/7</span>
             </div>
         
             
@@ -46,7 +46,7 @@
             <div class='fl pad1y space-right2'>
                 <span class="strong">100% </span>
                 <span class="quiet">Lines</span>
-                <span class='fraction'>12/12</span>
+                <span class='fraction'>17/17</span>
             </div>
         
             
@@ -88,18 +88,32 @@
 <a name='L23'></a><a href='#L23'>23</a>
 <a name='L24'></a><a href='#L24'>24</a>
 <a name='L25'></a><a href='#L25'>25</a>
-<a name='L26'></a><a href='#L26'>26</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">17x</span>
+<a name='L26'></a><a href='#L26'>26</a>
+<a name='L27'></a><a href='#L27'>27</a>
+<a name='L28'></a><a href='#L28'>28</a>
+<a name='L29'></a><a href='#L29'>29</a>
+<a name='L30'></a><a href='#L30'>30</a>
+<a name='L31'></a><a href='#L31'>31</a>
+<a name='L32'></a><a href='#L32'>32</a>
+<a name='L33'></a><a href='#L33'>33</a>
+<a name='L34'></a><a href='#L34'>34</a>
+<a name='L35'></a><a href='#L35'>35</a>
+<a name='L36'></a><a href='#L36'>36</a>
+<a name='L37'></a><a href='#L37'>37</a>
+<a name='L38'></a><a href='#L38'>38</a>
+<a name='L39'></a><a href='#L39'>39</a></td><td class="line-coverage quiet"><span class="cline-any cline-yes">18x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">17x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">18x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -108,12 +122,26 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">18x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">17x</span>
-<span class="cline-any cline-yes">11x</span>
-<span class="cline-any cline-yes">11x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">/** Etapas del trámite en orden obligatorio (RF20). */
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-yes">18x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">import { TipoTramite } from '../../../compartido/dominio/categoria';
+&nbsp;
+/** Etapas del trámite. Cada tipo de trámite recorre las suyas en orden obligatorio (RF20). */
 export enum Etapa {
   DOCUMENTOS = 'DOCUMENTOS',
   PAGO = 'PAGO',
@@ -122,21 +150,32 @@ export enum Etapa {
   EXAMEN_MANEJO = 'EXAMEN_MANEJO',
   EMISION = 'EMISION',
   EMITIDA = 'EMITIDA',
+  /** RF26: el trámite termina sin licencia (por ejemplo, la licencia está retenida o suspendida). */
+  RECHAZADA = 'RECHAZADA',
 }
 &nbsp;
-export const ORDEN_ETAPAS: Etapa[] = [
-  Etapa.DOCUMENTOS,
-  Etapa.PAGO,
-  Etapa.CITA,
-  Etapa.EXAMEN_CONOCIMIENTOS,
-  Etapa.EXAMEN_MANEJO,
-  Etapa.EMISION,
-  Etapa.EMITIDA,
-];
+/**
+ * Ruta de cada trámite (TUPA MPH):
+ * - Emisión: los dos exámenes.
+ * - Revalidación (RF25): sin examen de manejo; el de conocimientos sí se rinde.
+ * - Duplicado (RF26): sin exámenes; solo la declaración, el pago y la verificación.
+ */
+export const RUTA_DEL_TRAMITE: Record&lt;TipoTramite, Etapa[]&gt; = {
+  [TipoTramite.EMISION]: [Etapa.DOCUMENTOS, Etapa.PAGO, Etapa.CITA, Etapa.EXAMEN_CONOCIMIENTOS, Etapa.EXAMEN_MANEJO, Etapa.EMISION, Etapa.EMITIDA],
+  [TipoTramite.REVALIDACION]: [Etapa.DOCUMENTOS, Etapa.PAGO, Etapa.CITA, Etapa.EXAMEN_CONOCIMIENTOS, Etapa.EMISION, Etapa.EMITIDA],
+  [TipoTramite.DUPLICADO]: [Etapa.DOCUMENTOS, Etapa.PAGO, Etapa.EMISION, Etapa.EMITIDA],
+};
 &nbsp;
-export function siguienteEtapa(actual: Etapa): Etapa | null {
-  const i = ORDEN_ETAPAS.indexOf(actual);
-  return i &gt;= 0 &amp;&amp; i &lt; ORDEN_ETAPAS.length - 1 ? ORDEN_ETAPAS[i + 1] : null;
+/** Ruta de la emisión, la más larga. */
+export const ORDEN_ETAPAS: Etapa[] = RUTA_DEL_TRAMITE[TipoTramite.EMISION];
+&nbsp;
+/** Etapas en las que el trámite ya terminó. */
+export const ETAPAS_FINALES: Etapa[] = [Etapa.EMITIDA, Etapa.RECHAZADA];
+&nbsp;
+export function siguienteEtapa(actual: Etapa, tipo: TipoTramite = TipoTramite.EMISION): Etapa | null {
+  const ruta = RUTA_DEL_TRAMITE[tipo];
+  const i = ruta.indexOf(actual);
+  return i &gt;= 0 &amp;&amp; i &lt; ruta.length - 1 ? ruta[i + 1] : null;
 }
 &nbsp;</pre></td></tr></table></pre>
 
@@ -145,7 +184,7 @@ export function siguienteEtapa(actual: Etapa): Etapa | null {
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-11-30T02:43:18.546Z
+                at 2026-12-01T02:14:52.252Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
