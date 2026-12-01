@@ -10,8 +10,8 @@ const PANTALLAS: { usuario: string | null; rutas: string[] }[] = [
   { usuario: '45892014', rutas: ['/postulante', '/postulante/documentos', '/postulante/pago', '/postulante/cita', '/postulante/resultados', '/postulante/avisos', '/postulante?chat=abierto'] },
   { usuario: 'gestor', rutas: ['/gestor', '/gestor/consultas', '/gestor?chat=abierto'] },
   { usuario: 'evaluador', rutas: ['/evaluador', '/evaluador?chat=abierto'] },
-  { usuario: 'supervisor', rutas: ['/supervisor', '/supervisor/emision', '/supervisor/auditoria', '/supervisor?chat=abierto'] },
-  { usuario: 'admin', rutas: ['/admin', '/admin/cupos', '/admin/contenidos', '/admin?chat=abierto'] },
+  { usuario: 'supervisor', rutas: ['/supervisor', '/supervisor/emision', '/supervisor/auditoria', '/supervisor/reportes', '/supervisor?chat=abierto'] },
+  { usuario: 'admin', rutas: ['/admin', '/admin/cupos', '/admin/contenidos', '/admin/reportes', '/admin?chat=abierto'] },
 ];
 
 async function ingresar(page: Page, usuario: string) {

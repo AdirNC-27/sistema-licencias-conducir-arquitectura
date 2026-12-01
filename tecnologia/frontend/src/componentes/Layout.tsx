@@ -33,12 +33,14 @@ export const MENU: Record<Rol, Opcion[]> = {
   SUPERVISOR: [
     { ruta: '/supervisor', texto: 'Resultados por validar', icono: 'verified' },
     { ruta: '/supervisor/emision', texto: 'Autorizar emisión', icono: 'badge' },
+    { ruta: '/supervisor/reportes', texto: 'Reportes', icono: 'reportes' },
     { ruta: '/supervisor/auditoria', texto: 'Auditoría', icono: 'history' },
   ],
   ADMINISTRADOR: [
     { ruta: '/admin', texto: 'Usuarios y roles', icono: 'group' },
     { ruta: '/admin/cupos', texto: 'Días y cupos', icono: 'calendar_month' },
     { ruta: '/admin/contenidos', texto: 'Contenido del asistente', icono: 'menu_book' },
+    { ruta: '/admin/reportes', texto: 'Reportes', icono: 'reportes' },
     { ruta: '/admin/auditoria', texto: 'Auditoría', icono: 'history' },
   ],
 };

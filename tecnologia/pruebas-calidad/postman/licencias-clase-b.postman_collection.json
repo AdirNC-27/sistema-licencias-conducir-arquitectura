@@ -610,7 +610,7 @@
                 "exec": [
                   "pm.test('Responde 201', () => pm.response.to.have.status(201));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (201)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.collectionVariables.set('expedienteId', cuerpo.id);",
@@ -780,7 +780,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('Queda en II-B y sigue en documentos', () => { pm.expect(cuerpo.categoria).to.eql('II-B'); pm.expect(cuerpo.etapa).to.eql('DOCUMENTOS'); });"
@@ -1010,7 +1010,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('Vuelve a II-C', () => pm.expect(cuerpo.categoria).to.eql('II-C'));"
@@ -1068,7 +1068,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false}};",
+                  "const esquema = {\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false}};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('Incluye el trámite', () => pm.expect(cuerpo.map((e) => e.id)).to.include(pm.collectionVariables.get('expedienteId')));"
@@ -1111,7 +1111,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('El expediente está en DOCUMENTOS', () => pm.expect(cuerpo.etapa).to.eql('DOCUMENTOS'));"
@@ -1238,7 +1238,7 @@
                 "exec": [
                   "pm.test('Responde 201', () => pm.response.to.have.status(201));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (201)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.collectionVariables.set('expediente2Id', cuerpo.id);"
@@ -1353,7 +1353,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"total\":{\"type\":\"number\"},\"pagina\":{\"type\":\"number\"},\"tamano\":{\"type\":\"number\"},\"datos\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false}}},\"required\":[\"total\",\"pagina\",\"tamano\",\"datos\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"total\":{\"type\":\"number\"},\"pagina\":{\"type\":\"number\"},\"tamano\":{\"type\":\"number\"},\"datos\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false}}},\"required\":[\"total\",\"pagina\",\"tamano\",\"datos\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('Muestra los dos trámites', () => pm.expect(cuerpo.total).to.be.at.least(2));"
@@ -2209,7 +2209,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('El expediente está en PAGO', () => pm.expect(cuerpo.etapa).to.eql('PAGO'));"
@@ -2546,7 +2546,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('El expediente está en CITA', () => pm.expect(cuerpo.etapa).to.eql('CITA'));"
@@ -2981,7 +2981,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('El expediente está en EXAMEN_CONOCIMIENTOS', () => pm.expect(cuerpo.etapa).to.eql('EXAMEN_CONOCIMIENTOS'));"
@@ -3714,7 +3714,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('El expediente está en EMISION', () => pm.expect(cuerpo.etapa).to.eql('EMISION'));"
@@ -3762,7 +3762,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"verificacionesObligatorias\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\"]}},\"verificaciones\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false}},\"observaciones\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"motivo\":{\"type\":\"string\"},\"estado\":{\"type\":\"string\",\"enum\":[\"ABIERTA\",\"ATENDIDA\"]},\"supervisorId\":{\"type\":\"number\"},\"creadoEn\":{\"type\":\"string\"},\"respuesta\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":[\"number\",\"null\"]},\"atendidaEn\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"id\",\"expedienteId\",\"motivo\",\"estado\",\"supervisorId\",\"creadoEn\",\"respuesta\",\"gestorId\",\"atendidaEn\"],\"additionalProperties\":false}},\"licencia\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"gestorId\":{\"type\":\"number\"},\"registradaEn\":{\"type\":\"string\"}},\"required\":[\"expedienteId\",\"numero\",\"gestorId\",\"registradaEn\"],\"additionalProperties\":false},{\"type\":\"null\"}]},\"pendientes\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"listoParaEmitir\":{\"type\":\"boolean\"}},\"required\":[\"expedienteId\",\"etapa\",\"verificacionesObligatorias\",\"verificaciones\",\"observaciones\",\"licencia\",\"pendientes\",\"listoParaEmitir\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"verificacionesObligatorias\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\",\"ESTADO_LICENCIA\"]}},\"verificaciones\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\",\"ESTADO_LICENCIA\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false}},\"observaciones\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"motivo\":{\"type\":\"string\"},\"estado\":{\"type\":\"string\",\"enum\":[\"ABIERTA\",\"ATENDIDA\"]},\"supervisorId\":{\"type\":\"number\"},\"creadoEn\":{\"type\":\"string\"},\"respuesta\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":[\"number\",\"null\"]},\"atendidaEn\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"id\",\"expedienteId\",\"motivo\",\"estado\",\"supervisorId\",\"creadoEn\",\"respuesta\",\"gestorId\",\"atendidaEn\"],\"additionalProperties\":false}},\"licencia\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"gestorId\":{\"type\":\"number\"},\"registradaEn\":{\"type\":\"string\"}},\"required\":[\"expedienteId\",\"numero\",\"gestorId\",\"registradaEn\"],\"additionalProperties\":false},{\"type\":\"null\"}]},\"pendientes\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"listoParaEmitir\":{\"type\":\"boolean\"}},\"required\":[\"expedienteId\",\"etapa\",\"tipoTramite\",\"verificacionesObligatorias\",\"verificaciones\",\"observaciones\",\"licencia\",\"pendientes\",\"listoParaEmitir\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('II-C: certificado, COFIPRO y sanciones', () => pm.expect(cuerpo.verificacionesObligatorias).to.eql(['SNC_CERTIFICADO_MEDICO', 'SNC_COFIPRO', 'SANCIONES']));",
@@ -3894,7 +3894,7 @@
                 "exec": [
                   "pm.test('Responde 201', () => pm.response.to.have.status(201));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\",\"ESTADO_LICENCIA\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (201)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();"
                 ]
@@ -3951,7 +3951,7 @@
                 "exec": [
                   "pm.test('Responde 201', () => pm.response.to.have.status(201));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\",\"ESTADO_LICENCIA\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (201)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();"
                 ]
@@ -4065,7 +4065,7 @@
                 "exec": [
                   "pm.test('Responde 201', () => pm.response.to.have.status(201));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\",\"ESTADO_LICENCIA\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (201)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();"
                 ]
@@ -4166,7 +4166,7 @@
                 "exec": [
                   "pm.test('Responde 201', () => pm.response.to.have.status(201));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\",\"ESTADO_LICENCIA\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (201)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();"
                 ]
@@ -4598,7 +4598,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]},\"verificacionesObligatorias\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\"]}},\"verificaciones\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false}},\"observaciones\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"motivo\":{\"type\":\"string\"},\"estado\":{\"type\":\"string\",\"enum\":[\"ABIERTA\",\"ATENDIDA\"]},\"supervisorId\":{\"type\":\"number\"},\"creadoEn\":{\"type\":\"string\"},\"respuesta\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":[\"number\",\"null\"]},\"atendidaEn\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"id\",\"expedienteId\",\"motivo\",\"estado\",\"supervisorId\",\"creadoEn\",\"respuesta\",\"gestorId\",\"atendidaEn\"],\"additionalProperties\":false}},\"licencia\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"gestorId\":{\"type\":\"number\"},\"registradaEn\":{\"type\":\"string\"}},\"required\":[\"expedienteId\",\"numero\",\"gestorId\",\"registradaEn\"],\"additionalProperties\":false},{\"type\":\"null\"}]},\"pendientes\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"listoParaEmitir\":{\"type\":\"boolean\"}},\"required\":[\"expedienteId\",\"etapa\",\"verificacionesObligatorias\",\"verificaciones\",\"observaciones\",\"licencia\",\"pendientes\",\"listoParaEmitir\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"verificacionesObligatorias\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\",\"ESTADO_LICENCIA\"]}},\"verificaciones\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\",\"ESTADO_LICENCIA\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false}},\"observaciones\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"motivo\":{\"type\":\"string\"},\"estado\":{\"type\":\"string\",\"enum\":[\"ABIERTA\",\"ATENDIDA\"]},\"supervisorId\":{\"type\":\"number\"},\"creadoEn\":{\"type\":\"string\"},\"respuesta\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":[\"number\",\"null\"]},\"atendidaEn\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"id\",\"expedienteId\",\"motivo\",\"estado\",\"supervisorId\",\"creadoEn\",\"respuesta\",\"gestorId\",\"atendidaEn\"],\"additionalProperties\":false}},\"licencia\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"gestorId\":{\"type\":\"number\"},\"registradaEn\":{\"type\":\"string\"}},\"required\":[\"expedienteId\",\"numero\",\"gestorId\",\"registradaEn\"],\"additionalProperties\":false},{\"type\":\"null\"}]},\"pendientes\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"listoParaEmitir\":{\"type\":\"boolean\"}},\"required\":[\"expedienteId\",\"etapa\",\"tipoTramite\",\"verificacionesObligatorias\",\"verificaciones\",\"observaciones\",\"licencia\",\"pendientes\",\"listoParaEmitir\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('Sin pendientes', () => { pm.expect(cuerpo.pendientes).to.eql([]); pm.expect(cuerpo.listoParaEmitir).to.eql(true); });"
@@ -4685,7 +4685,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\"]}},\"required\":[\"expedienteId\",\"numero\",\"etapa\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"required\":[\"expedienteId\",\"numero\",\"etapa\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('El expediente está en EMITIDA', () => pm.expect(cuerpo.etapa).to.eql('EMITIDA'));"
@@ -7746,6 +7746,1188 @@
                   "language": "json"
                 }
               }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "12 · Duplicado, rechazo, revalidación y reportes (RF25, RF26, RF18)",
+      "description": "El postulante 45892014 ya tiene su licencia emitida (carpeta 08): pide un duplicado, que se rechaza por licencia retenida, y luego una revalidación. Al final, el reporte del supervisor.",
+      "item": [
+        {
+          "name": "Duplicado sin motivo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (422)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Mensaje: motivo del duplicado', () => pm.expect(cuerpo.mensaje).to.include('motivo del duplicado'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPostulante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoTramite\": \"DUPLICADO\",\n  \"categoria\": \"II-C\",\n  \"licenciaAnterior\": \"Q{{numeroOperacion}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Solicitar duplicado por robo (RF26)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (201)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.collectionVariables.set('duplicadoId', cuerpo.id);",
+                  "pm.test('Ruta corta: documentos, pago y emisión', () => pm.expect(cuerpo.ruta).to.eql(['DOCUMENTOS', 'PAGO', 'EMISION', 'EMITIDA']));",
+                  "pm.test('Plazo de 5 días hábiles', () => pm.expect(cuerpo.plazo.diasPlazo).to.eql(5));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPostulante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoTramite\": \"DUPLICADO\",\n  \"categoria\": \"II-C\",\n  \"licenciaAnterior\": \"Q{{numeroOperacion}}\",\n  \"motivoDuplicado\": \"ROBO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Adjuntar la declaración jurada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"DECLARACION_JURADA\",\"CERTIFICADO_MEDICO\",\"FOTOGRAFIA\",\"CONSTANCIA_COFIPRO\"]},\"estado\":{\"type\":\"string\",\"enum\":[\"PENDIENTE\",\"APROBADO\",\"OBSERVADO\"]},\"observacion\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"estado\",\"observacion\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (201)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.collectionVariables.set('documentoDuplicadoId', cuerpo.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{duplicadoId}}/documentos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{duplicadoId}}",
+                "documentos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPostulante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "tipo",
+                  "value": "DECLARACION_JURADA",
+                  "type": "text"
+                },
+                {
+                  "key": "archivo",
+                  "type": "file",
+                  "src": "archivos/documento.pdf"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "El gestor aprueba la declaración: pasa a PAGO",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"DECLARACION_JURADA\",\"CERTIFICADO_MEDICO\",\"FOTOGRAFIA\",\"CONSTANCIA_COFIPRO\"]},\"estado\":{\"type\":\"string\",\"enum\":[\"PENDIENTE\",\"APROBADO\",\"OBSERVADO\"]},\"observacion\":{\"type\":[\"string\",\"null\"]},\"expedienteCompleto\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"estado\",\"observacion\",\"expedienteCompleto\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/documentos/{{documentoDuplicadoId}}/revision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "documentos",
+                "{{documentoDuplicadoId}}",
+                "revision"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenGestor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"APROBADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pago con la tasa de emisión",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (422)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Mensaje: S/ 38.10', () => pm.expect(cuerpo.mensaje).to.include('S/ 38.10'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{duplicadoId}}/pagos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{duplicadoId}}",
+                "pagos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPostulante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroOperacion\": \"D{{numeroOperacion}}\",\n  \"monto\": 69.4,\n  \"fechaPago\": \"{{ayer}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pago de S/ 38.10",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"numeroOperacion\":{\"type\":\"string\"},\"monto\":{\"type\":\"number\"},\"fechaPago\":{\"type\":\"string\"},\"estado\":{\"type\":\"string\",\"enum\":[\"PENDIENTE\",\"VERIFICADO\",\"OBSERVADO\",\"RECHAZADO\"]},\"observacion\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"id\",\"expedienteId\",\"numeroOperacion\",\"monto\",\"fechaPago\",\"estado\",\"observacion\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (201)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.collectionVariables.set('pagoDuplicadoId', cuerpo.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{duplicadoId}}/pagos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{duplicadoId}}",
+                "pagos"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPostulante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroOperacion\": \"D{{numeroOperacion}}\",\n  \"monto\": 38.1,\n  \"fechaPago\": \"{{ayer}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "El gestor verifica el pago: pasa a EMISION",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"numeroOperacion\":{\"type\":\"string\"},\"monto\":{\"type\":\"number\"},\"fechaPago\":{\"type\":\"string\"},\"estado\":{\"type\":\"string\",\"enum\":[\"PENDIENTE\",\"VERIFICADO\",\"OBSERVADO\",\"RECHAZADO\"]},\"observacion\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"id\",\"expedienteId\",\"numeroOperacion\",\"monto\",\"fechaPago\",\"estado\",\"observacion\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/pagos/{{pagoDuplicadoId}}/verificacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pagos",
+                "{{pagoDuplicadoId}}",
+                "verificacion"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenGestor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"estado\": \"VERIFICADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Revisión del duplicado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"verificacionesObligatorias\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\",\"ESTADO_LICENCIA\"]}},\"verificaciones\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\",\"ESTADO_LICENCIA\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false}},\"observaciones\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"motivo\":{\"type\":\"string\"},\"estado\":{\"type\":\"string\",\"enum\":[\"ABIERTA\",\"ATENDIDA\"]},\"supervisorId\":{\"type\":\"number\"},\"creadoEn\":{\"type\":\"string\"},\"respuesta\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":[\"number\",\"null\"]},\"atendidaEn\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"id\",\"expedienteId\",\"motivo\",\"estado\",\"supervisorId\",\"creadoEn\",\"respuesta\",\"gestorId\",\"atendidaEn\"],\"additionalProperties\":false}},\"licencia\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"gestorId\":{\"type\":\"number\"},\"registradaEn\":{\"type\":\"string\"}},\"required\":[\"expedienteId\",\"numero\",\"gestorId\",\"registradaEn\"],\"additionalProperties\":false},{\"type\":\"null\"}]},\"pendientes\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}},\"listoParaEmitir\":{\"type\":\"boolean\"}},\"required\":[\"expedienteId\",\"etapa\",\"tipoTramite\",\"verificacionesObligatorias\",\"verificaciones\",\"observaciones\",\"licencia\",\"pendientes\",\"listoParaEmitir\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Verifica estado de la licencia y sanciones', () => pm.expect(cuerpo.verificacionesObligatorias).to.eql(['ESTADO_LICENCIA', 'SANCIONES']));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{duplicadoId}}/revision",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{duplicadoId}}",
+                "revision"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenSupervisor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Rechazar sin verificación no conforme",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (422)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Mensaje: no conforme', () => pm.expect(cuerpo.mensaje).to.include('no conforme'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{duplicadoId}}/rechazo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{duplicadoId}}",
+                "rechazo"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenSupervisor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"La licencia está retenida\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Récord: licencia retenida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"expedienteId\":{\"type\":\"number\"},\"tipo\":{\"type\":\"string\",\"enum\":[\"SNC_CERTIFICADO_MEDICO\",\"SNC_COFIPRO\",\"SANCIONES\",\"ESTADO_LICENCIA\"]},\"resultado\":{\"type\":\"string\",\"enum\":[\"CONFORME\",\"NO_CONFORME\"]},\"detalle\":{\"type\":[\"string\",\"null\"]},\"gestorId\":{\"type\":\"number\"},\"registradoEn\":{\"type\":\"string\"}},\"required\":[\"id\",\"expedienteId\",\"tipo\",\"resultado\",\"detalle\",\"gestorId\",\"registradoEn\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (201)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{duplicadoId}}/verificaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{duplicadoId}}",
+                "verificaciones"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenGestor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"ESTADO_LICENCIA\",\n  \"resultado\": \"NO_CONFORME\",\n  \"detalle\": \"Retenida por la papeleta M-02\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "El gestor no rechaza trámites",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (403)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{duplicadoId}}/rechazo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{duplicadoId}}",
+                "rechazo"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenGestor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"La licencia está retenida\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Rechazo con motivo corto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (400)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{duplicadoId}}/rechazo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{duplicadoId}}",
+                "rechazo"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenSupervisor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"retenida\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "El supervisor rechaza el duplicado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"expedienteId\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"motivo\":{\"type\":\"string\"}},\"required\":[\"expedienteId\",\"numero\",\"etapa\",\"motivo\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('El expediente está en RECHAZADA', () => pm.expect(cuerpo.etapa).to.eql('RECHAZADA'));",
+                  "pm.test('El motivo incluye la verificación', () => pm.expect(cuerpo.motivo).to.include('papeleta M-02'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{duplicadoId}}/rechazo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{duplicadoId}}",
+                "rechazo"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenSupervisor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"La licencia está retenida\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Rechazar dos veces",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (409)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{duplicadoId}}/rechazo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{duplicadoId}}",
+                "rechazo"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenSupervisor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"La licencia está retenida\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Requisitos de la revalidación",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"tramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"tasa\":{\"type\":[\"number\",\"null\"]},\"plazoDiasHabiles\":{\"type\":\"number\"},\"consultaOficial\":{\"type\":\"string\"},\"requisitos\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"orden\":{\"type\":\"number\"},\"descripcion\":{\"type\":\"string\"},\"documento\":{\"type\":[\"string\",\"null\"]}},\"required\":[\"orden\",\"descripcion\",\"documento\"],\"additionalProperties\":false}}},\"required\":[\"tramite\",\"categoria\",\"tasa\",\"plazoDiasHabiles\",\"consultaOficial\",\"requisitos\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('S/ 59.70 y 10 días hábiles', () => { pm.expect(cuerpo.tasa).to.eql(59.7); pm.expect(cuerpo.plazoDiasHabiles).to.eql(10); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/requisitos?tramite=REVALIDACION&categoria=II-C",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "requisitos"
+              ],
+              "query": [
+                {
+                  "key": "tramite",
+                  "value": "REVALIDACION"
+                },
+                {
+                  "key": "categoria",
+                  "value": "II-C"
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Revalidación sin el número de licencia",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (422)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Mensaje: número de su licencia', () => pm.expect(cuerpo.mensaje).to.include('número de su licencia'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPostulante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoTramite\": \"REVALIDACION\",\n  \"categoria\": \"II-C\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Solicitar la revalidación (RF25)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"numero\":{\"type\":\"string\"},\"postulanteId\":{\"type\":\"number\"},\"tipoTramite\":{\"type\":\"string\",\"enum\":[\"EMISION\",\"REVALIDACION\",\"DUPLICADO\"]},\"categoria\":{\"type\":\"string\",\"enum\":[\"II-B\",\"II-C\"]},\"etapa\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]},\"ruta\":{\"type\":\"array\",\"items\":{\"type\":\"string\",\"enum\":[\"DOCUMENTOS\",\"PAGO\",\"CITA\",\"EXAMEN_CONOCIMIENTOS\",\"EXAMEN_MANEJO\",\"EMISION\",\"EMITIDA\",\"RECHAZADA\"]}},\"licenciaAnterior\":{\"type\":[\"string\",\"null\"]},\"motivoDuplicado\":{\"anyOf\":[{\"type\":\"string\",\"enum\":[\"PERDIDA\",\"ROBO\",\"DETERIORO\"]},{\"type\":\"null\"}]},\"creadoEn\":{\"type\":\"string\"},\"plazo\":{\"type\":\"object\",\"properties\":{\"diasPlazo\":{\"type\":\"number\"},\"diasTranscurridos\":{\"type\":\"number\"},\"diasRestantes\":{\"type\":\"number\"},\"vencido\":{\"type\":\"boolean\"},\"porcentaje\":{\"type\":\"number\"}},\"required\":[\"diasPlazo\",\"diasTranscurridos\",\"diasRestantes\",\"vencido\",\"porcentaje\"],\"additionalProperties\":false}},\"required\":[\"id\",\"numero\",\"postulanteId\",\"tipoTramite\",\"categoria\",\"etapa\",\"ruta\",\"licenciaAnterior\",\"motivoDuplicado\",\"creadoEn\",\"plazo\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (201)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Sin examen de manejo', () => pm.expect(cuerpo.ruta).to.eql(['DOCUMENTOS', 'PAGO', 'CITA', 'EXAMEN_CONOCIMIENTOS', 'EMISION', 'EMITIDA']));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPostulante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipoTramite\": \"REVALIDACION\",\n  \"categoria\": \"II-C\",\n  \"licenciaAnterior\": \"Q{{numeroOperacion}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Reporte del periodo (RF18)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"periodo\":{\"type\":\"object\",\"properties\":{\"desde\":{\"type\":\"string\"},\"hasta\":{\"type\":\"string\"}},\"required\":[\"desde\",\"hasta\"],\"additionalProperties\":false},\"solicitudes\":{\"type\":\"object\",\"properties\":{\"total\":{\"type\":\"number\"},\"emitidas\":{\"type\":\"number\"},\"rechazadas\":{\"type\":\"number\"},\"enCurso\":{\"type\":\"number\"},\"enCursoConPlazoVencido\":{\"type\":\"number\"},\"porTipo\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"integer\"}},\"porCategoria\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"integer\"}},\"porEtapa\":{\"type\":\"object\",\"additionalProperties\":{\"type\":\"integer\"}}},\"required\":[\"total\",\"emitidas\",\"rechazadas\",\"enCurso\",\"enCursoConPlazoVencido\",\"porTipo\",\"porCategoria\",\"porEtapa\"],\"additionalProperties\":false},\"pagos\":{\"type\":\"object\",\"properties\":{\"porEstado\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"string\"},\"cantidad\":{\"type\":\"number\"},\"monto\":{\"type\":\"number\"}},\"required\":[\"estado\",\"cantidad\",\"monto\"],\"additionalProperties\":false}},\"recaudado\":{\"type\":\"number\"}},\"required\":[\"porEstado\",\"recaudado\"],\"additionalProperties\":false},\"citas\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"tipo\":{\"type\":\"string\"},\"reservadas\":{\"type\":\"number\"},\"capacidad\":{\"type\":\"number\"},\"ocupados\":{\"type\":\"number\"},\"ocupacion\":{\"type\":\"number\"}},\"required\":[\"tipo\",\"reservadas\",\"capacidad\",\"ocupados\",\"ocupacion\"],\"additionalProperties\":false}},\"evaluaciones\":{\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"tipo\":{\"type\":\"string\"},\"aprobados\":{\"type\":\"number\"},\"agotados\":{\"type\":\"number\"},\"enCurso\":{\"type\":\"number\"},\"intentosDesaprobados\":{\"type\":\"number\"},\"aprobadosAlPrimerIntento\":{\"type\":\"number\"},\"conIntentos\":{\"type\":\"number\"},\"aprobacionPrimerIntento\":{\"type\":\"number\"}},\"required\":[\"tipo\",\"aprobados\",\"agotados\",\"enCurso\",\"intentosDesaprobados\",\"aprobadosAlPrimerIntento\",\"conIntentos\",\"aprobacionPrimerIntento\"],\"additionalProperties\":false}}},\"required\":[\"periodo\",\"solicitudes\",\"pagos\",\"citas\",\"evaluaciones\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Cuenta los tres tipos de trámite', () => pm.expect(cuerpo.solicitudes.porTipo).to.include.keys('EMISION', 'REVALIDACION', 'DUPLICADO'));",
+                  "pm.test('Incluye el rechazo', () => pm.expect(cuerpo.solicitudes.rechazadas).to.be.at.least(1));",
+                  "pm.test('Recaudado verificado mayor a cero', () => pm.expect(cuerpo.pagos.recaudado).to.be.above(0));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/resumen",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "resumen"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenSupervisor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Reporte en CSV",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('Es un CSV para Excel', () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('text/csv'); pm.expect(pm.response.text()).to.include('Sección;Indicador;Valor'); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/resumen.csv",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "resumen.csv"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Periodo invertido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (422)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/resumen?desde=2026-12-31&hasta=2026-01-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "resumen"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "2026-12-31"
+                },
+                {
+                  "key": "hasta",
+                  "value": "2026-01-01"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Fecha con otro formato",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (400)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/resumen?desde=31-12-2026",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "resumen"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "31-12-2026"
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "El gestor no ve reportes",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (403)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/resumen",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "resumen"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenGestor}}",
+                  "type": "string"
+                }
+              ]
             }
           }
         }

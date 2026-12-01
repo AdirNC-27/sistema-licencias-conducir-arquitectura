@@ -15,6 +15,10 @@ export class NotificarListener {
 
   @OnEvent(EVENTOS.ETAPA_CAMBIADA, { async: true, promisify: true })
   async alCambiarEtapa(e: EtapaCambiada): Promise<void> {
+    if (e.etapaNueva === 'RECHAZADA') {
+      await this.avisar(e.postulanteId, `Tu trámite ${e.numero} fue rechazado`, `La Subgerencia de Tránsito rechazó tu expediente ${e.numero}. Motivo: ${e.motivo ?? 'sin detalle'}. Puedes acercarte al MAC para más información.`);
+      return;
+    }
     await this.avisar(e.postulanteId, `Tu trámite ${e.numero} avanzó`, `Tu expediente ${e.numero} pasó a la etapa: ${NOMBRE_ETAPA[e.etapaNueva] ?? e.etapaNueva}.`);
   }
 

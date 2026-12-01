@@ -28,7 +28,7 @@ Cada componente es un módulo del monolito. Todos se despliegan juntos en una so
 | Expedientes | `expedientes` (etapas y plazo) y `revision` (verificaciones en el SNC y sanciones, observaciones del supervisor, emisión y licencia). `revision` usa la fachada de `expedientes`; si estuviera dentro, la emisión y la fachada se necesitarían mutuamente |
 | Requisitos y documentos | `requisitos` y `documentos` |
 | Seguimiento | dentro de `expedientes` (plazo legal) |
-| Administración | dentro de `identidad` (roles) y `asistente` (contenido aprobado); los reportes (RF18) quedan para el sprint 3 |
+| Administración | `identidad` (roles), `asistente` (contenido aprobado) y `reportes` (RF18: modelo de lectura en SQL, ADR-017) |
 
 ## Comunicación entre módulos
 

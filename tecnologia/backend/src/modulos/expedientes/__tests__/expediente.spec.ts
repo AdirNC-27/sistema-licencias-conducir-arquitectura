@@ -7,7 +7,7 @@ import { CambiarCategoriaUseCase, ConsultarExpedienteUseCase, CrearExpedienteUse
 import { ExpedientesFacade } from '../aplicacion/expedientes.facade';
 import { RepositorioExpedientes } from '../dominio/contratos';
 import { Etapa, ORDEN_ETAPAS, siguienteEtapa } from '../dominio/etapa';
-import { Expediente } from '../dominio/expediente';
+import { Expediente, MotivoDuplicado } from '../dominio/expediente';
 import { calcularPlazo, diasHabilesEntre } from '../dominio/plazo';
 
 describe('Expediente · etapas en orden (RF20)', () => {
@@ -60,8 +60,9 @@ describe('Plazo legal de 10 días hábiles (RF10)', () => {
 class RepoEnMemoria implements RepositorioExpedientes {
   datos: Expediente[] = [];
   activo = false;
-  async crear(d: { postulanteId: number; tipoTramite: TipoTramite; categoria: Categoria }) {
-    const e = new Expediente(this.datos.length + 1, `EXP-2026-0000${this.datos.length + 1}`, d.postulanteId, d.tipoTramite, d.categoria, Etapa.DOCUMENTOS, new Date());
+  async crear(d: { postulanteId: number; tipoTramite: TipoTramite; categoria: Categoria; licenciaAnterior?: string | null; motivoDuplicado?: MotivoDuplicado | null }) {
+    const n = this.datos.length + 1;
+    const e = new Expediente(n, `EXP-2026-0000${n}`, d.postulanteId, d.tipoTramite, d.categoria, Etapa.DOCUMENTOS, new Date(), d.licenciaAnterior ?? null, d.motivoDuplicado ?? null);
     this.datos.push(e);
     return e;
   }
@@ -89,23 +90,23 @@ describe('Casos de uso de Expedientes', () => {
 
   it('crea una solicitud de emisión en etapa DOCUMENTOS (RF02)', async () => {
     const repo = new RepoEnMemoria();
-    const v = await new CrearExpedienteUseCase(repo).ejecutar(postulante, TipoTramite.EMISION, Categoria.II_C);
+    const v = await new CrearExpedienteUseCase(repo).ejecutar(postulante, { tipoTramite: TipoTramite.EMISION, categoria: Categoria.II_C });
     expect(v.etapa).toBe(Etapa.DOCUMENTOS);
     expect(v.plazo.diasRestantes).toBe(10);
   });
 
-  it('rechaza un segundo trámite activo, otro tipo de trámite o un usuario que no es postulante', async () => {
+  it('rechaza un segundo trámite activo, un duplicado sin número de licencia o un usuario que no es postulante', async () => {
     const repo = new RepoEnMemoria();
     const caso = new CrearExpedienteUseCase(repo);
     repo.activo = true;
-    await expect(caso.ejecutar(postulante, TipoTramite.EMISION, Categoria.II_B)).rejects.toThrow(ConflictoError);
-    await expect(caso.ejecutar(postulante, TipoTramite.DUPLICADO, Categoria.II_B)).rejects.toThrow(ReglaNegocioError);
-    await expect(caso.ejecutar(usuario(Rol.GESTOR), TipoTramite.EMISION, Categoria.II_B)).rejects.toThrow(AccesoDenegadoError);
+    await expect(caso.ejecutar(postulante, { tipoTramite: TipoTramite.EMISION, categoria: Categoria.II_B })).rejects.toThrow(ConflictoError);
+    await expect(caso.ejecutar(postulante, { tipoTramite: TipoTramite.DUPLICADO, categoria: Categoria.II_B })).rejects.toThrow(ReglaNegocioError);
+    await expect(caso.ejecutar(usuario(Rol.GESTOR), { tipoTramite: TipoTramite.EMISION, categoria: Categoria.II_B })).rejects.toThrow(AccesoDenegadoError);
   });
 
   it('el postulante cambia la categoría en DOCUMENTOS y queda auditado con su motivo', async () => {
     const repo = new RepoEnMemoria();
-    await new CrearExpedienteUseCase(repo).ejecutar(postulante, TipoTramite.EMISION, Categoria.II_C);
+    await new CrearExpedienteUseCase(repo).ejecutar(postulante, { tipoTramite: TipoTramite.EMISION, categoria: Categoria.II_C });
     const eventos = eventosFalsos();
     const v = await new CambiarCategoriaUseCase(repo, eventos).ejecutar(1, postulante, Categoria.II_B, 'Me equivoqué de categoría');
     expect(v.categoria).toBe(Categoria.II_B);
@@ -126,7 +127,7 @@ describe('Casos de uso de Expedientes', () => {
 
   it('consulta, lista y bandeja', async () => {
     const repo = new RepoEnMemoria();
-    await new CrearExpedienteUseCase(repo).ejecutar(postulante, TipoTramite.EMISION, Categoria.II_C);
+    await new CrearExpedienteUseCase(repo).ejecutar(postulante, { tipoTramite: TipoTramite.EMISION, categoria: Categoria.II_C });
     const consultar = new ConsultarExpedienteUseCase(repo);
     expect((await consultar.ejecutar(1, postulante)).numero).toBe('EXP-2026-00001');
     expect(await consultar.mios(postulante)).toHaveLength(1);

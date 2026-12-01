@@ -3,5 +3,5 @@
 > depcruise src --config .dependency-cruiser.cjs
 
 
-✔ no dependency violations found (153 modules, 610 dependencies cruised)
+✔ no dependency violations found (161 modules, 645 dependencies cruised)
 

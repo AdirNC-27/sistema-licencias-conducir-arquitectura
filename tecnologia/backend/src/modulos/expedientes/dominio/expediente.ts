@@ -1,7 +1,40 @@
-import { Categoria, TipoTramite } from '../../../compartido/dominio/categoria';
+import { Categoria, PLAZO_POR_TRAMITE, TipoTramite } from '../../../compartido/dominio/categoria';
 import { AccesoDenegadoError, ConflictoError, ReglaNegocioError } from '../../../compartido/dominio/errores';
 import { esPersonal, Rol, UsuarioActual } from '../../../compartido/dominio/rol';
-import { Etapa, siguienteEtapa } from './etapa';
+import { Etapa, ETAPAS_FINALES, RUTA_DEL_TRAMITE, siguienteEtapa } from './etapa';
+
+/** RF26: motivo del duplicado según el TUPA. */
+export enum MotivoDuplicado {
+  PERDIDA = 'PERDIDA',
+  ROBO = 'ROBO',
+  DETERIORO = 'DETERIORO',
+}
+
+export interface DatosSolicitud {
+  tipoTramite: TipoTramite;
+  categoria: Categoria;
+  licenciaAnterior?: string | null;
+  motivoDuplicado?: MotivoDuplicado | null;
+}
+
+/**
+ * RF25 y RF26: la revalidación y el duplicado parten de una licencia que ya existe, así que piden
+ * su número; el duplicado pide además el motivo. Devuelve los datos normalizados.
+ */
+export function validarSolicitud(datos: DatosSolicitud): Required<DatosSolicitud> {
+  if (datos.tipoTramite === TipoTramite.EMISION) {
+    return { ...datos, licenciaAnterior: null, motivoDuplicado: null };
+  }
+  const licencia = datos.licenciaAnterior?.trim().toUpperCase() ?? '';
+  if (!/^[A-Z0-9-]{6,15}$/.test(licencia)) {
+    throw new ReglaNegocioError('Indique el número de su licencia actual: de 6 a 15 letras, números o guiones');
+  }
+  if (datos.tipoTramite === TipoTramite.DUPLICADO) {
+    if (!datos.motivoDuplicado) throw new ReglaNegocioError('Indique el motivo del duplicado: pérdida, robo o deterioro');
+    return { ...datos, licenciaAnterior: licencia, motivoDuplicado: datos.motivoDuplicado };
+  }
+  return { ...datos, licenciaAnterior: licencia, motivoDuplicado: null };
+}
 
 export class Expediente {
   constructor(
@@ -12,6 +45,8 @@ export class Expediente {
     private categoriaActual: Categoria,
     private etapaActual: Etapa,
     readonly creadoEn: Date,
+    readonly licenciaAnterior: string | null = null,
+    readonly motivoDuplicado: MotivoDuplicado | null = null,
   ) {}
 
   get etapa(): Etapa {
@@ -20,6 +55,20 @@ export class Expediente {
 
   get categoria(): Categoria {
     return this.categoriaActual;
+  }
+
+  /** Etapas que recorre este trámite. */
+  get ruta(): Etapa[] {
+    return RUTA_DEL_TRAMITE[this.tipoTramite];
+  }
+
+  /** Plazo del TUPA en días hábiles. */
+  get diasPlazo(): number {
+    return PLAZO_POR_TRAMITE[this.tipoTramite];
+  }
+
+  get terminado(): boolean {
+    return ETAPAS_FINALES.includes(this.etapaActual);
   }
 
   /**
@@ -41,17 +90,27 @@ export class Expediente {
   }
 
   /**
-   * RF20: solo avanza si está en la etapa esperada; nunca se salta una etapa.
+   * RF20: solo avanza si está en la etapa esperada; nunca se salta una etapa de su ruta.
    * Devuelve la etapa anterior para registrarla en auditoría.
    */
   avanzarDesde(esperada: Etapa): Etapa {
     if (this.etapaActual !== esperada) {
       throw new ConflictoError(`El expediente ${this.numero} está en ${this.etapaActual}, no en ${esperada}`);
     }
-    const siguiente = siguienteEtapa(this.etapaActual);
+    const siguiente = siguienteEtapa(this.etapaActual, this.tipoTramite);
     if (!siguiente) throw new ConflictoError(`El expediente ${this.numero} ya terminó el trámite`);
     this.etapaActual = siguiente;
     return esperada;
+  }
+
+  /** RF26: el supervisor rechaza el trámite en la etapa de emisión. Devuelve la etapa anterior. */
+  rechazar(): Etapa {
+    if (this.etapaActual !== Etapa.EMISION) {
+      throw new ConflictoError(`Solo se puede rechazar en la etapa de emisión; el expediente ${this.numero} está en ${this.etapaActual}`);
+    }
+    const anterior = this.etapaActual;
+    this.etapaActual = Etapa.RECHAZADA;
+    return anterior;
   }
 
   exigirEtapa(...permitidas: Etapa[]): void {

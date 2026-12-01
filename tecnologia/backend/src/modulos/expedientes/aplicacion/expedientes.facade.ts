@@ -44,4 +44,30 @@ export class ExpedientesFacade implements ExpedientesApi {
     this.eventos.emit(EVENTOS.ETAPA_CAMBIADA, cambio);
     return expediente;
   }
+
+  async rechazar(id: number, usuarioId: number, motivo: string): Promise<Expediente> {
+    const expediente = await this.repositorio.buscarPorId(id);
+    const anterior = expediente.rechazar();
+    await this.repositorio.guardarEtapa(expediente);
+    const auditoria: OperacionAuditable = {
+      usuarioId,
+      accion: 'RECHAZAR_TRAMITE',
+      entidad: 'expediente',
+      entidadId: expediente.id,
+      valorAnterior: { etapa: anterior },
+      valorNuevo: { etapa: expediente.etapa },
+      motivo,
+    };
+    const cambio: EtapaCambiada = {
+      expedienteId: expediente.id,
+      numero: expediente.numero,
+      postulanteId: expediente.postulanteId,
+      etapaAnterior: anterior,
+      etapaNueva: expediente.etapa,
+      motivo,
+    };
+    this.eventos.emit(EVENTOS.OPERACION_AUDITABLE, auditoria);
+    this.eventos.emit(EVENTOS.ETAPA_CAMBIADA, cambio);
+    return expediente;
+  }
 }

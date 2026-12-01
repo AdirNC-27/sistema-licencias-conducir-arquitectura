@@ -1,8 +1,8 @@
-import { Categoria } from '../../../compartido/dominio/categoria';
+import { Categoria, PLAZO_POR_TRAMITE, tasaDelTramite, TipoTramite } from '../../../compartido/dominio/categoria';
 import { Rol } from '../../../compartido/dominio/rol';
 import { documentosObligatorios, TipoDocumento } from '../../documentos/dominio/documento';
 import { Etapa } from '../../expedientes/dominio/etapa';
-import { calcularPlazo, PLAZO_DIAS_HABILES } from '../../expedientes/dominio/plazo';
+import { calcularPlazo } from '../../expedientes/dominio/plazo';
 import { ResultadoVerificacion, Verificacion, verificacionesObligatorias, vigentes } from '../../revision/dominio/verificacion';
 
 /**
@@ -29,6 +29,7 @@ const HORAS_CONSULTA_ATRASADA = 48;
 export interface ExpedienteEnEmision {
   numero: string;
   categoria: Categoria;
+  tipoTramite?: TipoTramite;
   verificaciones: Verificacion[];
   observacionAbierta: boolean;
 }
@@ -52,7 +53,7 @@ export interface IndicadoresPersonal {
   citasProximas: number; // exámenes programados en los próximos 7 días
   resultadosPorValidar: number;
   enEmision: ExpedienteEnEmision[];
-  abiertos: { numero: string; creadoEn: Date }[]; // expedientes que aún no terminan
+  abiertos: { numero: string; creadoEn: Date; tipoTramite?: TipoTramite }[]; // expedientes que aún no terminan
   cupos: CupoProximo[]; // desde mañana, próximos días
 }
 
@@ -61,7 +62,7 @@ export type EstadoEmision = 'POR_VERIFICAR' | 'NO_CONFORME' | 'OBSERVADO' | 'LIS
 export function estadoEmision(e: ExpedienteEnEmision): EstadoEmision {
   if (e.observacionAbierta) return 'OBSERVADO';
   const ultimas = vigentes(e.verificaciones);
-  const obligatorias = verificacionesObligatorias(e.categoria);
+  const obligatorias = verificacionesObligatorias(e.categoria, e.tipoTramite);
   if (obligatorias.some((t) => !ultimas.has(t))) return 'POR_VERIFICAR';
   if (obligatorias.some((t) => ultimas.get(t)?.resultado !== ResultadoVerificacion.CONFORME)) return 'NO_CONFORME';
   return 'LISTO';
@@ -71,7 +72,7 @@ function plazoPorVencer(abiertos: IndicadoresPersonal['abiertos'], hoy: Date): {
   const vencidos: string[] = [];
   const porVencer: string[] = [];
   for (const e of abiertos) {
-    const plazo = calcularPlazo(e.creadoEn, hoy);
+    const plazo = calcularPlazo(e.creadoEn, hoy, PLAZO_POR_TRAMITE[e.tipoTramite ?? TipoTramite.EMISION]);
     if (plazo.vencido) vencidos.push(e.numero);
     else if (plazo.diasRestantes <= DIAS_ALERTA_PLAZO) porVencer.push(e.numero);
   }
@@ -84,7 +85,7 @@ function pendientesDePlazo(i: IndicadoresPersonal, hoy: Date, ruta: string): Pen
   const { vencidos, porVencer } = plazoPorVencer(i.abiertos, hoy);
   const salida: Pendiente[] = [];
   if (vencidos.length) {
-    salida.push({ codigo: 'PLAZO_VENCIDO', texto: `${vencidos.length === 1 ? '1 expediente superó' : `${vencidos.length} expedientes superaron`} los ${PLAZO_DIAS_HABILES} días hábiles del plazo legal: ${lista(vencidos)}`, cantidad: vencidos.length, urgente: true, ruta });
+    salida.push({ codigo: 'PLAZO_VENCIDO', texto: `${vencidos.length === 1 ? '1 expediente superó' : `${vencidos.length} expedientes superaron`} su plazo legal: ${lista(vencidos)}`, cantidad: vencidos.length, urgente: true, ruta });
   }
   if (porVencer.length) {
     salida.push({ codigo: 'PLAZO_POR_VENCER', texto: `${porVencer.length === 1 ? '1 expediente vence' : `${porVencer.length} expedientes vencen`} su plazo legal en ${DIAS_ALERTA_PLAZO} días hábiles o menos: ${lista(porVencer)}`, cantidad: porVencer.length, urgente: true, ruta });
@@ -151,6 +152,7 @@ export function pendientesDelPersonal(rol: Rol, i: IndicadoresPersonal, hoy = ne
 export interface DatosPostulante {
   numero: string;
   categoria: Categoria;
+  tipoTramite?: TipoTramite;
   etapa: Etapa;
   creadoEn: Date;
   documentos: { tipo: TipoDocumento; estado: string; observacion: string | null; fechaEmision: Date | null }[]; // el último de cada tipo
@@ -167,12 +169,12 @@ const NOMBRE_DOCUMENTO: Record<TipoDocumento, [string, string]> = {
   [TipoDocumento.FOTOGRAFIA]: ['fotografías', 'tus fotografías'],
   [TipoDocumento.CONSTANCIA_COFIPRO]: ['constancia COFIPRO', 'tu constancia COFIPRO'],
 };
-const TASA: Record<Categoria, string> = { [Categoria.II_B]: 'S/ 69.90', [Categoria.II_C]: 'S/ 69.40' };
 const fechaCorta = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
 
 /** Recordatorios del postulante: lo que debe hacer ahora y lo que está por vencer. */
 export function recordatoriosDelPostulante(d: DatosPostulante | null, hoy = new Date()): Pendiente[] {
-  if (!d) return [{ codigo: 'SIN_TRAMITE', texto: 'Aún no inicias tu trámite: elige la categoría II-B (moto) o II-C (mototaxi) en Inicio.', cantidad: 1, urgente: false, ruta: '/postulante' }];
+  if (!d) return [{ codigo: 'SIN_TRAMITE', texto: 'Aún no inicias tu trámite: elige en Inicio emisión, revalidación o duplicado, y la categoría II-B (moto) o II-C (mototaxi).', cantidad: 1, urgente: false, ruta: '/postulante' }];
+  const tramite = d.tipoTramite ?? TipoTramite.EMISION;
   const r: Pendiente[] = [];
   const agregar = (codigo: string, texto: string, ruta: string, urgente = false) => r.push({ codigo, texto, cantidad: 1, urgente, ruta });
   const hoyIso = hoy.toISOString().slice(0, 10);
@@ -181,13 +183,13 @@ export function recordatoriosDelPostulante(d: DatosPostulante | null, hoy = new 
     for (const doc of d.documentos.filter((x) => x.estado === 'OBSERVADO')) {
       agregar('DOCUMENTO_OBSERVADO', `Corrige ${NOMBRE_DOCUMENTO[doc.tipo][1]}: ${doc.observacion ?? 'fue observado'}.`, '/postulante/documentos', true);
     }
-    const faltan = documentosObligatorios(d.categoria).filter((t) => !d.documentos.some((x) => x.tipo === t));
+    const faltan = documentosObligatorios(d.categoria, tramite).filter((t) => !d.documentos.some((x) => x.tipo === t));
     if (faltan.length) agregar('DOCUMENTOS_FALTANTES', `Te falta adjuntar: ${faltan.map((t) => NOMBRE_DOCUMENTO[t][0]).join(', ')}.`, '/postulante/documentos', true);
     else if (!d.documentos.some((x) => x.estado === 'OBSERVADO')) agregar('DOCUMENTOS_EN_REVISION', 'El gestor está revisando tus documentos.', '/postulante/documentos');
   }
 
   const certificado = d.documentos.find((x) => x.tipo === TipoDocumento.CERTIFICADO_MEDICO && x.fechaEmision);
-  if (certificado?.fechaEmision && d.etapa !== Etapa.EMITIDA) {
+  if (certificado?.fechaEmision && d.etapa !== Etapa.EMITIDA && d.etapa !== Etapa.RECHAZADA) {
     const vence = new Date(certificado.fechaEmision);
     vence.setUTCMonth(vence.getUTCMonth() + 6);
     const dias = Math.ceil((vence.getTime() - hoy.getTime()) / MILISEGUNDOS_DIA);
@@ -199,7 +201,7 @@ export function recordatoriosDelPostulante(d: DatosPostulante | null, hoy = new 
   if (d.etapa === Etapa.PAGO) {
     if (!d.ultimoPago || d.ultimoPago.estado === 'OBSERVADO' || d.ultimoPago.estado === 'RECHAZADO') {
       const motivo = d.ultimoPago?.observacion ? ` Tu pago anterior fue observado: ${d.ultimoPago.observacion}.` : '';
-      agregar('REGISTRAR_PAGO', `Paga ${TASA[d.categoria]} en el SAT Huamanga y registra el número de operación.${motivo}`, '/postulante/pago', true);
+      agregar('REGISTRAR_PAGO', `Paga S/ ${tasaDelTramite(tramite, d.categoria).toFixed(2)} en el SAT Huamanga y registra el número de operación.${motivo}`, '/postulante/pago', true);
     } else agregar('PAGO_EN_VERIFICACION', 'Tu pago está en verificación por el gestor.', '/postulante/pago');
   }
   if (d.etapa === Etapa.CITA) agregar('ELEGIR_CITA', 'Elige la fecha de tu examen de conocimientos (lunes a miércoles).', '/postulante/cita', true);
@@ -223,12 +225,17 @@ export function recordatoriosDelPostulante(d: DatosPostulante | null, hoy = new 
     else if (!tieneCita && etapaExamen === 'MANEJO') agregar('RESERVAR_MANEJO', 'Aprobaste conocimientos: reserva tu examen de manejo (martes a viernes).', '/postulante/cita', true);
   }
 
-  if (d.etapa === Etapa.EMISION) agregar('EN_EMISION', 'Aprobaste ambos exámenes: la Subgerencia de Tránsito revisa tu expediente para emitir la licencia.', '/postulante');
-  if (d.etapa === Etapa.EMITIDA) {
+  if (d.etapa === Etapa.EMISION) {
+    const texto = tramite === TipoTramite.DUPLICADO ? 'Tu pago fue verificado: la Subgerencia de Tránsito revisa tu solicitud de duplicado.' : tramite === TipoTramite.REVALIDACION ? 'Aprobaste el examen de conocimientos: la Subgerencia de Tránsito revisa tu revalidación.' : 'Aprobaste ambos exámenes: la Subgerencia de Tránsito revisa tu expediente para emitir la licencia.';
+    agregar('EN_EMISION', texto, '/postulante');
+  }
+  if (d.etapa === Etapa.RECHAZADA) {
+    agregar('RECHAZADO', `Tu trámite ${d.numero} fue rechazado. Revisa el motivo en Avisos.`, '/postulante/avisos', true);
+  } else if (d.etapa === Etapa.EMITIDA) {
     agregar('LICENCIA', d.licencia ? `Tu licencia ${d.licencia} fue registrada.` : 'Tu licencia fue emitida; pronto verás su número registrado.', '/postulante/resultados');
   } else {
-    const plazo = calcularPlazo(d.creadoEn, hoy);
-    if (plazo.vencido) agregar('PLAZO', `Tu trámite ${d.numero} superó los ${PLAZO_DIAS_HABILES} días hábiles del plazo legal.`, '/postulante');
+    const plazo = calcularPlazo(d.creadoEn, hoy, PLAZO_POR_TRAMITE[tramite]);
+    if (plazo.vencido) agregar('PLAZO', `Tu trámite ${d.numero} superó los ${plazo.diasPlazo} días hábiles del plazo legal.`, '/postulante');
   }
   if (d.respuestasNuevas > 0) agregar('RESPUESTAS', `El gestor respondió ${d.respuestasNuevas === 1 ? 'una de tus consultas' : `${d.respuestasNuevas} de tus consultas`}.`, '/postulante?chat=abierto');
 

@@ -1,4 +1,4 @@
-import { Categoria, TASA_EMISION } from '../../../compartido/dominio/categoria';
+import { Categoria, tasaDelTramite, TipoTramite } from '../../../compartido/dominio/categoria';
 import { ConflictoError, ReglaNegocioError } from '../../../compartido/dominio/errores';
 
 export enum EstadoPago {
@@ -26,10 +26,13 @@ export class Pago {
     return this.observacionActual;
   }
 
-  /** RF05: el monto debe ser la tasa única de la categoría y la fecha no puede ser futura. */
-  static validarRegistro(categoria: Categoria, monto: number, fechaPago: Date, hoy = new Date()): void {
-    const tasa = TASA_EMISION[categoria];
-    if (Math.abs(monto - tasa) > 0.001) throw new ReglaNegocioError(`El monto para ${categoria} es S/ ${tasa.toFixed(2)}`);
+  /** RF05: el monto debe ser la tasa del TUPA para el trámite y la categoría, y la fecha no puede ser futura. */
+  static validarRegistro(categoria: Categoria, monto: number, fechaPago: Date, hoy = new Date(), tramite: TipoTramite = TipoTramite.EMISION): void {
+    const tasa = tasaDelTramite(tramite, categoria);
+    if (Math.abs(monto - tasa) > 0.001) {
+      const para = tramite === TipoTramite.EMISION ? categoria : tramite === TipoTramite.REVALIDACION ? 'la revalidación' : 'el duplicado';
+      throw new ReglaNegocioError(`El monto para ${para} es S/ ${tasa.toFixed(2)}`);
+    }
     if (fechaPago.getTime() > hoy.getTime()) throw new ReglaNegocioError('La fecha de pago no puede ser futura');
   }
 

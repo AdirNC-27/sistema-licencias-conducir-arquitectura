@@ -1,18 +1,24 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Not, Repository } from 'typeorm';
+import { In, Not, Repository } from 'typeorm';
 import { Categoria, TipoTramite } from '../../../compartido/dominio/categoria';
 import { RecursoNoEncontradoError } from '../../../compartido/dominio/errores';
 import { FiltroExpedientes, RepositorioExpedientes } from '../dominio/contratos';
-import { Etapa } from '../dominio/etapa';
-import { Expediente } from '../dominio/expediente';
+import { Etapa, ETAPAS_FINALES } from '../dominio/etapa';
+import { Expediente, MotivoDuplicado } from '../dominio/expediente';
 import { ExpedienteOrmEntity } from './expediente.orm-entity';
 
 @Injectable()
 export class RepositorioExpedientesTypeOrm implements RepositorioExpedientes {
   constructor(@InjectRepository(ExpedienteOrmEntity) private readonly orm: Repository<ExpedienteOrmEntity>) {}
 
-  async crear(datos: { postulanteId: number; tipoTramite: TipoTramite; categoria: Categoria }): Promise<Expediente> {
+  async crear(datos: {
+    postulanteId: number;
+    tipoTramite: TipoTramite;
+    categoria: Categoria;
+    licenciaAnterior: string | null;
+    motivoDuplicado: MotivoDuplicado | null;
+  }): Promise<Expediente> {
     return this.orm.manager.transaction(async (tx) => {
       const fila = await tx.save(
         tx.create(ExpedienteOrmEntity, { ...datos, etapa: Etapa.DOCUMENTOS, numero: `TMP-${Date.now()}-${Math.random()}`.slice(0, 20) }),
@@ -52,6 +58,6 @@ export class RepositorioExpedientesTypeOrm implements RepositorioExpedientes {
   }
 
   async tieneTramiteActivo(postulanteId: number): Promise<boolean> {
-    return this.orm.existsBy({ postulanteId, etapa: Not(Etapa.EMITIDA) });
+    return this.orm.existsBy({ postulanteId, etapa: Not(In(ETAPAS_FINALES)) });
   }
 }

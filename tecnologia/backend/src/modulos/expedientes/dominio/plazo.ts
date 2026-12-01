@@ -1,4 +1,4 @@
-/** RF10: plazo legal de 10 días hábiles (lunes a viernes). Lógica pura, sin base de datos. */
+/** RF10: plazo legal en días hábiles (lunes a viernes): 10 para emisión y revalidación, 5 para el duplicado. Lógica pura. */
 export const PLAZO_DIAS_HABILES = 10;
 
 export function diasHabilesEntre(inicio: Date, fin: Date): number {
@@ -13,18 +13,20 @@ export function diasHabilesEntre(inicio: Date, fin: Date): number {
 }
 
 export interface EstadoPlazo {
+  diasPlazo: number;
   diasTranscurridos: number;
   diasRestantes: number;
   vencido: boolean;
   porcentaje: number;
 }
 
-export function calcularPlazo(inicio: Date, hoy: Date): EstadoPlazo {
+export function calcularPlazo(inicio: Date, hoy: Date, diasPlazo = PLAZO_DIAS_HABILES): EstadoPlazo {
   const transcurridos = diasHabilesEntre(inicio, hoy);
   return {
+    diasPlazo,
     diasTranscurridos: transcurridos,
-    diasRestantes: Math.max(0, PLAZO_DIAS_HABILES - transcurridos),
-    vencido: transcurridos > PLAZO_DIAS_HABILES,
-    porcentaje: Math.min(100, Math.round((transcurridos / PLAZO_DIAS_HABILES) * 100)),
+    diasRestantes: Math.max(0, diasPlazo - transcurridos),
+    vencido: transcurridos > diasPlazo,
+    porcentaje: Math.min(100, Math.round((transcurridos / diasPlazo) * 100)),
   };
 }

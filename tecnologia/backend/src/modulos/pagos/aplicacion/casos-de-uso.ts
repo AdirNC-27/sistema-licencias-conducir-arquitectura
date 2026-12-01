@@ -21,7 +21,7 @@ export class RegistrarPagoUseCase {
     const expediente = await this.expedientes.obtener(expedienteId);
     expediente.verificarAcceso(usuario);
     expediente.exigirEtapa(Etapa.PAGO);
-    Pago.validarRegistro(expediente.categoria, monto, fechaPago);
+    Pago.validarRegistro(expediente.categoria, monto, fechaPago, new Date(), expediente.tipoTramite);
     if (await this.pagos.existeOperacion(numeroOperacion)) throw new ConflictoError('Ese número de operación ya fue registrado');
     const pendientes = (await this.pagos.listarDeExpediente(expedienteId)).filter((p) => p.estado === EstadoPago.PENDIENTE);
     if (pendientes.length > 0) throw new ConflictoError('Ya tiene un pago pendiente de verificación');

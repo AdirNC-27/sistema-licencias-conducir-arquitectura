@@ -33,6 +33,7 @@ export function PanelRevision({ expediente, dni, alCambiar }: { expediente: Expe
   const r = revision.datos;
   if (!r) return <div className="tarjeta h-fit text-sm text-slate-500">{revision.error ?? 'Cargando verificaciones…'}</div>;
   const emitido = r.etapa === 'EMITIDA';
+  const terminado = emitido || r.etapa === 'RECHAZADA';
   const abierta = r.observaciones.find((o) => o.estado === 'ABIERTA');
   const verificar = (tipo: TipoVerificacion, resultado: 'CONFORME' | 'NO_CONFORME') =>
     actuar(
@@ -76,10 +77,10 @@ export function PanelRevision({ expediente, dni, alCambiar }: { expediente: Expe
                 </div>
                 {v?.detalle && <p className="mt-1 text-xs text-slate-600">{v.detalle}</p>}
                 <a href={info.url} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-marca">{info.portal}<Icono nombre="open_in_new" className="text-sm" /></a>
-                {!emitido && v?.resultado === 'CONFORME' && !reabiertas[tipo] && (
+                {!terminado && v?.resultado === 'CONFORME' && !reabiertas[tipo] && (
                   <button className="mt-1 block text-xs font-semibold text-slate-500 underline" onClick={() => setReabiertas({ ...reabiertas, [tipo]: true })}>Volver a verificar</button>
                 )}
-                {!emitido && (v?.resultado !== 'CONFORME' || reabiertas[tipo]) && (
+                {!terminado && (v?.resultado !== 'CONFORME' || reabiertas[tipo]) && (
                   <div className="mt-2 space-y-2">
                     <label className="sr-only" htmlFor={`detalle-${tipo}`}>Detalle de {info.nombre}</label>
                     <input id={`detalle-${tipo}`} className="campo py-2" placeholder="Detalle (obligatorio si no es conforme)" value={detalle[tipo] ?? ''} onChange={(e) => setDetalle({ ...detalle, [tipo]: e.target.value })} />

@@ -1,6 +1,8 @@
 export type Rol = 'POSTULANTE' | 'GESTOR' | 'EVALUADOR' | 'SUPERVISOR' | 'ADMINISTRADOR';
 export type Categoria = 'II-B' | 'II-C';
-export type Etapa = 'DOCUMENTOS' | 'PAGO' | 'CITA' | 'EXAMEN_CONOCIMIENTOS' | 'EXAMEN_MANEJO' | 'EMISION' | 'EMITIDA';
+export type Etapa = 'DOCUMENTOS' | 'PAGO' | 'CITA' | 'EXAMEN_CONOCIMIENTOS' | 'EXAMEN_MANEJO' | 'EMISION' | 'EMITIDA' | 'RECHAZADA';
+export type TipoTramite = 'EMISION' | 'REVALIDACION' | 'DUPLICADO';
+export type MotivoDuplicado = 'PERDIDA' | 'ROBO' | 'DETERIORO';
 
 export interface UsuarioSesion {
   id: number;
@@ -11,6 +13,7 @@ export interface UsuarioSesion {
 }
 
 export interface Plazo {
+  diasPlazo: number;
   diasTranscurridos: number;
   diasRestantes: number;
   vencido: boolean;
@@ -21,11 +24,15 @@ export interface Expediente {
   id: number;
   numero: string;
   postulanteId: number;
-  tipoTramite: string;
+  tipoTramite: TipoTramite;
   categoria: Categoria;
   etapa: Etapa;
   creadoEn: string;
   plazo: Plazo;
+  /** Etapas que recorre este tipo de trámite (la revalidación no tiene manejo; el duplicado, ningún examen). */
+  ruta: Etapa[];
+  licenciaAnterior: string | null;
+  motivoDuplicado: MotivoDuplicado | null;
 }
 
 export interface Requisito {
@@ -87,7 +94,7 @@ export interface PostulanteResumen {
   celular: string;
 }
 
-export type TipoVerificacion = 'SNC_CERTIFICADO_MEDICO' | 'SNC_COFIPRO' | 'SANCIONES';
+export type TipoVerificacion = 'SNC_CERTIFICADO_MEDICO' | 'SNC_COFIPRO' | 'SANCIONES' | 'ESTADO_LICENCIA';
 
 export interface Verificacion {
   id: number;
@@ -117,6 +124,7 @@ export interface Licencia {
 export interface Revision {
   expedienteId: number;
   etapa: Etapa;
+  tipoTramite: TipoTramite;
   verificacionesObligatorias: TipoVerificacion[];
   verificaciones: Verificacion[];
   observaciones: ObservacionExpediente[];
@@ -170,4 +178,22 @@ export interface ConsultaPersonal {
   origen: OrigenRespuesta;
   fuentes: number[];
   creadoEn: string;
+}
+
+/** RF18: indicadores agregados del periodo, sin datos personales. */
+export interface Reporte {
+  periodo: { desde: string; hasta: string };
+  solicitudes: {
+    total: number;
+    emitidas: number;
+    rechazadas: number;
+    enCurso: number;
+    enCursoConPlazoVencido: number;
+    porTipo: Record<string, number>;
+    porCategoria: Record<string, number>;
+    porEtapa: Record<string, number>;
+  };
+  pagos: { porEstado: { estado: string; cantidad: number; monto: number }[]; recaudado: number };
+  citas: { tipo: string; reservadas: number; capacidad: number; ocupados: number; ocupacion: number }[];
+  evaluaciones: { tipo: string; aprobados: number; agotados: number; enCurso: number; intentosDesaprobados: number; aprobadosAlPrimerIntento: number; conIntentos: number; aprobacionPrimerIntento: number }[];
 }

@@ -63,7 +63,8 @@ export async function descargarSolicitud(expediente: Expediente, postulante: Pos
     ['Domicilio', ''],
     ['Correo electrónico', postulante.correo || ''],
     ['Celular', postulante.celular || ''],
-    ['Categoría solicitada', categoria],
+    ['Categoría', categoria],
+    ...(expediente.licenciaAnterior ? ([['N.° de licencia actual', expediente.licenciaAnterior]] as [string, string][]) : []),
     ['N.° de expediente digital', expediente.numero],
   ];
   for (const [etiqueta, valor] of datos) {
@@ -74,14 +75,22 @@ export async function descargarSolicitud(expediente: Expediente, postulante: Pos
   }
   y -= 8;
 
-  parrafo(`Solicito la emisión de mi licencia de conducir clase B, categoría ${categoria}, conforme al procedimiento PA6190033B del TUPA de la Municipalidad Provincial de Huamanga.`);
+  const motivo = { PERDIDA: 'pérdida', ROBO: 'robo', DETERIORO: 'deterioro' }[expediente.motivoDuplicado ?? 'PERDIDA'];
+  const pedido =
+    expediente.tipoTramite === 'REVALIDACION'
+      ? `Solicito la revalidación de mi licencia de conducir clase B, categoría ${categoria}, conforme al procedimiento PA6190A761 del TUPA de la Municipalidad Provincial de Huamanga.`
+      : expediente.tipoTramite === 'DUPLICADO'
+        ? `Solicito el duplicado de mi licencia de conducir clase B, categoría ${categoria}, por ${motivo}, conforme al servicio SE61904611 del TUPA de la Municipalidad Provincial de Huamanga.`
+        : `Solicito la emisión de mi licencia de conducir clase B, categoría ${categoria}, conforme al procedimiento PA6190033B del TUPA de la Municipalidad Provincial de Huamanga.`;
+  parrafo(pedido);
   y -= 6;
   pagina.drawText('DECLARO BAJO JURAMENTO:', { x: margen, y, size: 10.5, font: negrita, color: azul });
   y -= 18;
   const declaraciones = [
     'Tener 18 años de edad o más.',
     'No estar privado ni suspendido del derecho a conducir por resolución judicial firme.',
-    ...(expediente.categoria === 'II-C' ? ['No tener multas ni sanciones pendientes de pago registradas en el Registro Nacional de Sanciones.'] : []),
+    ...(expediente.categoria === 'II-C' || expediente.tipoTramite !== 'EMISION' ? ['No tener multas ni sanciones pendientes de pago registradas en el Registro Nacional de Sanciones.'] : []),
+    ...(expediente.tipoTramite === 'DUPLICADO' ? [`Que mi licencia N.° ${expediente.licenciaAnterior ?? ''} no está retenida ni suspendida, y que el motivo del duplicado es su ${motivo}.`] : []),
     'Que los datos consignados y los documentos que adjunto son verdaderos. Conozco que esta declaración se sujeta a fiscalización posterior y que, de faltar a la verdad, me someto a las sanciones administrativas y penales que correspondan (Ley 27444, principio de presunción de veracidad).',
   ];
   declaraciones.forEach((d, i) => {
@@ -91,7 +100,11 @@ export async function descargarSolicitud(expediente: Expediente, postulante: Pos
   });
 
   y -= 6;
-  pagina.drawText('Adjunto: certificado médico registrado en el SNC, 2 fotografías tamaño carné a color' + (expediente.categoria === 'II-C' ? ' y constancia COFIPRO.' : '.'), { x: margen, y, size: 9.5, font: normal, color: gris });
+  const adjunto =
+    expediente.tipoTramite === 'DUPLICADO'
+      ? 'Adjunto: constancia de pago de la tasa del duplicado.'
+      : 'Adjunto: certificado médico registrado en el SNC, 2 fotografías tamaño carné a color' + (expediente.tipoTramite === 'EMISION' && expediente.categoria === 'II-C' ? ' y constancia COFIPRO.' : '.');
+  pagina.drawText(adjunto, { x: margen, y, size: 9.5, font: normal, color: gris });
   y -= 26;
   const hoy = new Date().toLocaleDateString('es-PE', { day: 'numeric', month: 'long', year: 'numeric' });
   pagina.drawText(`Ayacucho, ${hoy}`, { x: margen, y, size: 10.5, font: normal });

@@ -569,7 +569,7 @@
             }
           },
           "422": {
-            "description": "En esta versión solo se atiende la emisión",
+            "description": "Falta el número de la licencia actual o el motivo del duplicado",
             "content": {
               "application/json": {
                 "schema": {
@@ -584,7 +584,7 @@
             "bearer": []
           }
         ],
-        "summary": "Registrar una solicitud de licencia (RF02)",
+        "summary": "Registrar una solicitud de emisión, revalidación o duplicado (RF02, RF25, RF26)",
         "tags": [
           "Expedientes y seguimiento"
         ]
@@ -605,7 +605,8 @@
                 "EXAMEN_CONOCIMIENTOS",
                 "EXAMEN_MANEJO",
                 "EMISION",
-                "EMITIDA"
+                "EMITIDA",
+                "RECHAZADA"
               ]
             }
           },
@@ -3003,6 +3004,113 @@
         ]
       }
     },
+    "/api/expedientes/{id}/rechazo": {
+      "patch": {
+        "description": "Solo en la etapa EMISION y si una verificación oficial vigente salió no conforme, por ejemplo, la licencia está retenida o suspendida. El trámite termina en RECHAZADA y se avisa al postulante.",
+        "operationId": "RevisionController_rechazar",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RechazoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Expediente en la etapa RECHAZADA",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RechazoRespuesta"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos de entrada inválidos (ver \"detalles\")",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el token, no es válido o expiró",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Su rol no tiene permiso para esta operación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe el expediente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "El expediente no está en la etapa EMISION",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Ninguna verificación salió no conforme",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Rechazar el trámite (RF26, auditable)",
+        "tags": [
+          "Revisión y emisión"
+        ]
+      }
+    },
     "/api/expedientes/{id}/licencia": {
       "post": {
         "operationId": "RevisionController_registrarLicencia",
@@ -3882,6 +3990,185 @@
         ]
       }
     },
+    "/api/reportes/resumen": {
+      "get": {
+        "description": "Solo conteos y montos agregados, sin datos personales.",
+        "operationId": "ReportesController_resumen",
+        "parameters": [
+          {
+            "name": "desde",
+            "required": false,
+            "in": "query",
+            "description": "Incluida. Por defecto, 29 días antes de «hasta»",
+            "schema": {
+              "example": "2026-11-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "hasta",
+            "required": false,
+            "in": "query",
+            "description": "Incluida. Por defecto, hoy",
+            "schema": {
+              "example": "2026-11-30",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Indicadores del periodo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReporteRespuesta"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos de entrada inválidos (ver \"detalles\")",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el token, no es válido o expiró",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Su rol no tiene permiso para esta operación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Periodo invertido, fecha inexistente o mayor a 366 días",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Reporte de solicitudes, pagos, citas y evaluaciones en un periodo (RF18)",
+        "tags": [
+          "Reportes"
+        ]
+      }
+    },
+    "/api/reportes/resumen.csv": {
+      "get": {
+        "description": "Separado por punto y coma, con BOM UTF-8 para abrirlo en Excel.",
+        "operationId": "ReportesController_csv",
+        "parameters": [
+          {
+            "name": "desde",
+            "required": false,
+            "in": "query",
+            "description": "Incluida. Por defecto, 29 días antes de «hasta»",
+            "schema": {
+              "example": "2026-11-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "hasta",
+            "required": false,
+            "in": "query",
+            "description": "Incluida. Por defecto, hoy",
+            "schema": {
+              "example": "2026-11-30",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Archivo CSV",
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos de entrada inválidos (ver \"detalles\")",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el token, no es válido o expiró",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Su rol no tiene permiso para esta operación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Periodo invertido, fecha inexistente o mayor a 366 días",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Descargar el reporte del periodo en CSV (RF18)",
+        "tags": [
+          "Reportes"
+        ]
+      }
+    },
     "/api/health": {
       "get": {
         "operationId": "SaludController_revisar",
@@ -4495,6 +4782,22 @@
               "II-C"
             ],
             "example": "II-C"
+          },
+          "licenciaAnterior": {
+            "type": "string",
+            "description": "Revalidación y duplicado (RF25, RF26): número de la licencia actual",
+            "example": "Q45892014",
+            "minLength": 6,
+            "maxLength": 15
+          },
+          "motivoDuplicado": {
+            "type": "string",
+            "enum": [
+              "PERDIDA",
+              "ROBO",
+              "DETERIORO"
+            ],
+            "description": "Duplicado (RF26): pérdida, robo o deterioro"
           }
         },
         "required": [
@@ -4511,12 +4814,26 @@
           "EXAMEN_CONOCIMIENTOS",
           "EXAMEN_MANEJO",
           "EMISION",
-          "EMITIDA"
+          "EMITIDA",
+          "RECHAZADA"
+        ]
+      },
+      "MotivoDuplicado": {
+        "type": "string",
+        "enum": [
+          "PERDIDA",
+          "ROBO",
+          "DETERIORO"
         ]
       },
       "PlazoRespuesta": {
         "type": "object",
         "properties": {
+          "diasPlazo": {
+            "type": "number",
+            "example": 10,
+            "description": "Plazo del TUPA en días hábiles: 10 (emisión y revalidación) o 5 (duplicado)"
+          },
           "diasTranscurridos": {
             "type": "number",
             "example": 3
@@ -4532,10 +4849,11 @@
           "porcentaje": {
             "type": "number",
             "example": 30,
-            "description": "Avance del plazo legal de 10 días hábiles (0 a 100)"
+            "description": "Avance del plazo legal (0 a 100)"
           }
         },
         "required": [
+          "diasPlazo",
           "diasTranscurridos",
           "diasRestantes",
           "vencido",
@@ -4578,6 +4896,28 @@
               }
             ]
           },
+          "ruta": {
+            "type": "array",
+            "description": "Etapas que recorre este tipo de trámite, en orden",
+            "items": {
+              "$ref": "#/components/schemas/Etapa"
+            }
+          },
+          "licenciaAnterior": {
+            "type": "string",
+            "nullable": true,
+            "example": null,
+            "description": "Número de la licencia que se revalida o se duplica"
+          },
+          "motivoDuplicado": {
+            "nullable": true,
+            "example": null,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/MotivoDuplicado"
+              }
+            ]
+          },
           "creadoEn": {
             "format": "date-time",
             "type": "string",
@@ -4594,6 +4934,9 @@
           "tipoTramite",
           "categoria",
           "etapa",
+          "ruta",
+          "licenciaAnterior",
+          "motivoDuplicado",
           "creadoEn",
           "plazo"
         ]
@@ -5273,9 +5616,10 @@
         "enum": [
           "SNC_CERTIFICADO_MEDICO",
           "SNC_COFIPRO",
-          "SANCIONES"
+          "SANCIONES",
+          "ESTADO_LICENCIA"
         ],
-        "description": "Según la categoría: la II-C agrega COFIPRO y sanciones"
+        "description": "Según el trámite y la categoría: la emisión II-C agrega COFIPRO y sanciones; el duplicado pide el estado de la licencia"
       },
       "ResultadoVerificacion": {
         "type": "string",
@@ -5443,9 +5787,16 @@
               }
             ]
           },
+          "tipoTramite": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TipoTramite"
+              }
+            ]
+          },
           "verificacionesObligatorias": {
             "type": "array",
-            "description": "Según la categoría: la II-C agrega COFIPRO y sanciones",
+            "description": "Según el trámite y la categoría: la emisión II-C agrega COFIPRO y sanciones; el duplicado pide el estado de la licencia",
             "items": {
               "$ref": "#/components/schemas/TipoVerificacion"
             }
@@ -5490,6 +5841,7 @@
         "required": [
           "expedienteId",
           "etapa",
+          "tipoTramite",
           "verificacionesObligatorias",
           "verificaciones",
           "observaciones",
@@ -5506,7 +5858,8 @@
             "enum": [
               "SNC_CERTIFICADO_MEDICO",
               "SNC_COFIPRO",
-              "SANCIONES"
+              "SANCIONES",
+              "ESTADO_LICENCIA"
             ],
             "example": "SNC_CERTIFICADO_MEDICO"
           },
@@ -5642,6 +5995,51 @@
           "expedienteId",
           "numero",
           "etapa"
+        ]
+      },
+      "RechazoDto": {
+        "type": "object",
+        "properties": {
+          "motivo": {
+            "type": "string",
+            "example": "La licencia figura retenida en el récord del conductor",
+            "minLength": 10,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "motivo"
+        ]
+      },
+      "RechazoRespuesta": {
+        "type": "object",
+        "properties": {
+          "expedienteId": {
+            "type": "number",
+            "example": 1
+          },
+          "numero": {
+            "type": "string",
+            "example": "EXP-2026-00001"
+          },
+          "etapa": {
+            "example": "RECHAZADA",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Etapa"
+              }
+            ]
+          },
+          "motivo": {
+            "type": "string",
+            "example": "La licencia figura retenida (Licencia no retenida ni suspendida: no conforme · Retenida por papeleta M-02)"
+          }
+        },
+        "required": [
+          "expedienteId",
+          "numero",
+          "etapa",
+          "motivo"
         ]
       },
       "LicenciaDto": {
@@ -6071,6 +6469,249 @@
           "enviadoPorCorreo",
           "leida",
           "creadoEn"
+        ]
+      },
+      "PeriodoRespuesta": {
+        "type": "object",
+        "properties": {
+          "desde": {
+            "type": "string",
+            "example": "2026-11-01"
+          },
+          "hasta": {
+            "type": "string",
+            "example": "2026-11-30"
+          }
+        },
+        "required": [
+          "desde",
+          "hasta"
+        ]
+      },
+      "SolicitudesRespuesta": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number",
+            "example": 42
+          },
+          "emitidas": {
+            "type": "number",
+            "example": 18
+          },
+          "rechazadas": {
+            "type": "number",
+            "example": 2
+          },
+          "enCurso": {
+            "type": "number",
+            "example": 22
+          },
+          "enCursoConPlazoVencido": {
+            "type": "number",
+            "example": 3,
+            "description": "En curso que superaron su plazo legal en días hábiles"
+          },
+          "porTipo": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "example": {
+              "EMISION": 35,
+              "REVALIDACION": 5,
+              "DUPLICADO": 2
+            }
+          },
+          "porCategoria": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "example": {
+              "II_B": 30,
+              "II_C": 12
+            }
+          },
+          "porEtapa": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "example": {
+              "DOCUMENTOS": 8,
+              "PAGO": 4,
+              "EMITIDA": 18
+            }
+          }
+        },
+        "required": [
+          "total",
+          "emitidas",
+          "rechazadas",
+          "enCurso",
+          "enCursoConPlazoVencido",
+          "porTipo",
+          "porCategoria",
+          "porEtapa"
+        ]
+      },
+      "PagoEstadoRespuesta": {
+        "type": "object",
+        "properties": {
+          "estado": {
+            "type": "string",
+            "example": "VERIFICADO"
+          },
+          "cantidad": {
+            "type": "number",
+            "example": 20
+          },
+          "monto": {
+            "type": "number",
+            "example": 1386
+          }
+        },
+        "required": [
+          "estado",
+          "cantidad",
+          "monto"
+        ]
+      },
+      "PagosRespuesta": {
+        "type": "object",
+        "properties": {
+          "porEstado": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PagoEstadoRespuesta"
+            }
+          },
+          "recaudado": {
+            "type": "number",
+            "example": 1386,
+            "description": "Suma de los pagos verificados, en soles"
+          }
+        },
+        "required": [
+          "porEstado",
+          "recaudado"
+        ]
+      },
+      "CitasRespuesta": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "example": "CONOCIMIENTOS"
+          },
+          "reservadas": {
+            "type": "number",
+            "example": 25,
+            "description": "Citas reservadas en el periodo"
+          },
+          "capacidad": {
+            "type": "number",
+            "example": 120,
+            "description": "Capacidad de los cupos con fecha en el periodo"
+          },
+          "ocupados": {
+            "type": "number",
+            "example": 25
+          },
+          "ocupacion": {
+            "type": "number",
+            "example": 20.8,
+            "description": "Porcentaje de cupos ocupados"
+          }
+        },
+        "required": [
+          "tipo",
+          "reservadas",
+          "capacidad",
+          "ocupados",
+          "ocupacion"
+        ]
+      },
+      "EvaluacionesRespuesta": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "example": "MANEJO"
+          },
+          "aprobados": {
+            "type": "number",
+            "example": 15
+          },
+          "agotados": {
+            "type": "number",
+            "example": 1
+          },
+          "enCurso": {
+            "type": "number",
+            "example": 4
+          },
+          "intentosDesaprobados": {
+            "type": "number",
+            "example": 6
+          },
+          "aprobadosAlPrimerIntento": {
+            "type": "number",
+            "example": 11
+          },
+          "conIntentos": {
+            "type": "number",
+            "example": 18
+          },
+          "aprobacionPrimerIntento": {
+            "type": "number",
+            "example": 61.1,
+            "description": "Porcentaje aprobado al primer intento"
+          }
+        },
+        "required": [
+          "tipo",
+          "aprobados",
+          "agotados",
+          "enCurso",
+          "intentosDesaprobados",
+          "aprobadosAlPrimerIntento",
+          "conIntentos",
+          "aprobacionPrimerIntento"
+        ]
+      },
+      "ReporteRespuesta": {
+        "type": "object",
+        "properties": {
+          "periodo": {
+            "$ref": "#/components/schemas/PeriodoRespuesta"
+          },
+          "solicitudes": {
+            "$ref": "#/components/schemas/SolicitudesRespuesta"
+          },
+          "pagos": {
+            "$ref": "#/components/schemas/PagosRespuesta"
+          },
+          "citas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CitasRespuesta"
+            }
+          },
+          "evaluaciones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvaluacionesRespuesta"
+            }
+          }
+        },
+        "required": [
+          "periodo",
+          "solicitudes",
+          "pagos",
+          "citas",
+          "evaluaciones"
         ]
       }
     }

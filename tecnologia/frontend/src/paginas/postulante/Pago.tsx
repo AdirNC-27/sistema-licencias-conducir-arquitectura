@@ -1,13 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { api } from '../../api/cliente';
-import { fecha, soles } from '../../api/textos';
+import { fecha, soles, tasaDe } from '../../api/textos';
 import type { Pago as TPago } from '../../api/tipos';
 import { mensajeError, useDatos } from '../../componentes/useDatos';
 import { Aviso, Cargando, ChipEstado, Encabezado, Icono, Vacio } from '../../componentes/ui';
 import { SinTramite } from './SinTramite';
 import { useMiExpediente } from './useMiExpediente';
-
-const TASA = { 'II-B': 69.9, 'II-C': 69.4 } as const;
 
 /** RF05: registrar el recibo pagado en el SAT Huamanga. */
 export function Pago() {
@@ -19,7 +17,7 @@ export function Pago() {
 
   if (cargando) return <Cargando />;
   if (!expediente) return <SinTramite />;
-  const tasa = TASA[expediente.categoria];
+  const tasa = tasaDe(expediente.tipoTramite, expediente.categoria);
   const pendiente = pagos.datos?.some((p) => p.estado === 'PENDIENTE' || p.estado === 'VERIFICADO');
   const puedeRegistrar = expediente.etapa === 'PAGO' && !pendiente;
 

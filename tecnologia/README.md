@@ -17,7 +17,7 @@ Stack tecnológico definido para implementar el Sistema de Licencias de Conducir
 | Documentación de la API | OpenAPI con `@nestjs/swagger` | Swagger UI en `/api/docs` | ADR-003 |
 | Correo | Nodemailer (SMTP) | Recordatorios de examen y vencimientos | ADR-013 |
 | IA de orientación | API de Gemini (plan gratuito), por `fetch` | Redacta respuestas solo con el contenido aprobado | ADR-015 |
-| Despliegue | Docker y Docker Compose | Frontend, backend y base de datos en contenedores | ADR-010 |
+| Despliegue | Docker y Docker Compose; Caddy como proxy inverso con HTTPS en producción | Frontend, backend y base de datos en contenedores · ver docs/09-despliegue | ADR-010, ADR-018 |
 | Integración y entrega continua | GitHub Actions y GitHub Container Registry | Pruebas, contrato, Postman e imágenes Docker en cada push y Pull Request; en `main` publica la imagen de la API · ver docs/08-integracion-continua | ADR-010, ADR-014 |
 
 ## Herramientas de prueba
@@ -45,18 +45,20 @@ tecnologia/
 ├── backend/                  # Node.js + NestJS (monolito modular) · ver backend/README.md
 │   ├── src/compartido/       # guardas de roles, errores del dominio, eventos
 │   ├── src/modulos/          # identidad, postulantes, requisitos, expedientes, documentos,
-│   │                         # pagos, citas, evaluaciones, notificaciones, auditoria, salud
+│   │                         # pagos, citas, evaluaciones, revision, asistente, notificaciones,
+│   │                         # auditoria, reportes, salud
 │   ├── src/migraciones/      # esquema y datos iniciales (TypeORM)
 │   └── test/                 # pruebas de la API (Jest + Supertest)
 ├── frontend/                 # React + TypeScript (Vite) · ver frontend/README.md
 │   ├── src/paginas/          # pantallas por rol: postulante, gestor, evaluador, supervisor, admin
 │   └── e2e/                  # pruebas E2E y de accesibilidad (Playwright + axe-core)
 ├── pruebas-calidad/k6/       # pruebas de carga hasta 2,000 usuarios
-├── pruebas-calidad/postman/  # colección de Postman: 151 solicitudes con validación del contrato
+├── pruebas-calidad/postman/  # colección de Postman: 173 solicitudes con validación del contrato
 ├── pruebas-calidad/promptfoo/ # EQ-08: 30 preguntas al asistente con IA
 ├── postgres/init.sql         # base de pruebas y pg_stat_statements
 ├── postgres/analisis/        # volumen, EXPLAIN ANALYZE y prueba de concurrencia
-└── docker-compose.yml        # PostgreSQL, API y portal
+├── despliegue/               # producción: compose con Caddy (HTTPS), respaldo diario y scripts
+└── docker-compose.yml        # PostgreSQL, API y portal (entorno local)
 .github/workflows/ci.yml           # backend: arquitectura, contrato, Jest, Postman e imagen Docker
 .github/workflows/ci-frontend.yml  # portal: lint, compilación, E2E contra la API e imagen Docker
 ```
@@ -86,6 +88,10 @@ Abrir `http://localhost:8080` (portal) y `http://localhost:3000/api/docs` (Swagg
 **Credenciales:** el compose usa valores de laboratorio. El token de API Perú y el correo SMTP van en `backend/.env.docker`, que es opcional y no se sube a Git (`.dockerignore` también lo excluye de la imagen).
 
 Cada módulo del backend se organiza con Clean Architecture en las carpetas `presentacion`, `aplicacion`, `dominio` e `infraestructura`, como se describe en [Diseño interno de módulos](../docs/03-diseño-de-software/diseño-interno/diseño-interno-de-modulos.md).
+
+## Producción
+
+`despliegue/docker-compose.prod.yml` publica el sistema en un servidor con dominio propio: Caddy obtiene el certificado HTTPS, la API y la base no publican puertos y un contenedor hace la copia diaria de PostgreSQL. Pasos completos en [docs/09-despliegue](../docs/09-despliegue/README.md).
 
 ## Integraciones externas
 

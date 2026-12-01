@@ -1,4 +1,4 @@
-import { Categoria } from '../../../compartido/dominio/categoria';
+import { Categoria, TipoTramite } from '../../../compartido/dominio/categoria';
 import { ReglaNegocioError } from '../../../compartido/dominio/errores';
 import { Rol } from '../../../compartido/dominio/rol';
 import { CONTENIDOS_INICIALES } from '../../../migraciones/1795094100000-asistente-virtual';
@@ -294,3 +294,26 @@ describe('Asistente del personal y pendientes (casos de uso)', () => {
     expect(saludo.origen).toBe(OrigenRespuesta.ESTADO);
   });
 });
+
+describe('Recordatorios de revalidación y duplicado (RF25, RF26)', () => {
+  it('el duplicado solo pide la declaración jurada y su pago es S/ 38.10', () => {
+    const duplicado = { tipoTramite: TipoTramite.DUPLICADO };
+    expect(recordatoriosDelPostulante(datos(duplicado), HOY)[0].texto).toBe('Te falta adjuntar: declaración jurada.');
+    const pago = recordatoriosDelPostulante(datos({ ...duplicado, etapa: Etapa.PAGO }), HOY);
+    expect(pago[0].texto).toBe('Paga S/ 38.10 en el SAT Huamanga y registra el número de operación.');
+    expect(recordatoriosDelPostulante(datos({ ...duplicado, etapa: Etapa.EMISION }), HOY).find((x) => x.codigo === 'EN_EMISION')?.texto).toContain('solicitud de duplicado');
+  });
+
+  it('la revalidación cobra S/ 59.70 y un trámite rechazado avisa revisar el motivo', () => {
+    expect(recordatoriosDelPostulante(datos({ tipoTramite: TipoTramite.REVALIDACION, etapa: Etapa.PAGO }), HOY)[0].texto).toBe('Paga S/ 59.70 en el SAT Huamanga y registra el número de operación.');
+    const rechazado = recordatoriosDelPostulante(datos({ tipoTramite: TipoTramite.DUPLICADO, etapa: Etapa.RECHAZADA, creadoEn: haceDias(30) }), HOY);
+    expect(codigos(rechazado)).toEqual(['RECHAZADO']);
+    expect(rechazado[0]).toEqual(expect.objectContaining({ ruta: '/postulante/avisos', urgente: true }));
+  });
+
+  it('el plazo del duplicado es de 5 días hábiles', () => {
+    const vencido = recordatoriosDelPostulante(datos({ tipoTramite: TipoTramite.DUPLICADO, etapa: Etapa.PAGO, ultimoPago: { estado: 'PENDIENTE', observacion: null }, creadoEn: haceDias(8) }), HOY);
+    expect(vencido.find((x) => x.codigo === 'PLAZO')?.texto).toBe('Tu trámite EXP-2026-00005 superó los 5 días hábiles del plazo legal.');
+  });
+});
+

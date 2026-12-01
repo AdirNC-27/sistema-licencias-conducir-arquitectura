@@ -1,4 +1,4 @@
-# Especificaciones SDD · Sprint 2
+# Especificaciones SDD
 
 Cada funcionalidad se escribió primero como especificación y después se programó (**SDD: Spec-Driven Development**). Cada especificación tiene la historia, los criterios de aceptación en formato Dado / Cuando / Entonces, las tareas técnicas, los endpoints y las pruebas que la comprueban.
 
@@ -28,18 +28,13 @@ Cada funcionalidad se escribió primero como especificación y después se progr
 | [SDD-11](sdd-11-verificaciones-oficiales.md) | Verificación en el SNC y en el récord de sanciones | RF24, RF27 | 6 |
 | [SDD-12](sdd-12-revision-del-supervisor.md) | Revisión del supervisor y emisión | RF11, RF12 | 6 |
 | [SDD-13](sdd-13-asistente-virtual.md) | Asistente virtual con la IA de orientación | RF14, RF15 | 11 |
+| [SDD-14](sdd-14-revalidacion-y-duplicado.md) | Revalidación, duplicado y rechazo del trámite (sprint 3) | RF25, RF26 | 8 |
+| [SDD-15](sdd-15-reportes.md) | Reportes del supervisor y del administrador (sprint 3) | RF18 | 6 |
 
 ## Trazabilidad
 
-La [matriz de trazabilidad](matriz-trazabilidad.md) relaciona cada uno de los 66 criterios con su regla o endpoint, las pruebas que lo comprueban y el resultado de la última ejecución. Se genera desde los reportes de las pruebas ([cómo](../../tecnologia/pruebas-calidad/trazabilidad/README.md)).
+La [matriz de trazabilidad](matriz-trazabilidad.md) relaciona cada uno de los 80 criterios con su regla o endpoint, las pruebas que lo comprueban y el resultado de la última ejecución. Se genera desde los reportes de las pruebas ([cómo](../../tecnologia/pruebas-calidad/trazabilidad/README.md)).
 
 ## Flujo que conectan
 
-`Registro (SDD-02)` → `Expediente (SDD-04)` → `Documentos (SDD-05)` → `Pago (SDD-06)` → `Cita (SDD-07)` → `Evaluaciones (SDD-08)` → `Verificaciones (SDD-11)` → `Revisión y emisión (SDD-12)`, con `Notificaciones (SDD-09)` y `Auditoría (SDD-10)` en cada paso, y `Identidad (SDD-01)` protegiendo todo. El `Asistente (SDD-13)` acompaña al postulante en cualquier etapa.
-
-## Fuera de este sprint
-
-| Funcionalidad | Requisitos | Sprint |
-|---|---|---|
-| Revalidación y duplicado | RF25, RF26 | 3 |
-| Reportes | RF18 | 3 |
+`Registro (SDD-02)` → `Expediente (SDD-04)` → `Documentos (SDD-05)` → `Pago (SDD-06)` → `Cita (SDD-07)` → `Evaluaciones (SDD-08)` → `Verificaciones (SDD-11)` → `Revisión y emisión (SDD-12)`, con `Notificaciones (SDD-09)` y `Auditoría (SDD-10)` en cada paso, y `Identidad (SDD-01)` protegiendo todo. El `Asistente (SDD-13)` acompaña al postulante en cualquier etapa. La `Revalidación y el duplicado (SDD-14)` reutilizan el mismo flujo con una ruta más corta, y los `Reportes (SDD-15)` leen todo el flujo sin modificarlo.

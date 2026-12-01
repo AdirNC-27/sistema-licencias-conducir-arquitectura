@@ -1,0 +1,30 @@
+# Proxy inverso con HTTPS automático (Let's Encrypt). El dominio y el correo vienen de .env.
+{
+	email {$CORREO_ACME}
+}
+
+{$DOMINIO} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Documentos de hasta 2 MB (RF03) con margen para el formulario
+	request_body {
+		max_size 5MB
+	}
+
+	handle /api/* {
+		reverse_proxy api:3000
+	}
+
+	handle {
+		reverse_proxy portal:80
+	}
+}

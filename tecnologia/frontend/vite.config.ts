@@ -12,7 +12,7 @@ export default defineConfig({
     setupFiles: ['src/pruebas/configuracion.ts'],
     coverage: {
       provider: 'v8',
-      include: ['src/api/**', 'src/sesion/**', 'src/componentes/**', 'src/paginas/postulante/CambiarCategoria.tsx', 'src/paginas/postulante/categorias.ts', 'src/paginas/postulante/solicitudPdf.ts', 'src/paginas/publico/Login.tsx'],
+      include: ['src/api/**', 'src/sesion/**', 'src/componentes/**', 'src/paginas/postulante/CambiarCategoria.tsx', 'src/paginas/postulante/CrearTramite.tsx', 'src/paginas/compartido/Reportes.tsx', 'src/paginas/postulante/categorias.ts', 'src/paginas/postulante/solicitudPdf.ts', 'src/paginas/publico/Login.tsx'],
       exclude: ['src/api/tipos.ts', 'src/componentes/Layout.tsx', 'src/componentes/lucia/**'],
       reporter: ['text', 'text-summary', 'html'],
       reportsDirectory: 'cobertura',

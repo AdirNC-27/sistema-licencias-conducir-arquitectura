@@ -65,11 +65,10 @@ describe('Requisitos · controlador (RF22)', () => {
     expect(respuesta.tasa).toBe(69.9);
   });
 
-  it('revalidación y duplicado todavía no tienen tasa (Sprint 3)', async () => {
-    const respuesta = await crear().controlador.listar({
-      tramite: TipoTramite.REVALIDACION,
-      categoria: Categoria.II_B,
-    });
-    expect(respuesta.tasa).toBeNull();
+  it('revalidación: S/ 59.70 y 10 días; duplicado: S/ 38.10 y 5 días (RF25, RF26)', async () => {
+    const revalidacion = await crear().controlador.listar({ tramite: TipoTramite.REVALIDACION, categoria: Categoria.II_B });
+    expect([revalidacion.tasa, revalidacion.plazoDiasHabiles]).toEqual([59.7, 10]);
+    const duplicado = await crear().controlador.listar({ tramite: TipoTramite.DUPLICADO, categoria: Categoria.II_C });
+    expect([duplicado.tasa, duplicado.plazoDiasHabiles]).toEqual([38.1, 5]);
   });
 });

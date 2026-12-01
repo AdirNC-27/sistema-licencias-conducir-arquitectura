@@ -1,4 +1,4 @@
-import { Categoria } from '../../../compartido/dominio/categoria';
+import { Categoria, TipoTramite } from '../../../compartido/dominio/categoria';
 import { ConflictoError, ReglaNegocioError } from '../../../compartido/dominio/errores';
 
 export enum TipoDocumento {
@@ -14,10 +14,16 @@ export enum EstadoDocumento {
   OBSERVADO = 'OBSERVADO',
 }
 
-/** Documentos obligatorios según la categoría (TUPA MPH). La II-C pide además la constancia COFIPRO. */
-export function documentosObligatorios(categoria: Categoria): TipoDocumento[] {
+/**
+ * Documentos obligatorios según el trámite y la categoría (TUPA MPH):
+ * - Emisión: declaración jurada, certificado médico y fotografía; la II-C pide además la COFIPRO.
+ * - Revalidación (RF25): declaración jurada, certificado médico y fotografía.
+ * - Duplicado (RF26): solo la declaración jurada de pérdida, robo o deterioro.
+ */
+export function documentosObligatorios(categoria: Categoria, tramite: TipoTramite = TipoTramite.EMISION): TipoDocumento[] {
+  if (tramite === TipoTramite.DUPLICADO) return [TipoDocumento.DECLARACION_JURADA];
   const base = [TipoDocumento.DECLARACION_JURADA, TipoDocumento.CERTIFICADO_MEDICO, TipoDocumento.FOTOGRAFIA];
-  return categoria === Categoria.II_C ? [...base, TipoDocumento.CONSTANCIA_COFIPRO] : base;
+  return tramite === TipoTramite.EMISION && categoria === Categoria.II_C ? [...base, TipoDocumento.CONSTANCIA_COFIPRO] : base;
 }
 
 export const VIGENCIA_CERTIFICADO_MESES = 6;

@@ -7,7 +7,7 @@ export interface RegistroAuditoria {
 
 export const REGISTRO_AUDITORIA = Symbol('RegistroAuditoria');
 
-/** Las 17 operaciones auditables de EQ-07. */
+/** Las 18 operaciones auditables de EQ-07. */
 export const OPERACIONES_AUDITABLES = [
   'APROBAR_DOCUMENTO',
   'OBSERVAR_DOCUMENTO',
@@ -22,6 +22,7 @@ export const OPERACIONES_AUDITABLES = [
   'OBSERVAR_EXPEDIENTE',
   'ATENDER_OBSERVACION',
   'AUTORIZAR_EMISION',
+  'RECHAZAR_TRAMITE',
   'REGISTRAR_LICENCIA_SNC',
   'RESPONDER_CONSULTA',
   'GESTIONAR_CONTENIDO',

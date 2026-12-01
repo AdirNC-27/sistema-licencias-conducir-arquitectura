@@ -23,6 +23,8 @@ export interface EtapaCambiada {
   postulanteId: number;
   etapaAnterior: string;
   etapaNueva: string;
+  /** Solo cuando el trámite se rechaza (RF26). */
+  motivo?: string;
 }
 
 export interface CitaReservada {

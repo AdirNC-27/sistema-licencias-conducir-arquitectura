@@ -14,9 +14,9 @@ describe('Auditoría · bitácora (RF17, EQ-07)', () => {
     valorNuevo: { validado: true },
   };
 
-  it('define las 17 operaciones auditables, sin repetir', () => {
-    expect(OPERACIONES_AUDITABLES).toHaveLength(17);
-    expect(new Set(OPERACIONES_AUDITABLES).size).toBe(17);
+  it('define las 18 operaciones auditables, sin repetir', () => {
+    expect(OPERACIONES_AUDITABLES).toHaveLength(18);
+    expect(new Set(OPERACIONES_AUDITABLES).size).toBe(18);
   });
 
   it('solo inserta: guarda usuario, acción, entidad, valor anterior y nuevo', async () => {

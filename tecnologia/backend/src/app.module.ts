@@ -17,6 +17,7 @@ import { IdentidadModule } from './modulos/identidad/identidad.module';
 import { NotificacionesModule } from './modulos/notificaciones/notificaciones.module';
 import { PagosModule } from './modulos/pagos/pagos.module';
 import { PostulantesModule } from './modulos/postulantes/postulantes.module';
+import { ReportesModule } from './modulos/reportes/reportes.module';
 import { RequisitosModule } from './modulos/requisitos/requisitos.module';
 import { RevisionModule } from './modulos/revision/revision.module';
 import { SaludModule } from './modulos/salud/salud.module';
@@ -40,6 +41,7 @@ import { SaludModule } from './modulos/salud/salud.module';
     AsistenteModule,
     NotificacionesModule,
     AuditoriaModule,
+    ReportesModule,
     SaludModule,
   ],
   providers: [

@@ -168,13 +168,16 @@ export function GuiaRequisito({ tipo, expediente, abiertoAlInicio = false }: { t
 }
 
 /** Orden recomendado: lo que tarda más va primero. */
-export function PorDondeEmpiezo({ categoria }: { categoria: string }) {
-  const pasos = [
-    ['hospital', 'Certificado médico', 'En una clínica autorizada. Se registra en el SNC.'],
-    ...(categoria === 'II-C' ? [['school', 'Curso COFIPRO', 'En una escuela de conductores. Toma varios días.']] : []),
-    ['camera', 'Fotografías', '2 a color, tamaño carné, con terno.'],
-    ['sign', 'Solicitud y declaración jurada', 'Descárgala con tus datos, fírmala y adjúntala.'],
-  ];
+export function PorDondeEmpiezo({ categoria, tramite = 'EMISION' }: { categoria: string; tramite?: string }) {
+  const pasos =
+    tramite === 'DUPLICADO'
+      ? [['sign', 'Solicitud y declaración jurada', 'Descárgala con tus datos y el motivo, fírmala y adjúntala.']]
+      : [
+          ['hospital', 'Certificado médico', 'En una clínica autorizada. Se registra en el SNC.'],
+          ...(categoria === 'II-C' && tramite === 'EMISION' ? [['school', 'Curso COFIPRO', 'En una escuela de conductores. Toma varios días.']] : []),
+          ['camera', 'Fotografías', '2 a color, tamaño carné, con terno.'],
+          ['sign', 'Solicitud y declaración jurada', 'Descárgala con tus datos, fírmala y adjúntala.'],
+        ];
   return (
     <div className="tarjeta">
       <h2 className="mb-3 flex items-center gap-2 font-bold text-marca-oscuro"><Icono nombre="pendientes" className="text-lg" />¿Por dónde empiezo?</h2>

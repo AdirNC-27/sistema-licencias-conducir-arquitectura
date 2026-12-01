@@ -1,14 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { CATEGORIAS } from '../../paginas/postulante/categorias';
-import { ETAPAS, fecha, fechaHora, nombreEtapa, soles, VERIFICACION, vigente } from '../textos';
+import { ETAPAS, fecha, fechaHora, nombreEtapa, nombreTramite, soles, tasaDe, VERIFICACION, vigente } from '../textos';
 import type { Verificacion } from '../tipos';
 
 /** Textos que ve el usuario: etapas en orden (RF20), montos del TUPA y verificaciones (RF27). */
 describe('Textos del portal', () => {
-  it('las 7 etapas del trámite van en el orden del proceso', () => {
-    expect(ETAPAS.map((e) => e.clave)).toEqual(['DOCUMENTOS', 'PAGO', 'CITA', 'EXAMEN_CONOCIMIENTOS', 'EXAMEN_MANEJO', 'EMISION', 'EMITIDA']);
+  it('las etapas van en el orden del proceso y terminan en emitida o rechazada', () => {
+    expect(ETAPAS.map((e) => e.clave)).toEqual(['DOCUMENTOS', 'PAGO', 'CITA', 'EXAMEN_CONOCIMIENTOS', 'EXAMEN_MANEJO', 'EMISION', 'EMITIDA', 'RECHAZADA']);
     expect(nombreEtapa('CITA')).toBe('Elegir cita');
     expect(nombreEtapa('OTRA' as never)).toBe('OTRA');
+  });
+
+  it('la tasa depende del trámite: revalidación S/ 59.70 y duplicado S/ 38.10 (RF25, RF26)', () => {
+    expect([tasaDe('EMISION', 'II-B'), tasaDe('EMISION', 'II-C'), tasaDe('REVALIDACION', 'II-B'), tasaDe('DUPLICADO', 'II-C')]).toEqual([69.9, 69.4, 59.7, 38.1]);
+    expect(nombreTramite('DUPLICADO')).toBe('Duplicado');
+    expect(nombreTramite('OTRO' as never)).toBe('OTRO');
+    expect(VERIFICACION.ESTADO_LICENCIA.nombre).toBe('Licencia no retenida ni suspendida');
   });
 
   it('muestra los montos en soles con dos decimales', () => {

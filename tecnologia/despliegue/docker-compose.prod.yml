@@ -1,0 +1,100 @@
+# Despliegue en un servidor (VPS) con dominio propio y HTTPS automático (ADR-010, ADR-011, ADR-018).
+# Uso (desde tecnologia/despliegue):
+#   cp .env.produccion.ejemplo .env      # y completar los valores (nunca se sube a Git)
+#   docker compose -f docker-compose.prod.yml up -d --build
+# Solo Caddy publica puertos (80 y 443). La API y PostgreSQL quedan dentro de la red de Compose.
+
+name: licencias
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: licencias
+      POSTGRES_PASSWORD: ${DB_CLAVE:?Defina DB_CLAVE en .env}
+      POSTGRES_DB: licencias
+    volumes:
+      - datos-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U licencias -d licencias"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ../backend
+    restart: unless-stopped # EQ-04: reinicio automático si el proceso cae
+    environment:
+      NODE_ENV: production
+      PUERTO: 3000
+      DB_HOST: db
+      DB_PUERTO: 5432
+      DB_USUARIO: licencias
+      DB_CLAVE: ${DB_CLAVE}
+      DB_NOMBRE: licencias
+      JWT_SECRETO: ${JWT_SECRETO:?Defina JWT_SECRETO en .env (openssl rand -base64 48)}
+      CORS_ORIGENES: https://${DOMINIO:?Defina DOMINIO en .env}
+      APIPERU_TOKEN: ${APIPERU_TOKEN:-}
+      CORREO_PROVEEDOR: ${CORREO_PROVEEDOR:-smtp}
+      BREVO_API_KEY: ${BREVO_API_KEY:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PUERTO: ${SMTP_PUERTO:-587}
+      SMTP_USUARIO: ${SMTP_USUARIO:-}
+      SMTP_CLAVE: ${SMTP_CLAVE:-}
+      SMTP_REMITENTE: ${SMTP_REMITENTE:-Licencias MPH Huamanga <no-responder@licencias.local>}
+      IA_API_KEY: ${IA_API_KEY:-}
+      IA_MODELO: ${IA_MODELO:-gemini-3.1-flash-lite}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  portal:
+    build:
+      context: ../frontend
+      args:
+        VITE_API_URL: /api # mismo dominio: Caddy envía /api a la API, sin CORS en el navegador
+    restart: unless-stopped
+    depends_on:
+      - api
+
+  caddy:
+    image: caddy:2.8-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMINIO: ${DOMINIO}
+      CORREO_ACME: ${CORREO_ACME:?Defina CORREO_ACME en .env (avisos de Let's Encrypt)}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificados:/data # certificados de Let's Encrypt: se renuevan solos
+      - configuracion-caddy:/config
+    depends_on:
+      - api
+      - portal
+
+  # EQ-04: copia diaria con pg_dump a las 03:00 de Huamanga (08:00 UTC); conserva 14 días
+  respaldo:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: licencias
+      PGPASSWORD: ${DB_CLAVE}
+      PGDATABASE: licencias
+      DIAS_RESPALDO: ${DIAS_RESPALDO:-14}
+    volumes:
+      - ./respaldo.sh:/respaldo.sh:ro
+      - ./respaldos:/respaldos
+    entrypoint: ["sh", "/respaldo.sh"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  datos-postgres:
+  certificados:
+  configuracion-caddy:

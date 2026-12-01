@@ -622,6 +622,79 @@ pm.test('Derivada al gestor', () => pm.expect(cuerpo.derivada).to.eql(true));`,
       s('El postulante no usa el chat del personal', 'POST /api/asistente/personal/consultas', 403, { como: 'postulante', json: { pregunta: '¿Qué tengo pendiente?' } }),
     ],
   },
+  {
+    name: '12 · Duplicado, rechazo, revalidación y reportes (RF25, RF26, RF18)',
+    description: 'El postulante 45892014 ya tiene su licencia emitida (carpeta 08): pide un duplicado, que se rechaza por licencia retenida, y luego una revalidación. Al final, el reporte del supervisor.',
+    item: [
+      s('Duplicado sin motivo', 'POST /api/expedientes', 422, { como: 'postulante', json: { tipoTramite: 'DUPLICADO', categoria: 'II-C', licenciaAnterior: 'Q{{numeroOperacion}}' }, pruebas: mensaje('motivo del duplicado') }),
+      s('Solicitar duplicado por robo (RF26)', 'POST /api/expedientes', 201, {
+        como: 'postulante',
+        json: { tipoTramite: 'DUPLICADO', categoria: 'II-C', licenciaAnterior: 'Q{{numeroOperacion}}', motivoDuplicado: 'ROBO' },
+        pruebas: `pm.collectionVariables.set('duplicadoId', cuerpo.id);
+pm.test('Ruta corta: documentos, pago y emisión', () => pm.expect(cuerpo.ruta).to.eql(['DOCUMENTOS', 'PAGO', 'EMISION', 'EMITIDA']));
+pm.test('Plazo de 5 días hábiles', () => pm.expect(cuerpo.plazo.diasPlazo).to.eql(5));`,
+      }),
+      s('Adjuntar la declaración jurada', 'POST /api/expedientes/{id}/documentos', 201, {
+        url: '/expedientes/{{duplicadoId}}/documentos',
+        como: 'postulante',
+        form: archivo('DECLARACION_JURADA'),
+        pruebas: `pm.collectionVariables.set('documentoDuplicadoId', cuerpo.id);`,
+      }),
+      s('El gestor aprueba la declaración: pasa a PAGO', 'PATCH /api/documentos/{id}/revision', 200, { url: '/documentos/{{documentoDuplicadoId}}/revision', como: 'gestor', json: { estado: 'APROBADO' } }),
+      s('Pago con la tasa de emisión', 'POST /api/expedientes/{id}/pagos', 422, { url: '/expedientes/{{duplicadoId}}/pagos', como: 'postulante', json: { numeroOperacion: 'D{{numeroOperacion}}', monto: 69.4, fechaPago: '{{ayer}}' }, pruebas: mensaje('S/ 38.10') }),
+      s('Pago de S/ 38.10', 'POST /api/expedientes/{id}/pagos', 201, {
+        url: '/expedientes/{{duplicadoId}}/pagos',
+        como: 'postulante',
+        json: { numeroOperacion: 'D{{numeroOperacion}}', monto: 38.1, fechaPago: '{{ayer}}' },
+        pruebas: `pm.collectionVariables.set('pagoDuplicadoId', cuerpo.id);`,
+      }),
+      s('El gestor verifica el pago: pasa a EMISION', 'PATCH /api/pagos/{id}/verificacion', 200, { url: '/pagos/{{pagoDuplicadoId}}/verificacion', como: 'gestor', json: { estado: 'VERIFICADO' } }),
+      s('Revisión del duplicado', 'GET /api/expedientes/{id}/revision', 200, {
+        url: '/expedientes/{{duplicadoId}}/revision',
+        como: 'supervisor',
+        pruebas: `pm.test('Verifica estado de la licencia y sanciones', () => pm.expect(cuerpo.verificacionesObligatorias).to.eql(['ESTADO_LICENCIA', 'SANCIONES']));`,
+      }),
+      s('Rechazar sin verificación no conforme', 'PATCH /api/expedientes/{id}/rechazo', 422, { url: '/expedientes/{{duplicadoId}}/rechazo', como: 'supervisor', json: { motivo: 'La licencia está retenida' }, pruebas: mensaje('no conforme') }),
+      s('Récord: licencia retenida', 'POST /api/expedientes/{id}/verificaciones', 201, {
+        url: '/expedientes/{{duplicadoId}}/verificaciones',
+        como: 'gestor',
+        json: { tipo: 'ESTADO_LICENCIA', resultado: 'NO_CONFORME', detalle: 'Retenida por la papeleta M-02' },
+      }),
+      s('El gestor no rechaza trámites', 'PATCH /api/expedientes/{id}/rechazo', 403, { url: '/expedientes/{{duplicadoId}}/rechazo', como: 'gestor', json: { motivo: 'La licencia está retenida' } }),
+      s('Rechazo con motivo corto', 'PATCH /api/expedientes/{id}/rechazo', 400, { url: '/expedientes/{{duplicadoId}}/rechazo', como: 'supervisor', json: { motivo: 'retenida' } }),
+      s('El supervisor rechaza el duplicado', 'PATCH /api/expedientes/{id}/rechazo', 200, {
+        url: '/expedientes/{{duplicadoId}}/rechazo',
+        como: 'supervisor',
+        json: { motivo: 'La licencia está retenida' },
+        pruebas: `${etapa('RECHAZADA')}\npm.test('El motivo incluye la verificación', () => pm.expect(cuerpo.motivo).to.include('papeleta M-02'));`,
+      }),
+      s('Rechazar dos veces', 'PATCH /api/expedientes/{id}/rechazo', 409, { url: '/expedientes/{{duplicadoId}}/rechazo', como: 'supervisor', json: { motivo: 'La licencia está retenida' } }),
+      s('Requisitos de la revalidación', 'GET /api/requisitos', 200, {
+        consulta: { tramite: 'REVALIDACION', categoria: 'II-C' },
+        pruebas: `pm.test('S/ 59.70 y 10 días hábiles', () => { pm.expect(cuerpo.tasa).to.eql(59.7); pm.expect(cuerpo.plazoDiasHabiles).to.eql(10); });`,
+      }),
+      s('Revalidación sin el número de licencia', 'POST /api/expedientes', 422, { como: 'postulante', json: { tipoTramite: 'REVALIDACION', categoria: 'II-C' }, pruebas: mensaje('número de su licencia') }),
+      s('Solicitar la revalidación (RF25)', 'POST /api/expedientes', 201, {
+        como: 'postulante',
+        json: { tipoTramite: 'REVALIDACION', categoria: 'II-C', licenciaAnterior: 'Q{{numeroOperacion}}' },
+        pruebas: `pm.test('Sin examen de manejo', () => pm.expect(cuerpo.ruta).to.eql(['DOCUMENTOS', 'PAGO', 'CITA', 'EXAMEN_CONOCIMIENTOS', 'EMISION', 'EMITIDA']));`,
+      }),
+      s('Reporte del periodo (RF18)', 'GET /api/reportes/resumen', 200, {
+        como: 'supervisor',
+        pruebas: `
+pm.test('Cuenta los tres tipos de trámite', () => pm.expect(cuerpo.solicitudes.porTipo).to.include.keys('EMISION', 'REVALIDACION', 'DUPLICADO'));
+pm.test('Incluye el rechazo', () => pm.expect(cuerpo.solicitudes.rechazadas).to.be.at.least(1));
+pm.test('Recaudado verificado mayor a cero', () => pm.expect(cuerpo.pagos.recaudado).to.be.above(0));`,
+      }),
+      s('Reporte en CSV', 'GET /api/reportes/resumen.csv', 200, {
+        como: 'admin',
+        pruebas: `pm.test('Es un CSV para Excel', () => { pm.expect(pm.response.headers.get('Content-Type')).to.include('text/csv'); pm.expect(pm.response.text()).to.include('Sección;Indicador;Valor'); });`,
+      }),
+      s('Periodo invertido', 'GET /api/reportes/resumen', 422, { como: 'admin', consulta: { desde: '2026-12-31', hasta: '2026-01-01' } }),
+      s('Fecha con otro formato', 'GET /api/reportes/resumen', 400, { como: 'admin', consulta: { desde: '31-12-2026' } }),
+      s('El gestor no ve reportes', 'GET /api/reportes/resumen', 403, { como: 'gestor' }),
+    ],
+  },
 ];
 
 const coleccion = {

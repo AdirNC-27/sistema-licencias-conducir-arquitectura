@@ -1,4 +1,4 @@
-import { Categoria } from '../../../compartido/dominio/categoria';
+import { Categoria, TipoTramite } from '../../../compartido/dominio/categoria';
 import { ConflictoError, RecursoNoEncontradoError, ReglaNegocioError } from '../../../compartido/dominio/errores';
 import { Rol } from '../../../compartido/dominio/rol';
 import { eventosFalsos, expediente, ExpedientesEnMemoria, usuario } from '../../../test-utils/fakes';
@@ -86,5 +86,13 @@ describe('Casos de uso de Documentos (RF03, RF04)', () => {
     await expect(subir.ejecutar(1, TipoDocumento.CERTIFICADO_MEDICO, null, pdf, postulante)).rejects.toThrow(ReglaNegocioError);
     await subir.ejecutar(1, TipoDocumento.FOTOGRAFIA, null, pdf, postulante);
     await expect(subir.ejecutar(1, TipoDocumento.FOTOGRAFIA, null, pdf, postulante)).rejects.toThrow(ConflictoError);
+  });
+});
+
+describe('Documentos por tipo de trámite (RF25, RF26)', () => {
+  it('la revalidación pide declaración, certificado y fotos (sin COFIPRO); el duplicado, solo la declaración jurada', () => {
+    expect(documentosObligatorios(Categoria.II_C, TipoTramite.REVALIDACION)).toEqual([TipoDocumento.DECLARACION_JURADA, TipoDocumento.CERTIFICADO_MEDICO, TipoDocumento.FOTOGRAFIA]);
+    expect(documentosObligatorios(Categoria.II_C, TipoTramite.DUPLICADO)).toEqual([TipoDocumento.DECLARACION_JURADA]);
+    expect(documentosObligatorios(Categoria.II_C, TipoTramite.EMISION)).toContain(TipoDocumento.CONSTANCIA_COFIPRO);
   });
 });

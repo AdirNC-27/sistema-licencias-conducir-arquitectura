@@ -1,4 +1,4 @@
-import { Categoria } from '../../../compartido/dominio/categoria';
+import { Categoria, TipoTramite } from '../../../compartido/dominio/categoria';
 import { ConflictoError, RecursoNoEncontradoError, ReglaNegocioError } from '../../../compartido/dominio/errores';
 import { Rol } from '../../../compartido/dominio/rol';
 import { eventosFalsos, expediente, ExpedientesEnMemoria, usuario } from '../../../test-utils/fakes';
@@ -8,6 +8,7 @@ import {
   AutorizarEmisionUseCase,
   ConsultarRevisionUseCase,
   ObservarExpedienteUseCase,
+  RechazarTramiteUseCase,
   RegistrarLicenciaUseCase,
   RegistrarVerificacionUseCase,
 } from '../aplicacion/casos-de-uso';
@@ -188,5 +189,55 @@ describe('Casos de uso de Revisión', () => {
     emitido.repo.licencias.push({ expedienteId: 7, numero: 'Q45892014', gestorId: 2, registradaEn: new Date() });
     await expect(new RegistrarLicenciaUseCase(emitido.repo, emitido.exp, emitido.eventos).ejecutar(1, 'Q45892014', gestor)).rejects.toThrow(/ya está registrado/);
     await expect(new ConsultarRevisionUseCase(repo, exp, eventos).licencia(1, gestor)).rejects.toThrow(RecursoNoEncontradoError);
+  });
+});
+
+describe('Revisión de revalidación y duplicado · rechazo (RF25, RF26)', () => {
+  const supervisorR = usuario(Rol.SUPERVISOR, { id: 4 });
+  const gestorR = usuario(Rol.GESTOR, { id: 2 });
+
+  it('la revalidación verifica certificado y multas; el duplicado, el estado de la licencia y las multas', () => {
+    expect(verificacionesObligatorias(Categoria.II_C, TipoTramite.REVALIDACION)).toEqual([T.SNC_CERTIFICADO_MEDICO, T.SANCIONES]);
+    expect(verificacionesObligatorias(Categoria.II_B, TipoTramite.DUPLICADO)).toEqual([T.ESTADO_LICENCIA, T.SANCIONES]);
+    expect(() => validarVerificacion(Categoria.II_B, T.SNC_COFIPRO, R.CONFORME, null, TipoTramite.DUPLICADO)).toThrow('no corresponde al duplicado');
+    expect(() => validarVerificacion(Categoria.II_C, T.SNC_COFIPRO, R.CONFORME, null, TipoTramite.REVALIDACION)).toThrow('la revalidación');
+  });
+
+  it('con la licencia retenida, el duplicado no se puede emitir y el supervisor lo rechaza con su motivo (RF26)', async () => {
+    const repo = new RepoRevision();
+    const exp = new ExpedientesEnMemoria(expediente(Etapa.EMISION, Categoria.II_B, 10, TipoTramite.DUPLICADO));
+    const eventos = eventosFalsos();
+    const verificar = new RegistrarVerificacionUseCase(repo, exp, eventos);
+    const rechazar = new RechazarTramiteUseCase(repo, exp, eventos);
+
+    await verificar.ejecutar(1, T.SANCIONES, R.CONFORME, null, gestorR);
+    await expect(rechazar.ejecutar(1, 'No corresponde el duplicado', supervisorR)).rejects.toThrow('Solo se puede rechazar si una verificación oficial salió no conforme');
+
+    await verificar.ejecutar(1, T.ESTADO_LICENCIA, R.NO_CONFORME, 'Retenida por papeleta M-02', gestorR);
+    await expect(new AutorizarEmisionUseCase(repo, exp, eventos).ejecutar(1, supervisorR)).rejects.toThrow('No conforme: Licencia no retenida ni suspendida');
+    await expect(rechazar.ejecutar(1, 'corto', supervisorR)).rejects.toThrow('al menos 10 caracteres');
+
+    const r = await rechazar.ejecutar(1, 'La licencia está retenida', supervisorR);
+    expect(r.etapa).toBe(Etapa.RECHAZADA);
+    expect(r.motivo).toBe('La licencia está retenida (Licencia no retenida ni suspendida: no conforme · Retenida por papeleta M-02)');
+    expect(exp.rechazos).toEqual([{ id: 1, motivo: r.motivo }]);
+    await expect(verificar.ejecutar(1, T.SANCIONES, R.CONFORME, null, gestorR)).rejects.toThrow('ya terminó');
+  });
+
+  it('solo se rechaza en la etapa de emisión', async () => {
+    const exp = new ExpedientesEnMemoria(expediente(Etapa.PAGO, Categoria.II_B, 10, TipoTramite.DUPLICADO));
+    await expect(new RechazarTramiteUseCase(new RepoRevision(), exp, eventosFalsos()).ejecutar(1, 'La licencia está retenida', supervisorR)).rejects.toThrow(ConflictoError);
+  });
+
+  it('la revalidación con todo conforme se autoriza y la consulta indica el trámite', async () => {
+    const repo = new RepoRevision();
+    const exp = new ExpedientesEnMemoria(expediente(Etapa.EMISION, Categoria.II_C, 10, TipoTramite.REVALIDACION));
+    const eventos = eventosFalsos();
+    const verificar = new RegistrarVerificacionUseCase(repo, exp, eventos);
+    for (const tipo of [T.SNC_CERTIFICADO_MEDICO, T.SANCIONES]) await verificar.ejecutar(1, tipo, R.CONFORME, null, gestorR);
+    const vista = await new ConsultarRevisionUseCase(repo, exp, eventos).revision(1);
+    expect(vista).toEqual(expect.objectContaining({ tipoTramite: TipoTramite.REVALIDACION, verificacionesObligatorias: [T.SNC_CERTIFICADO_MEDICO, T.SANCIONES], listoParaEmitir: true }));
+    await new AutorizarEmisionUseCase(repo, exp, eventos).ejecutar(1, supervisorR);
+    expect(exp.actual.etapa).toBe(Etapa.EMITIDA);
   });
 });

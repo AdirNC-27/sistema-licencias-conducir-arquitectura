@@ -160,7 +160,7 @@
    "pruebas": [
     {
      "tipo": "unitaria",
-     "prueba": "rechaza un segundo trámite activo, otro tipo de trámite o un usuario que no es postulante"
+     "prueba": "rechaza un segundo trámite activo, un duplicado sin número de licencia o un usuario que no es postulante"
     },
     {
      "tipo": "api",
@@ -875,6 +875,236 @@
     {
      "tipo": "portal",
      "prueba": "Lucía saluda, orienta, deriva al gestor y muestra su respuesta (RF14, RF15)"
+    }
+   ]
+  }
+ },
+ "SDD-14": {
+  "CA1": {
+   "regla": "validarSolicitud() · POST /expedientes",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "la revalidación pide el número de la licencia actual; el duplicado, además, el motivo"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "crea el trámite con el tipo, la categoría y, si corresponde, la licencia actual y el motivo (RF02, RF25, RF26)"
+    },
+    {
+     "tipo": "api",
+     "prueba": "el duplicado pide la licencia y el motivo, y tiene su propia ruta y plazo (RF26)"
+    },
+    {
+     "tipo": "portal",
+     "prueba": "con la licencia emitida pide un duplicado, el supervisor lo rechaza y lo ve en el reporte (RF26, RF18)"
+    }
+   ]
+  },
+  "CA2": {
+   "regla": "RUTA_DEL_TRAMITE · siguienteEtapa(etapa, tipo)",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "la revalidación no tiene examen de manejo y el duplicado no tiene exámenes"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "el expediente avanza por su propia ruta: la revalidación salta el manejo; el duplicado, los exámenes"
+    },
+    {
+     "tipo": "api",
+     "prueba": "la revalidación cobra S/ 59.70 y pasa a la cita de conocimientos (RF25)"
+    }
+   ]
+  },
+  "CA3": {
+   "regla": "tasaDelTramite() · PLAZO_POR_TRAMITE",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "tasas y plazos del TUPA: revalidación S/ 59.70 en 10 días; duplicado S/ 38.10 en 5 días"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "la revalidación cuesta S/ 59.70 y el duplicado S/ 38.10, para cualquier categoría"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "revalidación: S/ 59.70 y 10 días; duplicado: S/ 38.10 y 5 días (RF25, RF26)"
+    },
+    {
+     "tipo": "api",
+     "prueba": "el duplicado solo exige la declaración jurada y la tasa de S/ 38.10; luego pasa a EMISION (RF26)"
+    }
+   ]
+  },
+  "CA4": {
+   "regla": "documentosObligatorios(categoria, tramite)",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "la revalidación pide declaración, certificado y fotos (sin COFIPRO); el duplicado, solo la declaración jurada"
+    },
+    {
+     "tipo": "api",
+     "prueba": "el duplicado solo exige la declaración jurada y la tasa de S/ 38.10; luego pasa a EMISION (RF26)"
+    },
+    {
+     "tipo": "portal",
+     "prueba": "con la licencia emitida pide un duplicado, el supervisor lo rechaza y lo ve en el reporte (RF26, RF18)"
+    }
+   ]
+  },
+  "CA5": {
+   "regla": "verificacionesObligatorias(categoria, tramite)",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "la revalidación verifica certificado y multas; el duplicado, el estado de la licencia y las multas"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "la revalidación con todo conforme se autoriza y la consulta indica el trámite"
+    },
+    {
+     "tipo": "api",
+     "prueba": "el duplicado solo exige la declaración jurada y la tasa de S/ 38.10; luego pasa a EMISION (RF26)"
+    }
+   ]
+  },
+  "CA6": {
+   "regla": "PATCH /expedientes/{id}/rechazo · motivoDeRechazo()",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "con la licencia retenida, el duplicado no se puede emitir y el supervisor lo rechaza con su motivo (RF26)"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "solo se rechaza en la etapa de emisión"
+    },
+    {
+     "tipo": "api",
+     "prueba": "con la licencia retenida el supervisor rechaza el trámite indicando el motivo (RF26, RF12)"
+    },
+    {
+     "tipo": "portal",
+     "prueba": "con la licencia emitida pide un duplicado, el supervisor lo rechaza y lo ve en el reporte (RF26, RF18)"
+    }
+   ]
+  },
+  "CA7": {
+   "regla": "evento ETAPA_CAMBIADA · RECHAZAR_TRAMITE",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "la fachada rechaza, guarda, audita con el motivo y avisa al postulante"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "avisa el rechazo del trámite con su motivo (RF26)"
+    },
+    {
+     "tipo": "api",
+     "prueba": "las operaciones importantes quedan en auditoría con usuario, fecha y valores (EQ-07)"
+    }
+   ]
+  },
+  "CA8": {
+   "regla": "tieneTramiteActivo() excluye EMITIDA y RECHAZADA",
+   "pruebas": [
+    {
+     "tipo": "api",
+     "prueba": "la revalidación cobra S/ 59.70 y pasa a la cita de conocimientos (RF25)"
+    },
+    {
+     "tipo": "portal",
+     "prueba": "con la licencia emitida pide un duplicado, el supervisor lo rechaza y lo ve en el reporte (RF26, RF18)"
+    }
+   ]
+  }
+ },
+ "SDD-15": {
+  "CA1": {
+   "regla": "GET /reportes/resumen · armarReporte()",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "calcula totales, en curso, recaudado verificado y porcentajes (CA1)"
+    },
+    {
+     "tipo": "api",
+     "prueba": "el supervisor y el administrador ven el reporte del periodo; nadie más (RF18)"
+    },
+    {
+     "tipo": "portal",
+     "prueba": "con la licencia emitida pide un duplicado, el supervisor lo rechaza y lo ve en el reporte (RF26, RF18)"
+    }
+   ]
+  },
+  "CA2": {
+   "regla": "resolverPeriodo()",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "sin fechas toma los últimos 30 días hasta hoy (CA2)"
+    }
+   ]
+  },
+  "CA3": {
+   "regla": "resolverPeriodo() · PeriodoDto",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "rechaza un periodo invertido, una fecha inexistente o más de 366 días (CA3)"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "valida el periodo antes de consultar la base de datos"
+    },
+    {
+     "tipo": "api",
+     "prueba": "el supervisor y el administrador ven el reporte del periodo; nadie más (RF18)"
+    }
+   ]
+  },
+  "CA4": {
+   "regla": "GET /reportes/resumen.csv · reporteCsv()",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "el CSV usa punto y coma, BOM y escapa los textos con separadores (CA4)"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "el CSV se descarga como adjunto con el periodo en el nombre"
+    },
+    {
+     "tipo": "api",
+     "prueba": "el supervisor y el administrador ven el reporte del periodo; nadie más (RF18)"
+    }
+   ]
+  },
+  "CA5": {
+   "regla": "@Roles(SUPERVISOR, ADMINISTRADOR) · solo agregados",
+   "pruebas": [
+    {
+     "tipo": "api",
+     "prueba": "el supervisor y el administrador ven el reporte del periodo; nadie más (RF18)"
+    },
+    {
+     "tipo": "api",
+     "prueba": "cada rol sin permiso recibe 403 sin datos en cada operación restringida por rol"
+    }
+   ]
+  },
+  "CA6": {
+   "regla": "armarReporte() con datos vacíos",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "sin datos en el periodo responde ceros, no errores"
     }
    ]
   }

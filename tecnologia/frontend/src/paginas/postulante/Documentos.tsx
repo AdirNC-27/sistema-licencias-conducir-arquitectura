@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { api } from '../../api/cliente';
-import { NOMBRE_DOCUMENTO } from '../../api/textos';
-import type { Documento, Expediente, Requisito } from '../../api/tipos';
+import { NOMBRE_DOCUMENTO, nombreTramite, soles, tasaDe, TRAMITES } from '../../api/textos';
+import type { Categoria, Documento, Expediente, Requisito, TipoTramite } from '../../api/tipos';
 import { mensajeError, useDatos } from '../../componentes/useDatos';
 import { Aviso, Cargando, ChipEstado, Encabezado, Icono } from '../../componentes/ui';
 import { SinTramite } from './SinTramite';
@@ -90,8 +90,8 @@ function FilaDocumento({ requisito, documento, expediente, editable, alSubir, pa
 export function Documentos() {
   const { expediente, cargando, recargar } = useMiExpediente();
   const requisitos = useDatos(
-    () => (expediente ? api.get<RespuestaRequisitos>(`/requisitos?tramite=EMISION&categoria=${expediente.categoria}`) : Promise.resolve(null)),
-    [expediente?.id, expediente?.categoria],
+    () => (expediente ? api.get<RespuestaRequisitos>(`/requisitos?tramite=${expediente.tipoTramite}&categoria=${expediente.categoria}`) : Promise.resolve(null)),
+    [expediente?.id, expediente?.categoria, expediente?.tipoTramite],
   );
   const documentos = useDatos(() => (expediente ? api.get<Documento[]>(`/expedientes/${expediente.id}/documentos`) : Promise.resolve([])), [expediente?.id]);
 
@@ -105,7 +105,7 @@ export function Documentos() {
 
   return (
     <div className="space-y-6">
-      <Encabezado icono="description" titulo="Requisitos y documentos" subtitulo={`Licencia ${expediente.categoria} · según el TUPA de la MPH Huamanga`}
+      <Encabezado icono="description" titulo="Requisitos y documentos" subtitulo={`${nombreTramite(expediente.tipoTramite)} · licencia ${expediente.categoria} · según el TUPA de la MPH Huamanga`}
         accion={<CambiarCategoria expediente={expediente} alCambiar={recargarTodo} compacto />} />
       {!editable && <Aviso tipo="ok">Tus documentos ya fueron revisados. Continúa con la siguiente etapa desde el inicio.</Aviso>}
       <div className="grid gap-6 lg:grid-cols-3">
@@ -120,7 +120,7 @@ export function Documentos() {
           </ul>
         </div>
         <div className="space-y-4">
-          {editable && <PorDondeEmpiezo categoria={expediente.categoria} />}
+          {editable && <PorDondeEmpiezo categoria={expediente.categoria} tramite={expediente.tipoTramite} />}
           <div className="tarjeta">
             <h2 className="mb-3 font-bold text-marca-oscuro">Otros requisitos</h2>
             <ul className="space-y-2 text-sm text-slate-600">
@@ -132,17 +132,24 @@ export function Documentos() {
           <Aviso tipo="info">El gestor verifica tus antecedentes en los portales oficiales (SNC, SAT y Sanciones del MTC).</Aviso>
         </div>
       </div>
-      <InformacionLegal categoria={expediente.categoria} />
+      <InformacionLegal categoria={expediente.categoria} tramite={expediente.tipoTramite} />
     </div>
   );
 }
 
-/** Datos del procedimiento según el TUPA vigente de la MPH Huamanga (PA6190033B). */
-function InformacionLegal({ categoria }: { categoria: string }) {
+const PROCEDIMIENTO: Record<TipoTramite, string> = {
+  EMISION: 'Licencia de conducir clase B · código TUPA PA6190033B',
+  REVALIDACION: 'Revalidación de la licencia clase B · código TUPA PA6190A761',
+  DUPLICADO: 'Duplicado de la licencia clase B · servicio SE61904611',
+};
+
+/** Datos del procedimiento según el TUPA vigente de la MPH Huamanga. */
+function InformacionLegal({ categoria, tramite }: { categoria: Categoria; tramite: TipoTramite }) {
+  const plazo = TRAMITES.find((t) => t.clave === tramite)?.plazo ?? 10;
   const datos: [string, string, string][] = [
-    ['scroll', 'Procedimiento', 'Licencia de conducir clase B · código TUPA PA6190033B'],
-    ['payments', 'Derecho de trámite', `${categoria === 'II-C' ? 'S/ 69.40' : 'S/ 69.90'} · Caja del SAT Huamanga, BBVA o Interbank`],
-    ['clock', 'Plazo de atención', '10 días hábiles · evaluación previa con silencio administrativo positivo'],
+    ['scroll', 'Procedimiento', PROCEDIMIENTO[tramite]],
+    ['payments', 'Derecho de trámite', `${soles(tasaDe(tramite, categoria))} · Caja del SAT Huamanga, BBVA o Interbank`],
+    ['clock', 'Plazo de atención', `${plazo} días hábiles · evaluación previa con silencio administrativo positivo`],
     ['badge', 'Vigencia', categoria === 'II-C' ? 'Según el reglamento nacional de licencias (D.S. 007-2016-MTC)' : '5 años'],
     ['account_balance', 'Aprueba', 'Gerencia de Transporte · Subgerencia de Tránsito y Seguridad Vial'],
     ['location_on', 'Atención presencial', 'MAC Ayacucho o Unidad de Atención al Ciudadano · (066) 31-5339'],
