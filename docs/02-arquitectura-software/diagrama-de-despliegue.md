@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Mostrar dónde se ejecuta cada contenedor del sistema, cómo se comunican y qué puertos expone. Hay dos entornos con las mismas imágenes: el **local con Docker** del Sprint 2 (ADR-010) y el de **producción** en un servidor con dominio y HTTPS del Sprint 3 (ADR-018).
+Mostrar dónde se ejecuta cada contenedor del sistema, cómo se comunican y qué puertos expone. Hay dos entornos con las mismas imágenes: el **local con Docker** del Sprint 2 (ADR-010) y el de **producción** del Sprint 3, publicado en **https://licenciasclaseb.com** con una máquina virtual de Azure detrás de Cloudflare (ADR-011, ADR-018).
 
 ## Local
 
@@ -51,13 +51,16 @@ Ver [tecnologia/README.md → Docker](../../tecnologia/README.md#docker).
 
 ## Producción
 
+**URL pública:** https://licenciasclaseb.com · Swagger: https://licenciasclaseb.com/api/docs · estado: https://licenciasclaseb.com/api/health
+
 ![Diagrama de despliegue en producción](../../img/despliegue-produccion.png)
 
 Fuente editable: [`img/fuentes/despliegue-produccion.html`](../../img/fuentes/despliegue-produccion.html).
 
 | Elemento | Tipo | Qué hace | Puerto publicado |
 |---|---|---|---|
-| Servidor virtual (VPS) | Nodo | Ubuntu 24.04 con Docker Engine; cortafuegos con 22, 80 y 443 | — |
+| Cloudflare (plan gratuito) | Servicio externo | Registrador de `licenciasclaseb.com`, DNS y proxy con CDN: guarda en caché los archivos estáticos, termina el HTTPS del visitante y reenvía al servidor por HTTPS en modo «Full (strict)» | — |
+| `licencias-api` (VM de Azure) | Nodo | Azure for Students, región West US 2, tamaño Standard B2als_v2 (2 vCPU, 4 GB), Ubuntu 24.04 LTS, 2 GB de swap y Docker Engine. Grupo de seguridad de red con 22, 80 y 443 | — |
 | `licencias-caddy` | Contenedor `caddy:2.8-alpine` | Proxy inverso: `/api/*` a la API y el resto al portal. Certificado de Let's Encrypt renovado solo, HSTS y encabezados de seguridad | 80 y 443 |
 | `licencias-portal` | Contenedor `nginx:1.27-alpine` | Portal compilado con `VITE_API_URL=/api` | — |
 | `licencias-api` | Contenedor `node:24-alpine` | Monolito NestJS, CORS solo para el dominio | — |
@@ -65,4 +68,14 @@ Fuente editable: [`img/fuentes/despliegue-produccion.html`](../../img/fuentes/de
 | `licencias-respaldo` | Contenedor `postgres:16-alpine` | `pg_dump` diario y limpieza de copias de más de 14 días (EQ-04) | — |
 | UptimeRobot | Servicio externo | Consulta `/api/health` cada 5 minutos y avisa por correo (EQ-04) | — |
 
-Diferencias con el entorno local: solo Caddy publica puertos, los secretos están en `despliegue/.env` (fuera de Git), el portal y la API comparten el dominio y la base tiene copia diaria. Pasos: [guía de despliegue](../09-despliegue/README.md).
+### Comunicación en producción
+
+| Origen | Destino | Dirección | Protocolo |
+|---|---|---|---|
+| Navegador | Cloudflare | `https://licenciasclaseb.com` | HTTPS (certificado de borde de Cloudflare) |
+| Cloudflare | Caddy en la VM | IP pública de la VM, puerto 443 | HTTPS con el certificado de Let's Encrypt, validado («Full (strict)») |
+| Caddy | Portal / API | `portal:80` y `api:3000` en la red de Compose | HTTP interno |
+| API | PostgreSQL | `db:5432` | SQL · TypeORM |
+| API | API Perú, Gmail y Gemini | Internet | HTTPS y SMTP con STARTTLS |
+
+Diferencias con el entorno local: el tráfico entra por Cloudflare, solo Caddy publica puertos, los secretos están en `despliegue/.env` (fuera de Git), el portal y la API comparten el dominio y la base tiene copia diaria. Pasos y evidencias: [guía de despliegue](../09-despliegue/README.md).
