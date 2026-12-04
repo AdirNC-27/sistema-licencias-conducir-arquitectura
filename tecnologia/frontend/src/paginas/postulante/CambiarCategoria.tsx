@@ -44,10 +44,17 @@ export function CambiarCategoria({ expediente, alCambiar, compacto = false }: { 
 
   return (
     <>
-      <button type="button" className={compacto ? 'btn-suave' : 'inline-flex items-center gap-1.5 text-sm font-semibold text-marca hover:underline'} onClick={() => setAbierto(true)}>
-        <Icono nombre="swap" className="text-base" />
-        ¿Te equivocaste? Cambiar a {destino.t.toLowerCase()} ({otra})
-      </button>
+      {compacto ? (
+        <button type="button" className="inline-flex items-center gap-1.5 rounded text-sm font-medium text-marca hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca" onClick={() => setAbierto(true)}
+          aria-label={`Cambiar categoría · Cambiar a ${destino.t.toLowerCase()} (${otra})`}>
+          <Icono nombre="swap" className="text-base" />Cambiar categoría
+        </button>
+      ) : (
+        <button type="button" className="inline-flex items-center gap-1.5 text-sm font-semibold text-marca hover:underline" onClick={() => setAbierto(true)}>
+          <Icono nombre="swap" className="text-base" />
+          ¿Te equivocaste? Cambiar a {destino.t.toLowerCase()} ({otra})
+        </button>
+      )}
       <dialog
         ref={dialogo}
         onClose={() => setAbierto(false)}
