@@ -40,6 +40,7 @@ describe('Identidad · controlador (RF01, RF16)', () => {
       controlador: new IdentidadController(
         iniciarSesion as never,
         cambiarRol as never,
+        {} as never,
         usuarios as never,
       ),
     };
@@ -105,5 +106,25 @@ describe('Identidad · adaptadores de infraestructura', () => {
         nombre: 'Juan',
       }),
     );
+  });
+
+  it('el token marca la clave temporal solo cuando la cuenta la tiene (RF16)', () => {
+    const jwt = new JwtService({ secret: 'secreto-de-pruebas' });
+    const emisor = new EmisorTokensJwt(jwt);
+    const conTemporal = jwt.verify<{ cambiarClave?: boolean }>(emisor.emitir({ id: 8, usuario: 'mquispe', rol: Rol.GESTOR, postulanteId: null, debeCambiarClave: true } as never));
+    const sinTemporal = jwt.verify<{ cambiarClave?: boolean }>(emisor.emitir({ id: 2, usuario: 'gestor', rol: Rol.GESTOR, postulanteId: null, debeCambiarClave: false } as never));
+    expect(conTemporal.cambiarClave).toBe(true);
+    expect(sinTemporal.cambiarClave).toBeUndefined();
+  });
+
+  it('las operaciones de cuentas del personal delegan con el administrador y su contraseña (RF16)', async () => {
+    const personal = { crear: jest.fn(async () => ({})), restablecerClave: jest.fn(async () => ({})), cambiarEstado: jest.fn(async () => ({})) };
+    const controlador = new IdentidadController({} as never, {} as never, personal as never, {} as never);
+    await controlador.crearCuenta({ usuario: 'mquispe', nombre: 'María Quispe', rol: Rol.GESTOR, claveAdmin: 'demo123' }, admin);
+    expect(personal.crear).toHaveBeenCalledWith(admin, 'demo123', { usuario: 'mquispe', nombre: 'María Quispe', rol: Rol.GESTOR });
+    await controlador.restablecer(5, { claveAdmin: 'demo123' }, admin);
+    expect(personal.restablecerClave).toHaveBeenCalledWith(admin, 'demo123', 5);
+    await controlador.estado(5, { activo: false, claveAdmin: 'demo123' }, admin);
+    expect(personal.cambiarEstado).toHaveBeenCalledWith(admin, 'demo123', 5, false);
   });
 });

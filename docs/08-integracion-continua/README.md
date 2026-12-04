@@ -23,7 +23,7 @@ Cada cambio pasa por verificaciones automáticas en GitHub Actions antes de inte
 
 | Job | Qué comprueba |
 |---|---|
-| e2e | Lint y compilación del portal; 49 pruebas unitarias de Vitest con cobertura ≥ 80 %; API y PostgreSQL reales; 22 pruebas de Playwright (trámite completo, control de acceso, vista móvil y accesibilidad con axe) |
+| e2e | Lint y compilación del portal; 53 pruebas unitarias de Vitest con cobertura ≥ 80 %; API y PostgreSQL reales; 22 pruebas de Playwright (trámite completo, control de acceso, vista móvil y accesibilidad con axe) |
 | Imagen Docker del portal | Construye la imagen Nginx y comprueba que sirve el portal |
 
 ## Reglas del pipeline

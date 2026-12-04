@@ -103,6 +103,8 @@ for cuenta in gestor evaluador supervisor admin 45892014 70123456; do sh cambiar
 
 El script pide la clave sin mostrarla y la cifra con bcrypt dentro de PostgreSQL, igual que la API.
 
+También se puede hacer desde el portal: cada usuario cambia su clave en **Mi cuenta** (RF28), y el administrador crea las cuentas reales del personal en **Usuarios y roles → Nueva cuenta del personal**, con una clave temporal que la persona cambia en su primer ingreso (RF16). Después se desactivan las cuentas de demostración que no se usen.
+
 ### 7. Monitoreo con UptimeRobot (EQ-04)
 
 1. En UptimeRobot: *Add New Monitor* → tipo **HTTP(s) - Keyword**.

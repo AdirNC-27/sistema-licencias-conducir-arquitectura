@@ -68,6 +68,61 @@
      "prueba": "el administrador cambia un rol y queda auditado; el endpoint de salud responde"
     }
    ]
+  },
+  "CA6": {
+   "regla": "POST /usuarios · GestionarPersonalUseCase.crear()",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "crea la cuenta con clave temporal, normaliza los datos y audita sin la clave"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "pide la contraseña del administrador y valida usuario, nombre, rol y duplicados"
+    },
+    {
+     "tipo": "api",
+     "prueba": "crea la cuenta con clave temporal: solo deja ver la cuenta y cambiarla"
+    }
+   ]
+  },
+  "CA7": {
+   "regla": "GuardaRoles · @PermitidoConClaveTemporal()",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "con clave temporal solo permite las operaciones marcadas para cambiarla"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "el token marca la clave temporal solo cuando la cuenta la tiene (RF16)"
+    },
+    {
+     "tipo": "api",
+     "prueba": "crea la cuenta con clave temporal: solo deja ver la cuenta y cambiarla"
+    }
+   ]
+  },
+  "CA8": {
+   "regla": "POST /usuarios/{id}/clave-temporal · PATCH /usuarios/{id}/estado",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "restablece la clave del personal con una temporal, pero no la propia ni la de un postulante"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "desactiva y reactiva cuentas sin borrarlas; protege la propia y al último administrador"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "no deja quitar el rol al último administrador activo"
+    },
+    {
+     "tipo": "api",
+     "prueba": "restablece la clave y desactiva o reactiva la cuenta sin borrarla"
+    }
+   ]
   }
  },
  "SDD-02": {

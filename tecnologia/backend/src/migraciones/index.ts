@@ -8,6 +8,7 @@ import { AsistentePorRol1795094200000 } from './1795094200000-asistente-por-rol'
 import { AsistenteLucia1795094300000 } from './1795094300000-asistente-lucia';
 import { RevalidacionYDuplicado1795095000000 } from './1795095000000-revalidacion-y-duplicado';
 import { MiCuenta1795096000000 } from './1795096000000-mi-cuenta';
+import { CuentasDelPersonal1795097000000 } from './1795097000000-cuentas-del-personal';
 
 export const MIGRACIONES = [
   EsquemaInicial1795092772996,
@@ -20,4 +21,5 @@ export const MIGRACIONES = [
   AsistenteLucia1795094300000,
   RevalidacionYDuplicado1795095000000,
   MiCuenta1795096000000,
+  CuentasDelPersonal1795097000000,
 ];

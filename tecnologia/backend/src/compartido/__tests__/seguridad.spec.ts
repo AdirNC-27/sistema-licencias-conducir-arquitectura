@@ -4,13 +4,7 @@ import { ROUTE_ARGS_METADATA } from '@nestjs/common/constants';
 import { Reflector } from '@nestjs/core';
 import { AuthGuard } from '@nestjs/passport';
 import { Rol, UsuarioActual } from '../dominio/rol';
-import {
-  CLAVE_PUBLICO,
-  CLAVE_ROLES,
-  Publico,
-  Roles,
-  Usuario,
-} from '../seguridad/decoradores';
+import { CLAVE_PUBLICO, CLAVE_ROLES, Publico, Roles, Usuario, CLAVE_CON_CLAVE_TEMPORAL } from '../seguridad/decoradores';
 import { GuardaJwt, GuardaRoles } from '../seguridad/guardas';
 import { JwtStrategy } from '../seguridad/jwt.strategy';
 
@@ -120,6 +114,7 @@ describe('Seguridad · JwtStrategy', () => {
       rol: Rol.POSTULANTE,
       postulanteId: 3,
       nombre: 'Juan',
+      debeCambiarClave: false,
     });
   });
 });
@@ -154,5 +149,19 @@ describe('Seguridad · decoradores', () => {
     >;
     const { factory } = Object.values(argumentos)[0];
     expect(factory(undefined, contexto(gestor))).toBe(gestor);
+  });
+});
+
+describe('Seguridad · clave temporal (RF16)', () => {
+  const temporal: UsuarioActual = { ...gestor, debeCambiarClave: true };
+
+  it('con clave temporal solo permite las operaciones marcadas para cambiarla', () => {
+    expect(() => new GuardaRoles(reflector({})).canActivate(contexto(temporal))).toThrow('Debes cambiar tu contraseña temporal');
+    expect(new GuardaRoles(reflector({ [CLAVE_CON_CLAVE_TEMPORAL]: true })).canActivate(contexto(temporal))).toBe(true);
+  });
+
+  it('el token con cambiarClave se convierte en debeCambiarClave', () => {
+    const estrategia = new JwtStrategy(new ConfigService({ JWT_SECRETO: 'secreto-de-pruebas' }));
+    expect(estrategia.validate({ sub: 9, usuario: 'mquispe', rol: Rol.GESTOR, postulanteId: null, cambiarClave: true })).toMatchObject({ id: 9, debeCambiarClave: true });
   });
 });

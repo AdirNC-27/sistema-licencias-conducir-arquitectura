@@ -14,6 +14,8 @@ export interface UsuarioActual {
   postulanteId: number | null;
   /** Nombre para mostrar (lo usa la asistente para saludar). */
   nombre?: string;
+  /** RF16: la cuenta usa una clave temporal y solo puede cambiarla. */
+  debeCambiarClave?: boolean;
 }
 
 export const ROLES_PERSONAL = [Rol.GESTOR, Rol.EVALUADOR, Rol.SUPERVISOR, Rol.ADMINISTRADOR];

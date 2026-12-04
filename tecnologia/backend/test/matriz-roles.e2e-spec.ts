@@ -91,8 +91,8 @@ describe('Matriz rol × operación (EQ-01)', () => {
 
   const soloError = (cuerpo: Record<string, unknown>) => Object.keys(cuerpo).every((c) => CAMPOS_ERROR.includes(c));
 
-  it('encuentra las 51 operaciones protegidas del contrato', () => {
-    expect(operaciones).toHaveLength(51);
+  it('encuentra las 54 operaciones protegidas del contrato', () => {
+    expect(operaciones).toHaveLength(54);
   });
 
   it('sin token y con un token falso, todas responden 401 sin datos', async () => {

@@ -9,16 +9,13 @@ import {
 } from 'class-validator';
 import { Rol, UsuarioActual } from '../../../compartido/dominio/rol';
 import { Contrato } from '../../../compartido/presentacion/contrato';
-import {
-  Publico,
-  Roles,
-  Usuario,
-} from '../../../compartido/seguridad/decoradores';
+import { PermitidoConClaveTemporal, Publico, Roles, Usuario } from '../../../compartido/seguridad/decoradores';
 import { MiCuentaUseCase } from '../aplicacion/mi-cuenta.use-case';
 import { RecuperarClaveUseCase } from '../aplicacion/recuperar-clave.use-case';
 import {
   ContactoRespuesta,
   MensajeRespuesta,
+  ClaveCambiadaRespuesta,
   MiCuentaRespuesta,
 } from './respuestas';
 
@@ -76,6 +73,7 @@ export class CuentaController {
   ) {}
 
   @ApiBearerAuth()
+  @PermitidoConClaveTemporal()
   @Get('cuenta')
   @Contrato({
     resumen: 'Ver mi cuenta (RF28)',
@@ -99,12 +97,13 @@ export class CuentaController {
   }
 
   @ApiBearerAuth()
+  @PermitidoConClaveTemporal()
   @Patch('cuenta/clave')
   @Contrato({
     resumen: 'Cambiar mi contraseña (RF28, auditable)',
     descripcion:
       'Pide la contraseña actual. La nueva tiene al menos 8 caracteres.',
-    exito: { descripcion: 'Contraseña actualizada', tipo: MensajeRespuesta },
+    exito: { descripcion: 'Contraseña actualizada y sesión renovada', tipo: ClaveCambiadaRespuesta },
     errores: [400, [422, 'La contraseña actual no es correcta']],
   })
   clave(@Usuario() usuario: UsuarioActual, @Body() dto: CambiarClaveDto) {
