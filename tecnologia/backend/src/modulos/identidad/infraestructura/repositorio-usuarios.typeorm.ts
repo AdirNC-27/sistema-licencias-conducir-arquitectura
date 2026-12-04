@@ -22,8 +22,8 @@ export class RepositorioUsuariosTypeOrm implements RepositorioUsuarios {
     return (await this.orm.find({ order: { id: 'ASC' } })).map((u) => u.aDominio());
   }
 
-  async crear(datos: { usuario: string; nombre: string; claveCifrada: string; rol: Rol; postulanteId?: number | null }): Promise<Usuario> {
-    const fila = await this.orm.save(this.orm.create({ ...datos, postulanteId: datos.postulanteId ?? null }));
+  async crear(datos: { usuario: string; nombre: string; claveCifrada: string; rol: Rol; postulanteId?: number | null; debeCambiarClave?: boolean }): Promise<Usuario> {
+    const fila = await this.orm.save(this.orm.create({ ...datos, postulanteId: datos.postulanteId ?? null, debeCambiarClave: datos.debeCambiarClave ?? false }));
     return fila.aDominio();
   }
 
@@ -31,7 +31,15 @@ export class RepositorioUsuariosTypeOrm implements RepositorioUsuarios {
     await this.orm.update({ id: usuario.id }, { rol: usuario.rol });
   }
 
-  async guardarClave(id: number, claveCifrada: string): Promise<void> {
-    await this.orm.update({ id }, { claveCifrada });
+  async guardarClave(id: number, claveCifrada: string, temporal = false): Promise<void> {
+    await this.orm.update({ id }, { claveCifrada, debeCambiarClave: temporal });
+  }
+
+  async guardarEstado(id: number, activo: boolean): Promise<void> {
+    await this.orm.update({ id }, { activo });
+  }
+
+  contarAdministradoresActivos(): Promise<number> {
+    return this.orm.countBy({ rol: Rol.ADMINISTRADOR, activo: true });
   }
 }

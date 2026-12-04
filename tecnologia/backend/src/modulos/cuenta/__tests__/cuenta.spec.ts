@@ -57,6 +57,8 @@ function entorno() {
     guardarClave: jest.fn(
       async (id: number, c: string) => void claves.set(id, c),
     ),
+    guardarEstado: async () => undefined,
+    contarAdministradoresActivos: async () => 1,
   };
   const postulantes = [
     new Postulante(10, '45892014', 'JUAN', 'QUISPE', 'j@c.pe', '987654321'),
@@ -139,6 +141,7 @@ function entorno() {
     repoUsuarios,
     repoPostulantes,
     cifrador,
+    { emitir: (u: Usuario) => `token-${u.usuario}-${String(u.debeCambiarClave)}` },
     eventos,
   );
   const recuperacion = new RecuperarClaveUseCase(
@@ -188,6 +191,7 @@ describe('Mi cuenta (RF28)', () => {
       usuario: '45892014',
       nombre: 'JUAN QUISPE',
       rol: Rol.POSTULANTE,
+      debeCambiarClave: false,
       postulante: {
         dni: '45892014',
         nombres: 'JUAN',
@@ -255,7 +259,7 @@ describe('Mi cuenta (RF28)', () => {
     ).rejects.toThrow('al menos 8');
     expect(
       await cuenta.cambiarClave(postulante, 'demo123', 'NuevaClave2026'),
-    ).toEqual({ mensaje: 'Contraseña actualizada' });
+    ).toEqual({ mensaje: 'Contraseña actualizada', token: 'token-45892014-false' });
     expect(claves.get(1)).toBe('cifrada:NuevaClave2026');
     expect(JSON.stringify(emitidos)).not.toContain('NuevaClave2026');
     expect(emitidos).toContainEqual({

@@ -23,6 +23,7 @@ export class MiCuentaRespuesta {
   usuario!: string;
   @ApiProperty({ example: 'JUAN CARLOS QUISPE HUAMÁN' }) nombre!: string;
   @ApiProperty({ enum: Rol, enumName: 'Rol' }) rol!: Rol;
+  @ApiProperty({ example: false, description: 'RF16: usa una clave temporal que debe cambiar' }) debeCambiarClave!: boolean;
   @ApiProperty({
     type: DatosPostulanteRespuesta,
     nullable: true,
@@ -38,4 +39,9 @@ export class ContactoRespuesta {
 
 export class MensajeRespuesta {
   @ApiProperty({ example: 'Contraseña actualizada' }) mensaje!: string;
+}
+
+export class ClaveCambiadaRespuesta {
+  @ApiProperty({ example: 'Contraseña actualizada' }) mensaje!: string;
+  @ApiProperty({ example: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…', description: 'Sesión renovada con la clave nueva' }) token!: string;
 }

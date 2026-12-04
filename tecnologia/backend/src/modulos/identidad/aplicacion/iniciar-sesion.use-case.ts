@@ -4,7 +4,7 @@ import { CIFRADOR_CLAVES, CifradorClaves, EMISOR_TOKENS, EmisorTokens, REPOSITOR
 
 export interface Sesion {
   token: string;
-  usuario: { id: number; usuario: string; nombre: string; rol: string; postulanteId: number | null };
+  usuario: { id: number; usuario: string; nombre: string; rol: string; postulanteId: number | null; debeCambiarClave: boolean };
 }
 
 /** RF01: un solo login para todos. El rol lo define la cuenta, no se elige al ingresar. */
@@ -29,6 +29,7 @@ export class IniciarSesionUseCase {
         nombre: encontrado.nombre,
         rol: encontrado.rol,
         postulanteId: encontrado.postulanteId,
+        debeCambiarClave: encontrado.debeCambiarClave,
       },
     };
   }

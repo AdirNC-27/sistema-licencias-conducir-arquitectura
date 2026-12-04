@@ -4,12 +4,12 @@
 
 | Dato | Valor |
 |---|---|
-| Commit evaluado | `rama mi-cuenta` |
+| Commit evaluado | `cuentas del personal` |
 | Fecha de ejecución | 2026-12-04 |
-| Criterios de aceptación | 86 en 16 especificaciones |
-| Criterios con al menos una prueba ejecutada que pasa | **85 de 86** |
-| Pruebas unitarias (Jest) | 296 de 296 pasan |
-| Pruebas de la API con PostgreSQL (Jest + Supertest) | 52 de 52 pasan |
+| Criterios de aceptación | 89 en 16 especificaciones |
+| Criterios con al menos una prueba ejecutada que pasa | **88 de 89** |
+| Pruebas unitarias (Jest) | 306 de 306 pasan |
+| Pruebas de la API con PostgreSQL (Jest + Supertest) | 54 de 54 pasan |
 | Pruebas del portal (Playwright) | 22 de 22 pasan |
 
 Leyenda: ✅ la prueba se ejecutó y pasó · ❌ falla o no se encontró · 📄 respaldado por una evidencia medida (k6, concurrencia, promptfoo), no por una prueba automática.
@@ -23,6 +23,9 @@ Leyenda: ✅ la prueba se ejecutó y pasó · ❌ falla o no se encontró · �
 | CA3 | Rol sin permiso: recibe 403 y no cambia nada | `PATCH /expedientes/{id}/emision · GuardaRoles + @Roles` | Supertest `test/flujo-tramite.e2e-spec.ts`: «evaluador no puede patch /api/expedientes/1/emision (403)» ✅<br>Supertest `test/flujo-tramite.e2e-spec.ts`: «evaluador no puede post /api/evaluaciones/1/validacion (403)» ✅<br>Supertest `test/matriz-roles.e2e-spec.ts`: «cada rol sin permiso recibe 403 sin datos en cada operación restringida por rol» ✅ | ✅ Cumple |
 | CA4 | Sin token: recibe 401 | `GuardaJwt (APP_GUARD global)` | Supertest `test/flujo-tramite.e2e-spec.ts`: «sin token responde 401» ✅<br>Supertest `test/matriz-roles.e2e-spec.ts`: «sin token y con un token falso, todas responden 401 sin datos» ✅ | ✅ Cumple |
 | CA5 | Cambio de rol auditado: el rol cambia y queda un registro CAMBIAR_ROL en auditoría | `PATCH /usuarios/{id}/rol` | Jest `modulos/identidad/__tests__/identidad.spec.ts`: «el administrador cambia el rol del personal y queda auditado» ✅<br>Supertest `test/flujo-tramite.e2e-spec.ts`: «el administrador cambia un rol y queda auditado; el endpoint de salud responde» ✅ | ✅ Cumple |
+| CA6 | Crear cuenta del personal: recibe 201 con una clave temporal que se muestra una sola vez; con su contraseña errada, 422; un usuario de 8 dígitos, 400; repetido, 409 | `POST /usuarios · GestionarPersonalUseCase.crear()` | Jest `modulos/identidad/__tests__/gestionar-personal.spec.ts`: «crea la cuenta con clave temporal, normaliza los datos y audita sin la clave» ✅<br>Jest `modulos/identidad/__tests__/gestionar-personal.spec.ts`: «pide la contraseña del administrador y valida usuario, nombre, rol y duplicados» ✅<br>Supertest `test/personal.e2e-spec.ts`: «crea la cuenta con clave temporal: solo deja ver la cuenta y cambiarla» ✅ | ✅ Cumple |
+| CA7 | Clave temporal obligatoria: recibe 403 hasta cambiarla en «Mi cuenta»; al cambiarla recibe una sesión renovada que ya funciona | `GuardaRoles · @PermitidoConClaveTemporal()` | Jest `compartido/__tests__/seguridad.spec.ts`: «con clave temporal solo permite las operaciones marcadas para cambiarla» ✅<br>Jest `modulos/identidad/__tests__/controlador-y-adaptadores.spec.ts`: «el token marca la clave temporal solo cuando la cuenta la tiene (RF16)» ✅<br>Supertest `test/personal.e2e-spec.ts`: «crea la cuenta con clave temporal: solo deja ver la cuenta y cambiarla» ✅ | ✅ Cumple |
+| CA8 | Restablecer y desactivar: la clave anterior deja de servir; la cuenta desactivada no inicia sesión hasta reactivarla; no puede desactivarse a sí mismo ni dejar el sistema sin administrador; todo queda auditado sin ninguna clave | `POST /usuarios/{id}/clave-temporal · PATCH /usuarios/{id}/estado` | Jest `modulos/identidad/__tests__/gestionar-personal.spec.ts`: «restablece la clave del personal con una temporal, pero no la propia ni la de un postulante» ✅<br>Jest `modulos/identidad/__tests__/gestionar-personal.spec.ts`: «desactiva y reactiva cuentas sin borrarlas; protege la propia y al último administrador» ✅<br>Jest `modulos/identidad/__tests__/gestionar-personal.spec.ts`: «no deja quitar el rol al último administrador activo» ✅<br>Supertest `test/personal.e2e-spec.ts`: «restablece la clave y desactiva o reactiva la cuenta sin borrarla» ✅ | ✅ Cumple |
 
 ## [SDD-02 · Registro del postulante con DNI](sdd-02-registro-del-postulante.md)
 

@@ -9,6 +9,8 @@ export class Usuario {
     private rolActual: Rol,
     readonly postulanteId: number | null = null,
     readonly activo = true,
+    /** RF16: la cuenta recibió una clave temporal y debe cambiarla al ingresar. */
+    readonly debeCambiarClave = false,
   ) {}
 
   get rol(): Rol {

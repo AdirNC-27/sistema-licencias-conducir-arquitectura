@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Navigate, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { NOMBRE_ROL } from '../api/textos';
 import type { Rol } from '../api/tipos';
 import { INICIO_POR_ROL, useSesion } from '../sesion/sesion';
@@ -49,8 +49,12 @@ export function Layout() {
   const { usuario, salir } = useSesion();
   const navegar = useNavigate();
   const [abierto, setAbierto] = useState(false);
+  const { pathname } = useLocation();
   if (!usuario) return null;
-  const opciones = MENU[usuario.rol];
+  // RF16: con clave temporal solo se puede entrar a «Mi cuenta» para cambiarla
+  const rutaCuenta = `${INICIO_POR_ROL[usuario.rol]}/cuenta`;
+  if (usuario.debeCambiarClave && pathname !== rutaCuenta) return <Navigate to={rutaCuenta} replace />;
+  const opciones = usuario.debeCambiarClave ? [] : MENU[usuario.rol];
   const esPostulante = usuario.rol === 'POSTULANTE';
   const cerrar = () => {
     salir();
@@ -133,7 +137,7 @@ export function Layout() {
         </nav>
       )}
 
-      <ChatLucia />
+      {!usuario.debeCambiarClave && <ChatLucia />}
     </div>
   );
 }

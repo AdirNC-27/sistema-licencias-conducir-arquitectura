@@ -5,18 +5,27 @@ import type { Rol } from '../../api/tipos';
 import { mensajeError, useDatos } from '../../componentes/useDatos';
 import { Pendientes } from '../../componentes/Pendientes';
 import { Aviso, Avatar, Cargando, Chip, Encabezado, Icono, Indicador, Pestanas } from '../../componentes/ui';
+import { useSesion } from '../../sesion/sesion';
+import { PanelCuenta, type AccionCuenta, type CuentaPersonal } from './CuentasPersonal';
 
-interface Cuenta { id: number; usuario: string; nombre: string; rol: Rol; activo: boolean }
+type Cuenta = CuentaPersonal;
 const ROLES_PERSONAL: Rol[] = ['GESTOR', 'EVALUADOR', 'SUPERVISOR', 'ADMINISTRADOR'];
 const ICONO_ROL: Record<Rol, string> = { POSTULANTE: 'person', GESTOR: 'inbox', EVALUADOR: 'quiz', SUPERVISOR: 'verified', ADMINISTRADOR: 'roles' };
 type Filtro = 'TODOS' | 'PERSONAL' | 'POSTULANTE';
 
-/** RF16: el administrador asigna roles al personal (auditable). */
+/** RF16: el administrador crea las cuentas del personal, asigna roles, restablece claves y desactiva cuentas (auditable). */
 export function Usuarios() {
   const { datos, cargando, recargar } = useDatos(() => api.get<Cuenta[]>('/usuarios'));
   const [mensaje, setMensaje] = useState<{ tipo: 'ok' | 'error'; texto: string } | null>(null);
   const [buscar, setBuscar] = useState('');
   const [filtro, setFiltro] = useState<Filtro>('TODOS');
+  const [accion, setAccion] = useState<AccionCuenta | null>(null);
+  const yo = useSesion().usuario;
+  const terminar = (texto: string) => {
+    setAccion(null);
+    setMensaje({ tipo: 'ok', texto });
+    recargar();
+  };
   const todas = datos ?? [];
   const personal = todas.filter((c) => c.rol !== 'POSTULANTE');
   const texto = buscar.trim().toLowerCase();
@@ -35,7 +44,9 @@ export function Usuarios() {
   };
   return (
     <div className="space-y-6">
-      <Encabezado icono="group" titulo="Usuarios y roles" subtitulo="Cada cambio de rol queda en la auditoría" />
+      <Encabezado icono="group" titulo="Usuarios y roles" subtitulo="Cuentas del personal y roles. Cada cambio queda en la auditoría."
+        accion={<button className="btn-primario" onClick={() => { setMensaje(null); setAccion({ tipo: 'crear' }); }}><Icono nombre="person_add" className="text-lg" />Nueva cuenta del personal</button>} />
+      {accion && <PanelCuenta key={accion.tipo + ('cuenta' in accion ? accion.cuenta.id : '')} accion={accion} alCerrar={() => setAccion(null)} alTerminar={terminar} />}
       {datos && (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Indicador valor={todas.length} etiqueta="Usuarios registrados" icono="group" />
@@ -65,8 +76,8 @@ export function Usuarios() {
             </label>
           </div>
           <div className="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70">
-            <table className="w-full min-w-[620px] text-left text-sm">
-              <thead className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500"><tr><th className="px-4 py-3">Nombre</th><th className="px-4 py-3">Usuario</th><th className="px-4 py-3">Estado</th><th className="px-4 py-3">Rol</th></tr></thead>
+            <table className="w-full min-w-[760px] text-left text-sm">
+              <thead className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500"><tr><th className="px-4 py-3">Nombre</th><th className="px-4 py-3">Usuario</th><th className="px-4 py-3">Estado</th><th className="px-4 py-3">Rol</th><th className="px-4 py-3"><span className="sr-only">Acciones</span></th></tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {visibles.map((c) => (
                   <tr key={c.id} className="hover:bg-fondo">
@@ -74,7 +85,7 @@ export function Usuarios() {
                       <div className="flex items-center gap-3"><Avatar nombre={c.nombre} /><span className="font-semibold capitalize text-slate-800">{c.nombre.toLowerCase()}</span></div>
                     </td>
                     <td className="px-4 py-3 font-mono text-slate-600">{c.usuario}</td>
-                    <td className="px-4 py-3"><Chip color={c.activo ? 'verde' : 'gris'}><span className={`h-1.5 w-1.5 rounded-full ${c.activo ? 'bg-emerald-500' : 'bg-slate-400'}`} />{c.activo ? 'Activo' : 'Inactivo'}</Chip></td>
+                    <td className="px-4 py-3"><Chip color={c.activo ? 'verde' : 'gris'}><span className={`h-1.5 w-1.5 rounded-full ${c.activo ? 'bg-emerald-500' : 'bg-slate-400'}`} />{c.activo ? 'Activo' : 'Inactivo'}</Chip>{c.debeCambiarClave && <span className="ml-1.5"><Chip color="ambar">Clave temporal</Chip></span>}</td>
                     <td className="px-4 py-3">
                       {c.rol === 'POSTULANTE' ? <span className="inline-flex items-center gap-1.5 text-slate-500"><Icono nombre="person" />Postulante</span> : (
                         <div className="flex items-center gap-2">
@@ -85,9 +96,17 @@ export function Usuarios() {
                         </div>
                       )}
                     </td>
+                    <td className="px-4 py-3">
+                      {c.rol !== 'POSTULANTE' && c.id !== yo?.id && (
+                        <div className="flex justify-end gap-1.5">
+                          <button className="btn-suave px-3 py-1.5 text-xs" aria-label={`Restablecer clave de ${c.usuario}`} onClick={() => { setMensaje(null); setAccion({ tipo: 'restablecer', cuenta: c }); }}><Icono nombre="key" className="text-base" />Clave</button>
+                          <button className="btn-suave px-3 py-1.5 text-xs" aria-label={`${c.activo ? 'Desactivar' : 'Reactivar'} ${c.usuario}`} onClick={() => { setMensaje(null); setAccion({ tipo: 'estado', cuenta: c }); }}><Icono nombre={c.activo ? 'user_x' : 'user_check'} className="text-base" />{c.activo ? 'Desactivar' : 'Reactivar'}</button>
+                        </div>
+                      )}
+                    </td>
                   </tr>
                 ))}
-                {!visibles.length && <tr><td colSpan={4} className="px-4 py-10 text-center text-slate-500">No hay usuarios que coincidan con la búsqueda.</td></tr>}
+                {!visibles.length && <tr><td colSpan={5} className="px-4 py-10 text-center text-slate-500">No hay usuarios que coincidan con la búsqueda.</td></tr>}
               </tbody>
             </table>
           </div>

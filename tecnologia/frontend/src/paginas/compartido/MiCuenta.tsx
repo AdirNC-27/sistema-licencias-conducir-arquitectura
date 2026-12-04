@@ -4,6 +4,7 @@ import type { MiCuenta as Cuenta } from '../../api/tipos';
 import { mensajeError, useDatos } from '../../componentes/useDatos';
 import { Aviso, CampoClave, Cargando, Encabezado, Icono } from '../../componentes/ui';
 import { NOMBRE_ROL } from '../../api/textos';
+import { useSesion } from '../../sesion/sesion';
 
 function Dato({ etiqueta, valor }: { etiqueta: string; valor: ReactNode }) {
   return (
@@ -59,7 +60,8 @@ function Contacto({ inicial }: { inicial: { correo: string; celular: string } })
   );
 }
 
-function Clave() {
+function Clave({ temporal }: { temporal: boolean }) {
+  const { renovar } = useSesion();
   const [f, setF] = useState({ actual: '', nueva: '', repetida: '' });
   const { estado, enviando, enviar, setEstado } = useEnvio();
   const guardar = (e: FormEvent) => {
@@ -69,7 +71,8 @@ function Clave() {
       return;
     }
     void enviar(async () => {
-      await api.patch('/cuenta/clave', { claveActual: f.actual, claveNueva: f.nueva });
+      const r = await api.patch<{ token?: string }>('/cuenta/clave', { claveActual: f.actual, claveNueva: f.nueva });
+      if (r?.token) renovar(r.token);
       setF({ actual: '', nueva: '', repetida: '' });
       return 'Contraseña actualizada. Úsala la próxima vez que inicies sesión.';
     });
@@ -81,7 +84,7 @@ function Clave() {
         <p className="text-sm text-slate-600">Mínimo 8 caracteres. Queda registrado en la auditoría, sin guardar la contraseña.</p>
       </div>
       <div>
-        <label className="etiqueta" htmlFor="actual">Contraseña actual</label>
+        <label className="etiqueta" htmlFor="actual">{temporal ? 'Contraseña temporal' : 'Contraseña actual'}</label>
         <CampoClave id="actual" valor={f.actual} alCambiar={(v) => setF({ ...f, actual: v })} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -103,9 +106,11 @@ function Clave() {
 /** RF28 · Mi cuenta: nombres, apellidos y DNI vienen de RENIEC y no se editan. */
 export function MiCuenta() {
   const { datos: c, cargando, error } = useDatos(() => api.get<Cuenta>('/cuenta'), []);
+  const temporal = useSesion().usuario?.debeCambiarClave === true;
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <Encabezado icono="manage_accounts" titulo="Mi cuenta" subtitulo="Tus datos personales, tu contacto y tu contraseña." />
+      {temporal && <Aviso tipo="alerta">Tu cuenta usa una <b>contraseña temporal</b> que te dio el administrador. Crea tu propia contraseña para usar el sistema.</Aviso>}
       {error && <Aviso tipo="error">{error}</Aviso>}
       {cargando ? <Cargando /> : c && (
         <>
@@ -134,7 +139,7 @@ export function MiCuenta() {
             </div>
           </section>
           {c.postulante && <Contacto inicial={{ correo: c.postulante.correo, celular: c.postulante.celular }} />}
-          <Clave />
+          <Clave temporal={temporal} />
         </>
       )}
     </div>

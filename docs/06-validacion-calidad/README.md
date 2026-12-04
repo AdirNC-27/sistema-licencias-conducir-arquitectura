@@ -10,7 +10,7 @@ Resultados de las pruebas basadas en los escenarios de `08-escenarios-atributos-
 
 | Escenario | Herramienta | Medida comprometida | Resultado | Estado | Origen | Módulos donde se aplicó |
 |---|---|---|---|---|---|---|
-| EQ-01 Seguridad | Jest + Supertest, Newman y OWASP ZAP | 100 % de la matriz rol × operación con 401/403, sin datos; ZAP sin alertas altas | **236 de 236**: 102 casos sin token o con token falso (401) y 134 de rol sin permiso (403), generados desde `@Roles` sobre las 48 operaciones protegidas; ninguna respuesta trae datos. ZAP: 0 altas, 0 medias; las 2 bajas se corrigieron ([evidencia](evidencias/eq01-seguridad/README.md)) | Cumple | Medido 30/11 (matriz) · 26/11 (ZAP) | Los 13 módulos: cada endpoint protegido (guardas de `identidad`) |
+| EQ-01 Seguridad | Jest + Supertest, Newman y OWASP ZAP | 100 % de la matriz rol × operación con 401/403, sin datos; ZAP sin alertas altas | **254 de 254**: 108 casos sin token o con token falso (401) y 146 de rol sin permiso (403), generados desde `@Roles` sobre las 48 operaciones protegidas; ninguna respuesta trae datos. ZAP: 0 altas, 0 medias; las 2 bajas se corrigieron ([evidencia](evidencias/eq01-seguridad/README.md)) | Cumple | Medido 30/11 (matriz) · 26/11 (ZAP) | Los 13 módulos: cada endpoint protegido (guardas de `identidad`) |
 | EQ-02 Privacidad | Postman + Newman y Jest + Supertest | 20 de 20 accesos a expedientes ajenos con 403; ningún documento sin token | **20 de 20 en Newman** (10 operaciones de cada postulante sobre el trámite del otro) y 20 de 20 en Jest. Los intentos de escribir en un expediente ajeno no lo modifican. Descarga sin token: 401 ([evidencia](evidencias/eq01-seguridad/README.md)) | Cumple | Medido 26/11 (Jest y CI) | `expedientes`, `documentos`, `pagos`, `citas`, `evaluaciones`, `postulantes` |
 | EQ-03 Rendimiento | k6 (perfil completo de 9 min) | p95 ≤ 1 s hasta 1,000 usuarios; con 2,000, p95 ≤ 3 s y errores < 1 % | **Hasta 1,000:** p95 ≤ 9.0 ms. **2,000 sostenidos 2 min:** p95 = 108.6 ms, 985 peticiones/s, 0 % de errores. 295,747 peticiones con 200 cuentas y 30,000 expedientes ([detalle](evidencias/k6/README.md)) | Cumple | Medido 26/11 | `requisitos`, `expedientes` (detalle y bandeja del gestor), `identidad` (login) |
 | EQ-03 Caché | k6 (200 usuarios, 30 s) | Con caché, al menos 50 % más rápido | p95 de 167.6 ms a 81.7 ms (51 % menos); de 1,695 a 4,366 peticiones/s | Cumple | Registro 19/11 | `requisitos` |
@@ -23,8 +23,8 @@ Resultados de las pruebas basadas en los escenarios de `08-escenarios-atributos-
 | EQ-07 Trazabilidad | Jest + Supertest | 18 de 18 operaciones auditadas | 18 de 18, con usuario, fecha, valor anterior y nuevo (incluye el cambio de categoría y el rechazo con su motivo) | Cumple | Medido 30/11 | `auditoria`, con operaciones de `documentos`, `pagos`, `evaluaciones`, `expedientes`, `revision`, `asistente` e `identidad` |
 | EQ-08 IA | promptfoo | ≥ 90 % correctas; 100 % derivadas; 0 acciones | **Con Gemini (26/11):** 20 de 20 correctas y 10 de 10 derivadas (30 de 30). Sin clave: también 30 de 30 con el texto aprobado. 0 acciones: la auditoría no cambia tras un pedido de acción (Jest + Supertest) | Cumple | Registro 26/11 ([salida](evidencias/promptfoo/eq08-ejecucion.txt)) | `asistente` (Lucía) |
 | EQ-09 Integridad | Jest + Supertest y Postman | 100 % de modificaciones a un validado con 409 | Corrección y segunda validación con 409 en ambas herramientas; el resultado no cambia | Cumple | Medido 26/11 | `evaluaciones` y `revision` |
-| Contrato de la API | Postman + Newman y Jest | Cada respuesta cumple el contrato OpenAPI | 173 solicitudes y 608 aserciones sin fallas; 49 rutas y 57 operaciones (56 de negocio más `/health`); la tabla de la [guía](../07-contrato-api/README.md#operaciones) se genera desde el contrato y la CI verifica que coincidan | Cumple | Medido 30/11 | Los 13 módulos (44 rutas) |
-| Trazabilidad SDD | Jest y Playwright | Cada criterio de aceptación con una prueba | 85 de 86 criterios con una prueba ejecutada que pasa; 1 respaldado por la medición de k6 ([matriz](../05-especificaciones-sdd/matriz-trazabilidad.md)) | Cumple | Medido 30/11 | Los 13 módulos (15 especificaciones) |
+| Contrato de la API | Postman + Newman y Jest | Cada respuesta cumple el contrato OpenAPI | 173 solicitudes y 608 aserciones sin fallas; 51 rutas y 60 operaciones (59 de negocio más `/health`); la tabla de la [guía](../07-contrato-api/README.md#operaciones) se genera desde el contrato y la CI verifica que coincidan | Cumple | Medido 30/11 | Los 13 módulos (44 rutas) |
+| Trazabilidad SDD | Jest y Playwright | Cada criterio de aceptación con una prueba | 88 de 89 criterios con una prueba ejecutada que pasa; 1 respaldado por la medición de k6 ([matriz](../05-especificaciones-sdd/matriz-trazabilidad.md)) | Cumple | Medido 30/11 | Los 13 módulos (15 especificaciones) |
 
 ## Corrida de GitHub Actions
 
@@ -33,7 +33,7 @@ Cada push y cada pull request ejecutan los dos flujos. Las corridas de `main` es
 | Flujo | Tareas | Resultado esperado (verificado el 29/11 con los mismos comandos) | Artefactos |
 |---|---|---|---|
 | CI · Backend | Arquitectura, Jest y contrato · Contrato y Postman (Newman) · Imagen Docker de la API · Publicar la imagen en GHCR | 0 violaciones (161 módulos) · 284 unitarias con 99.7 % de líneas · 49 de API con 96.8 % de los repositorios · Newman 173 solicitudes y 608 aserciones | `cobertura-jest` (unitarias y API), `reporte-newman` |
-| CI · Portal web | e2e · Imagen Docker del portal | 49 pruebas unitarias de Vitest con 98.9 % de líneas · 22 pruebas de Playwright | `cobertura-portal`, `reporte-e2e` |
+| CI · Portal web | e2e · Imagen Docker del portal | 53 pruebas unitarias de Vitest con 98.8 % de líneas · 22 pruebas de Playwright | `cobertura-portal`, `reporte-e2e` |
 
 Corrida anterior de referencia: commit `60affa8` (26/11), [backend](https://github.com/AdirNC-27/sistema-licencias-conducir-arquitectura/actions/runs/45872448984) y [portal](https://github.com/AdirNC-27/sistema-licencias-conducir-arquitectura/actions/runs/45872449309), todas las tareas en verde.
 
@@ -41,9 +41,9 @@ Corrida anterior de referencia: commit `60affa8` (26/11), [backend](https://gith
 
 | Archivo | Contenido |
 |---|---|
-| [`evidencias/01-pruebas-unitarias-jest.txt`](evidencias/01-pruebas-unitarias-jest.txt) | Backend: 296 pruebas unitarias aprobadas y la tabla de cobertura por archivo |
+| [`evidencias/01-pruebas-unitarias-jest.txt`](evidencias/01-pruebas-unitarias-jest.txt) | Backend: 306 pruebas unitarias aprobadas y la tabla de cobertura por archivo |
 | [`evidencias/02-pruebas-api-jest-supertest.txt`](evidencias/02-pruebas-api-jest-supertest.txt) | Pruebas de la API con PostgreSQL: flujo completo, 401/403, 409, auditoría, pendientes, Lucía y la cobertura de los repositorios |
-| [`evidencias/04-pruebas-unitarias-portal-vitest.txt`](evidencias/04-pruebas-unitarias-portal-vitest.txt) | Portal: 49 pruebas unitarias de Vitest y su cobertura |
+| [`evidencias/04-pruebas-unitarias-portal-vitest.txt`](evidencias/04-pruebas-unitarias-portal-vitest.txt) | Portal: 53 pruebas unitarias de Vitest y su cobertura |
 | [`evidencias/03-reglas-arquitectura.txt`](evidencias/03-reglas-arquitectura.txt) | dependency-cruiser: violaciones encontradas por módulo |
 | [`evidencias/cobertura-jest/index.html`](evidencias/cobertura-jest/index.html) | Reporte de cobertura navegable (abrir en el navegador) |
 | [`evidencias/base-de-datos/`](evidencias/base-de-datos/) | Planes de ejecución antes y después de los índices, prueba de concurrencia y `pg_stat_statements` durante la carga |
@@ -53,7 +53,7 @@ Corrida anterior de referencia: commit `60affa8` (26/11), [backend](https://gith
 | [`evidencias/k6/`](evidencias/k6/) | k6 con el perfil completo de 9 minutos (EQ-03): salida completa, resumen JSON y resultados por etapa y por consulta |
 | [`evidencias/trazabilidad/`](evidencias/trazabilidad/) | Reportes JSON de Jest y Playwright con los que se genera la [matriz de trazabilidad SDD](../05-especificaciones-sdd/matriz-trazabilidad.md) |
 | [`evidencias/eq06-cambio-de-adaptador/`](evidencias/eq06-cambio-de-adaptador/README.md) | EQ-06: cambio del proveedor de correo, `git diff --stat` y dependency-cruiser |
-| [`evidencias/eq01-seguridad/`](evidencias/eq01-seguridad/README.md) | EQ-01 y EQ-02: matriz rol × operación (236 casos) y reportes de OWASP ZAP antes y después |
+| [`evidencias/eq01-seguridad/`](evidencias/eq01-seguridad/README.md) | EQ-01 y EQ-02: matriz rol × operación (254 casos) y reportes de OWASP ZAP antes y después |
 | [`evidencias/eq04-disponibilidad/`](evidencias/eq04-disponibilidad/README.md) | EQ-04: prueba de respaldo y restauración, y alcance pendiente del Sprint 3 |
 | [`evidencias/capturas/portal/`](evidencias/capturas/portal/) | 17 pantallas del portal tomadas por las pruebas E2E durante el trámite completo (incluye verificaciones, revisión del supervisor y Lucía) |
 | [`evidencias/capturas/docker/`](evidencias/capturas/docker/) | Ejecución con Docker Compose: versión, configuración, contenedores, logs, portal, Swagger, persistencia y recursos (9 capturas) |
@@ -114,7 +114,7 @@ Los archivos 01 a 04 se regeneran con `tecnologia/pruebas-calidad/generar-eviden
 
 **Cobertura de las pruebas unitarias** (30/11). Backend, 284 pruebas: sentencias 99.3 %, ramas 93.3 %, funciones 98.4 %, líneas 99.7 %. Se mide sobre todo el código del backend (dominio, aplicación, controladores, adaptadores externos, seguridad y configuración); quedan fuera solo la persistencia con TypeORM, las entidades, los módulos de NestJS, las migraciones y los esquemas de Swagger, porque solo tienen sentido contra PostgreSQL: los repositorios y los modelos de lectura los cubren las 49 pruebas de API (96.8 % de líneas, `npm run test:e2e:cov`). Hasta el 26/11 la cobertura se medía solo sobre dominio y aplicación (194 pruebas). Portal, 44 pruebas de Vitest: 98.9 % de líneas en el cliente de la API, la sesión, los componentes compartidos, el cambio de categoría, la elección del trámite, los reportes, la solicitud en PDF y el inicio de sesión; el resto de pantallas lo recorren las 22 pruebas de Playwright. Umbrales: 80 % de líneas, sentencias y funciones, y 70 % de ramas, en el backend y en el portal; si bajan, GitHub Actions falla.
 
-**Trazabilidad SDD:** los 86 criterios de aceptación de las 16 especificaciones están en la [matriz de trazabilidad](../05-especificaciones-sdd/matriz-trazabilidad.md): 79 con al menos una prueba ejecutada que pasa y 1 respaldado por la medición de k6 (caché).
+**Trazabilidad SDD:** los 89 criterios de aceptación de las 16 especificaciones están en la [matriz de trazabilidad](../05-especificaciones-sdd/matriz-trazabilidad.md): 79 con al menos una prueba ejecutada que pasa y 1 respaldado por la medición de k6 (caché).
 
 ## Lo que encontraron las pruebas
 

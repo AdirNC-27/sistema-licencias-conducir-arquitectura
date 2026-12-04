@@ -14,9 +14,12 @@ import {
 import {
   CIFRADOR_CLAVES,
   CifradorClaves,
+  EMISOR_TOKENS,
+  EmisorTokens,
   REPOSITORIO_USUARIOS,
   RepositorioUsuarios,
 } from '../../identidad/dominio/contratos';
+import { Usuario } from '../../identidad/dominio/usuario';
 import {
   REPOSITORIO_POSTULANTES,
   RepositorioPostulantes,
@@ -44,6 +47,7 @@ export class MiCuentaUseCase {
     @Inject(REPOSITORIO_POSTULANTES)
     private readonly postulantes: RepositorioPostulantes,
     @Inject(CIFRADOR_CLAVES) private readonly cifrador: CifradorClaves,
+    @Inject(EMISOR_TOKENS) private readonly tokens: EmisorTokens,
     private readonly eventos: EventEmitter2,
   ) {}
 
@@ -58,6 +62,7 @@ export class MiCuentaUseCase {
       usuario: usuario.usuario,
       nombre: usuario.nombre,
       rol: usuario.rol,
+      debeCambiarClave: usuario.debeCambiarClave,
       postulante: postulante
         ? {
             dni: postulante.dni,
@@ -129,7 +134,9 @@ export class MiCuentaUseCase {
       };
       this.eventos.emit(EVENTOS.CLAVE_CAMBIADA, aviso);
     }
-    return { mensaje: 'Contraseña actualizada' };
+    // Sesión renovada: si venía con clave temporal, el token nuevo ya no la tiene (RF16)
+    const renovado = new Usuario(usuario.id, usuario.usuario, usuario.nombre, '', usuario.rol, usuario.postulanteId, usuario.activo, false);
+    return { mensaje: 'Contraseña actualizada', token: this.tokens.emitir(renovado) };
   }
 
   private auditar(

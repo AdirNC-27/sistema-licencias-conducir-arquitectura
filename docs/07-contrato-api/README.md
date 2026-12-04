@@ -10,7 +10,7 @@ El contrato **se genera desde el código**, no se escribe a mano. Cada operació
 |---|---|---|
 | `npm run contrato:verificar` | `openapi.json` es igual al que genera el código | GitHub Actions |
 | `npm run contrato:verificar` (tabla) | La tabla de [Operaciones](#operaciones) de esta guía, con sus conteos, es la que genera el contrato | GitHub Actions |
-| Prueba `contrato-openapi.spec.ts` | Las 56 operaciones de negocio tienen resumen, una respuesta exitosa con esquema, 401 si exigen token, 400 y 404 si llevan `{id}`, y errores con el formato único | Jest |
+| Prueba `contrato-openapi.spec.ts` | Las 59 operaciones de negocio tienen resumen, una respuesta exitosa con esquema, 401 si exigen token, 400 y 404 si llevan `{id}`, y errores con el formato único | Jest |
 | Colección de Postman | Cada respuesta real cumple exactamente el esquema documentado (sin campos de más ni de menos) | Newman en GitHub Actions |
 
 Después de cambiar un endpoint: `npm run contrato` en `tecnologia/backend` y `node generar-coleccion.mjs` en `tecnologia/pruebas-calidad/postman`.
@@ -64,14 +64,17 @@ Todos los errores, sean del dominio, de validación o de seguridad, responden co
 
 <!-- operaciones:inicio (generado por "npm run contrato"; no editar a mano) -->
 
-**49 rutas y 57 operaciones**: 56 de negocio declaradas con `@Contrato` más `GET /health`, que genera `@nestjs/terminus`. 6 son públicas y 51 exigen token.
+**51 rutas y 60 operaciones**: 59 de negocio declaradas con `@Contrato` más `GET /health`, que genera `@nestjs/terminus`. 6 son públicas y 54 exigen token.
 
 | Recurso | Método | Ruta | Operación | Éxito | Errores | Acceso |
 |---|---|---|---|---|---|---|
 | Identidad y acceso | POST | `/auth/login` | Iniciar sesión (RF01) | 200 | 400 401 | Pública |
 | Identidad y acceso | GET | `/auth/yo` | Datos del usuario autenticado | 200 | 401 | Token |
 | Identidad y acceso | GET | `/usuarios` | Listar cuentas (RF16) | 200 | 401 403 | Token |
+| Identidad y acceso | POST | `/usuarios` | Crear una cuenta del personal (RF16, auditable) | 201 | 400 401 403 409 422 | Token |
 | Identidad y acceso | PATCH | `/usuarios/{id}/rol` | Cambiar el rol de una cuenta del personal (RF16, auditable) | 200 | 400 401 403 404 422 | Token |
+| Identidad y acceso | POST | `/usuarios/{id}/clave-temporal` | Restablecer la clave de una cuenta del personal (RF16, auditable) | 200 | 400 401 403 404 422 | Token |
+| Identidad y acceso | PATCH | `/usuarios/{id}/estado` | Activar o desactivar una cuenta (RF16, auditable) | 200 | 400 401 403 404 422 | Token |
 | Postulantes | GET | `/postulantes` | Nombres y DNI de varios postulantes (bandeja del personal, una sola consulta) | 200 | 401 403 | Token |
 | Postulantes | POST | `/postulantes` | Crear cuenta de postulante con DNI validado en API Perú (RF03, RF04) | 201 | 400 404 409 422 | Pública |
 | Postulantes | GET | `/postulantes/{id}` | Datos de un postulante (el propio o, para el personal, cualquiera) | 200 | 400 401 403 404 | Token |

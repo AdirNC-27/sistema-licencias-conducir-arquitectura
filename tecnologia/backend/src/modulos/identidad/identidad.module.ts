@@ -5,6 +5,7 @@ import { PassportModule } from '@nestjs/passport';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { JwtStrategy } from '../../compartido/seguridad/jwt.strategy';
 import { CambiarRolUseCase } from './aplicacion/cambiar-rol.use-case';
+import { GestionarPersonalUseCase } from './aplicacion/gestionar-personal.use-case';
 import { IniciarSesionUseCase } from './aplicacion/iniciar-sesion.use-case';
 import { CIFRADOR_CLAVES, EMISOR_TOKENS, REPOSITORIO_USUARIOS } from './dominio/contratos';
 import { CifradorBcrypt, EmisorTokensJwt } from './infraestructura/adaptadores';
@@ -28,11 +29,12 @@ import { IdentidadController } from './presentacion/identidad.controller';
   providers: [
     IniciarSesionUseCase,
     CambiarRolUseCase,
+    GestionarPersonalUseCase,
     JwtStrategy,
     { provide: REPOSITORIO_USUARIOS, useClass: RepositorioUsuariosTypeOrm },
     { provide: CIFRADOR_CLAVES, useClass: CifradorBcrypt },
     { provide: EMISOR_TOKENS, useClass: EmisorTokensJwt },
   ],
-  exports: [REPOSITORIO_USUARIOS, CIFRADOR_CLAVES],
+  exports: [REPOSITORIO_USUARIOS, CIFRADOR_CLAVES, EMISOR_TOKENS],
 })
 export class IdentidadModule {}

@@ -36,8 +36,8 @@ describe('Contrato OpenAPI', () => {
       );
   }, 30_000);
 
-  it('documenta las 56 operaciones de negocio', () => {
-    expect(operaciones).toHaveLength(56);
+  it('documenta las 59 operaciones de negocio', () => {
+    expect(operaciones).toHaveLength(59);
   });
 
   it('cada operación tiene un resumen', () => {
@@ -69,7 +69,7 @@ describe('Contrato OpenAPI', () => {
 
   it('las operaciones protegidas exigen token y documentan el 401', () => {
     const protegidas = operaciones.filter(esProtegida);
-    expect(protegidas.length).toBe(51);
+    expect(protegidas.length).toBe(54);
     expect(protegidas.filter((o) => !tiene(o, '401')).map(nombre)).toEqual([]);
   });
 

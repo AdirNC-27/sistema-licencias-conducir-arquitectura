@@ -7,6 +7,8 @@ interface ContextoSesion {
   cargando: boolean;
   iniciar: (usuario: string, clave: string) => Promise<UsuarioSesion>;
   salir: () => void;
+  /** RF16: guarda la sesión renovada después de cambiar la clave temporal. */
+  renovar: (nuevoToken: string) => void;
 }
 
 const Contexto = createContext<ContextoSesion | null>(null);
@@ -58,7 +60,21 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
     return r.usuario;
   }, []);
 
-  const valor = useMemo(() => ({ usuario, cargando, iniciar, salir }), [usuario, cargando, iniciar, salir]);
+  const renovar = useCallback((nuevoToken: string) => {
+    token.guardar(nuevoToken);
+    setUsuario((actual) => {
+      if (!actual) return actual;
+      const renovado = { ...actual, debeCambiarClave: false };
+      try {
+        sessionStorage.setItem(CLAVE_USUARIO, JSON.stringify(renovado));
+      } catch {
+        /* sin almacenamiento */
+      }
+      return renovado;
+    });
+  }, []);
+
+  const valor = useMemo(() => ({ usuario, cargando, iniciar, salir, renovar }), [usuario, cargando, iniciar, salir, renovar]);
   return <Contexto.Provider value={valor}>{children}</Contexto.Provider>;
 }
 

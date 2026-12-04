@@ -10,6 +10,8 @@ export interface UsuarioSesion {
   nombre: string;
   rol: Rol;
   postulanteId: number | null;
+  /** RF16: la cuenta usa una clave temporal y debe cambiarla antes de seguir. */
+  debeCambiarClave?: boolean;
 }
 
 export interface Plazo {
@@ -203,5 +205,6 @@ export interface MiCuenta {
   usuario: string;
   nombre: string;
   rol: Rol;
+  debeCambiarClave?: boolean;
   postulante: { dni: string; nombres: string; apellidos: string; correo: string; celular: string } | null;
 }

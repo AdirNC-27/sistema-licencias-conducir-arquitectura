@@ -5,9 +5,12 @@ export interface RepositorioUsuarios {
   buscarPorUsuario(usuario: string): Promise<Usuario | null>;
   buscarPorId(id: number): Promise<Usuario | null>;
   listar(): Promise<Usuario[]>;
-  crear(datos: { usuario: string; nombre: string; claveCifrada: string; rol: Rol; postulanteId?: number | null }): Promise<Usuario>;
+  crear(datos: { usuario: string; nombre: string; claveCifrada: string; rol: Rol; postulanteId?: number | null; debeCambiarClave?: boolean }): Promise<Usuario>;
   guardarRol(usuario: Usuario): Promise<void>;
-  guardarClave(id: number, claveCifrada: string): Promise<void>;
+  /** Guarda la clave cifrada; `temporal` obliga a cambiarla en el siguiente ingreso (RF16). */
+  guardarClave(id: number, claveCifrada: string, temporal?: boolean): Promise<void>;
+  guardarEstado(id: number, activo: boolean): Promise<void>;
+  contarAdministradoresActivos(): Promise<number>;
 }
 
 export interface CifradorClaves {

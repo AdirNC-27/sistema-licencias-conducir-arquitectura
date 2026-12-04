@@ -139,6 +139,92 @@
         "tags": [
           "Identidad y acceso"
         ]
+      },
+      "post": {
+        "description": "Pide la contraseña del administrador. Devuelve una clave temporal que se muestra una sola vez y que el usuario debe cambiar al ingresar.",
+        "operationId": "IdentidadController_crearCuenta",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrearCuentaDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Cuenta creada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CuentaCreadaRespuesta"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos de entrada inválidos (ver \"detalles\")",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el token, no es válido o expiró",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Su rol no tiene permiso para esta operación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Ese usuario ya existe",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Contraseña del administrador incorrecta o rol no permitido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Crear una cuenta del personal (RF16, auditable)",
+        "tags": [
+          "Identidad y acceso"
+        ]
       }
     },
     "/api/usuarios/{id}/rol": {
@@ -232,6 +318,200 @@
           }
         ],
         "summary": "Cambiar el rol de una cuenta del personal (RF16, auditable)",
+        "tags": [
+          "Identidad y acceso"
+        ]
+      }
+    },
+    "/api/usuarios/{id}/clave-temporal": {
+      "post": {
+        "description": "Genera una clave temporal nueva que se muestra una sola vez. El postulante usa la recuperación por correo.",
+        "operationId": "IdentidadController_restablecer",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmacionAdminDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Clave temporal generada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClaveTemporalRespuesta"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos de entrada inválidos (ver \"detalles\")",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el token, no es válido o expiró",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Su rol no tiene permiso para esta operación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe el usuario",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Contraseña del administrador incorrecta o cuenta de postulante",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Restablecer la clave de una cuenta del personal (RF16, auditable)",
+        "tags": [
+          "Identidad y acceso"
+        ]
+      }
+    },
+    "/api/usuarios/{id}/estado": {
+      "patch": {
+        "description": "No se borra ninguna cuenta. Una cuenta desactivada no puede iniciar sesión. Debe quedar al menos un administrador activo.",
+        "operationId": "IdentidadController_estado",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstadoCuentaDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Estado actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstadoCuentaRespuesta"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos de entrada inválidos (ver \"detalles\")",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el token, no es válido o expiró",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Su rol no tiene permiso para esta operación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No existe el usuario",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Contraseña incorrecta, tu propia cuenta o el último administrador",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Activar o desactivar una cuenta (RF16, auditable)",
         "tags": [
           "Identidad y acceso"
         ]
@@ -574,11 +854,11 @@
         },
         "responses": {
           "200": {
-            "description": "Contraseña actualizada",
+            "description": "Contraseña actualizada y sesión renovada",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/MensajeRespuesta"
+                  "$ref": "#/components/schemas/ClaveCambiadaRespuesta"
                 }
               }
             }
@@ -4691,6 +4971,11 @@
             "nullable": true,
             "example": 1,
             "description": "Solo para postulantes"
+          },
+          "debeCambiarClave": {
+            "type": "boolean",
+            "example": false,
+            "description": "RF16: true si la cuenta usa una clave temporal y debe cambiarla"
           }
         },
         "required": [
@@ -4698,7 +4983,8 @@
           "usuario",
           "nombre",
           "rol",
-          "postulanteId"
+          "postulanteId",
+          "debeCambiarClave"
         ]
       },
       "SesionRespuesta": {
@@ -4780,6 +5066,11 @@
             "type": "string",
             "example": "JUAN CARLOS QUISPE MENDOZA",
             "description": "Nombre para mostrar (tokens emitidos desde el sprint 2)"
+          },
+          "debeCambiarClave": {
+            "type": "boolean",
+            "example": false,
+            "description": "RF16: la cuenta usa una clave temporal"
           }
         },
         "required": [
@@ -4814,6 +5105,11 @@
           "activo": {
             "type": "boolean",
             "example": true
+          },
+          "debeCambiarClave": {
+            "type": "boolean",
+            "example": false,
+            "description": "Tiene una clave temporal pendiente de cambiar"
           }
         },
         "required": [
@@ -4821,7 +5117,8 @@
           "usuario",
           "nombre",
           "rol",
-          "activo"
+          "activo",
+          "debeCambiarClave"
         ]
       },
       "CambiarRolDto": {
@@ -4866,6 +5163,143 @@
           "id",
           "usuario",
           "rol"
+        ]
+      },
+      "CrearCuentaDto": {
+        "type": "object",
+        "properties": {
+          "claveAdmin": {
+            "type": "string",
+            "example": "demo123",
+            "description": "Contraseña del administrador que hace la operación"
+          },
+          "usuario": {
+            "type": "string",
+            "example": "mquispe",
+            "description": "Empieza con letra; de 3 a 30 letras, números, punto o guion bajo"
+          },
+          "nombre": {
+            "type": "string",
+            "example": "María Quispe Rojas"
+          },
+          "rol": {
+            "type": "string",
+            "enum": [
+              "GESTOR",
+              "EVALUADOR",
+              "SUPERVISOR",
+              "ADMINISTRADOR"
+            ],
+            "example": "GESTOR"
+          }
+        },
+        "required": [
+          "claveAdmin",
+          "usuario",
+          "nombre",
+          "rol"
+        ]
+      },
+      "CuentaCreadaRespuesta": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 7
+          },
+          "usuario": {
+            "type": "string",
+            "example": "mquispe"
+          },
+          "nombre": {
+            "type": "string",
+            "example": "MARÍA QUISPE ROJAS"
+          },
+          "rol": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Rol"
+              }
+            ]
+          },
+          "claveTemporal": {
+            "type": "string",
+            "example": "K7m-Pq4x-Zt9w",
+            "description": "Se muestra una sola vez; el usuario debe cambiarla al ingresar"
+          }
+        },
+        "required": [
+          "id",
+          "usuario",
+          "nombre",
+          "rol",
+          "claveTemporal"
+        ]
+      },
+      "ConfirmacionAdminDto": {
+        "type": "object",
+        "properties": {
+          "claveAdmin": {
+            "type": "string",
+            "example": "demo123",
+            "description": "Contraseña del administrador que hace la operación"
+          }
+        },
+        "required": [
+          "claveAdmin"
+        ]
+      },
+      "ClaveTemporalRespuesta": {
+        "type": "object",
+        "properties": {
+          "claveTemporal": {
+            "type": "string",
+            "example": "K7m-Pq4x-Zt9w",
+            "description": "Se muestra una sola vez"
+          }
+        },
+        "required": [
+          "claveTemporal"
+        ]
+      },
+      "EstadoCuentaDto": {
+        "type": "object",
+        "properties": {
+          "claveAdmin": {
+            "type": "string",
+            "example": "demo123",
+            "description": "Contraseña del administrador que hace la operación"
+          },
+          "activo": {
+            "type": "boolean",
+            "example": false
+          }
+        },
+        "required": [
+          "claveAdmin",
+          "activo"
+        ]
+      },
+      "EstadoCuentaRespuesta": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "example": 7
+          },
+          "usuario": {
+            "type": "string",
+            "example": "mquispe"
+          },
+          "activo": {
+            "type": "boolean",
+            "example": false
+          }
+        },
+        "required": [
+          "id",
+          "usuario",
+          "activo"
         ]
       },
       "RegistroDto": {
@@ -5010,6 +5444,11 @@
               }
             ]
           },
+          "debeCambiarClave": {
+            "type": "boolean",
+            "example": false,
+            "description": "RF16: usa una clave temporal que debe cambiar"
+          },
           "postulante": {
             "nullable": true,
             "description": "Solo para postulantes",
@@ -5025,6 +5464,7 @@
           "usuario",
           "nombre",
           "rol",
+          "debeCambiarClave",
           "postulante"
         ]
       },
@@ -5079,16 +5519,22 @@
           "claveNueva"
         ]
       },
-      "MensajeRespuesta": {
+      "ClaveCambiadaRespuesta": {
         "type": "object",
         "properties": {
           "mensaje": {
             "type": "string",
             "example": "Contraseña actualizada"
+          },
+          "token": {
+            "type": "string",
+            "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…",
+            "description": "Sesión renovada con la clave nueva"
           }
         },
         "required": [
-          "mensaje"
+          "mensaje",
+          "token"
         ]
       },
       "SolicitarCodigoDto": {
@@ -5101,6 +5547,18 @@
         },
         "required": [
           "dni"
+        ]
+      },
+      "MensajeRespuesta": {
+        "type": "object",
+        "properties": {
+          "mensaje": {
+            "type": "string",
+            "example": "Contraseña actualizada"
+          }
+        },
+        "required": [
+          "mensaje"
         ]
       },
       "ConfirmarCodigoDto": {

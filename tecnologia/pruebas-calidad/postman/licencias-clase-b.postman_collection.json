@@ -31,7 +31,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]},\"debeCambiarClave\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\",\"debeCambiarClave\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.collectionVariables.set('tokenPostulante', cuerpo.token);",
@@ -83,7 +83,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]},\"debeCambiarClave\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\",\"debeCambiarClave\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.collectionVariables.set('tokenPostulante2', cuerpo.token);",
@@ -134,7 +134,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]},\"debeCambiarClave\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\",\"debeCambiarClave\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.collectionVariables.set('tokenGestor', cuerpo.token);"
@@ -184,7 +184,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]},\"debeCambiarClave\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\",\"debeCambiarClave\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.collectionVariables.set('tokenEvaluador', cuerpo.token);"
@@ -234,7 +234,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]},\"debeCambiarClave\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\",\"debeCambiarClave\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.collectionVariables.set('tokenSupervisor', cuerpo.token);"
@@ -284,7 +284,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]},\"debeCambiarClave\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\",\"debeCambiarClave\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.collectionVariables.set('tokenAdmin', cuerpo.token);"
@@ -434,7 +434,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]},\"nombre\":{\"type\":\"string\"}},\"required\":[\"id\",\"usuario\",\"rol\",\"postulanteId\"],\"additionalProperties\":false};",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]},\"nombre\":{\"type\":\"string\"},\"debeCambiarClave\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"usuario\",\"rol\",\"postulanteId\"],\"additionalProperties\":false};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "pm.test('Es el postulante', () => pm.expect(cuerpo.usuario).to.eql('45892014'));"
@@ -5108,7 +5108,7 @@
                 "exec": [
                   "pm.test('Responde 200', () => pm.response.to.have.status(200));",
                   "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
-                  "const esquema = {\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"activo\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"activo\"],\"additionalProperties\":false}};",
+                  "const esquema = {\"type\":\"array\",\"items\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"activo\":{\"type\":\"boolean\"},\"debeCambiarClave\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"activo\",\"debeCambiarClave\"],\"additionalProperties\":false}};",
                   "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
                   "const cuerpo = pm.response.json();",
                   "const evaluador = cuerpo.find((c) => c.usuario === 'evaluador');",

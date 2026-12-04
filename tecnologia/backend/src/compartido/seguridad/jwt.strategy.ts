@@ -10,6 +10,7 @@ interface CargaToken {
   rol: Rol;
   postulanteId: number | null;
   nombre?: string;
+  cambiarClave?: boolean;
 }
 
 @Injectable()
@@ -23,6 +24,6 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   validate(carga: CargaToken): UsuarioActual {
-    return { id: carga.sub, usuario: carga.usuario, rol: carga.rol, postulanteId: carga.postulanteId, nombre: carga.nombre };
+    return { id: carga.sub, usuario: carga.usuario, rol: carga.rol, postulanteId: carga.postulanteId, nombre: carga.nombre, debeCambiarClave: carga.cambiarClave === true };
   }
 }

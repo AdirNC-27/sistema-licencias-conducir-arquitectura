@@ -19,6 +19,9 @@ export class CambiarRolUseCase {
     if (usuario.rol === Rol.POSTULANTE || nuevoRol === Rol.POSTULANTE) {
       throw new ReglaNegocioError('Los postulantes no pueden pasar a ser personal ni al revés');
     }
+    if (usuario.rol === Rol.ADMINISTRADOR && nuevoRol !== Rol.ADMINISTRADOR && usuario.activo && (await this.usuarios.contarAdministradoresActivos()) <= 1) {
+      throw new ReglaNegocioError('Debe quedar al menos un administrador activo');
+    }
     const anterior = usuario.cambiarRol(nuevoRol);
     await this.usuarios.guardarRol(usuario);
     const operacion: OperacionAuditable = {
