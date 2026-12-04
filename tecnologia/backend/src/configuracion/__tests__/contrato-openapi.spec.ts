@@ -36,8 +36,8 @@ describe('Contrato OpenAPI', () => {
       );
   }, 30_000);
 
-  it('documenta las 51 operaciones de negocio', () => {
-    expect(operaciones).toHaveLength(51);
+  it('documenta las 56 operaciones de negocio', () => {
+    expect(operaciones).toHaveLength(56);
   });
 
   it('cada operación tiene un resumen', () => {
@@ -69,12 +69,12 @@ describe('Contrato OpenAPI', () => {
 
   it('las operaciones protegidas exigen token y documentan el 401', () => {
     const protegidas = operaciones.filter(esProtegida);
-    expect(protegidas.length).toBe(48);
+    expect(protegidas.length).toBe(51);
     expect(protegidas.filter((o) => !tiene(o, '401')).map(nombre)).toEqual([]);
   });
 
-  it('solo login, registro y requisitos son públicos', () => {
-    expect(incumplen(esProtegida)).toEqual(['POST /api/auth/login', 'POST /api/postulantes', 'GET /api/requisitos']);
+  it('solo login, registro, recuperación de la contraseña y requisitos son públicos', () => {
+    expect(incumplen(esProtegida)).toEqual(['POST /api/auth/login', 'POST /api/postulantes', 'POST /api/auth/recuperacion', 'POST /api/auth/recuperacion/confirmar', 'GET /api/requisitos']);
   });
 
   it('las operaciones con identificador en la ruta documentan 400 y 404', () => {

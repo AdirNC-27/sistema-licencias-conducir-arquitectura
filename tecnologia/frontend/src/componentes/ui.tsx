@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ICONOS } from './iconos';
 
 const COLORES: Record<string, string> = {
@@ -130,6 +130,20 @@ export function Barra({ porcentaje, color = 'bg-marca' }: { porcentaje: number; 
   return (
     <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
       <div className={`h-full rounded-full ${color} transition-all`} style={{ width: `${Math.min(100, Math.max(0, porcentaje))}%` }} />
+    </div>
+  );
+}
+
+/** Contraseña con botón para mostrarla u ocultarla (evita errores al escribir en el celular). */
+export function CampoClave({ id, valor, alCambiar, autoComplete = 'current-password', minLength, placeholder }: { id: string; valor: string; alCambiar: (v: string) => void; autoComplete?: string; minLength?: number; placeholder?: string }) {
+  const [visible, setVisible] = useState(false);
+  return (
+    <div className="relative">
+      <Icono nombre="lock" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-lg text-slate-500" />
+      <input id={id} type={visible ? 'text' : 'password'} className="campo pl-11 pr-12" autoComplete={autoComplete} autoCapitalize="none" autoCorrect="off" spellCheck={false} minLength={minLength} placeholder={placeholder} value={valor} onChange={(e) => alCambiar(e.target.value)} required />
+      <button type="button" onClick={() => setVisible(!visible)} aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={visible} className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-marca">
+        <Icono nombre={visible ? 'visibility_off' : 'visibility'} className="text-lg" />
+      </button>
     </div>
   );
 }

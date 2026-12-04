@@ -442,6 +442,285 @@
         ]
       }
     },
+    "/api/cuenta": {
+      "get": {
+        "description": "Nombres, apellidos y DNI vienen de RENIEC y no se editan.",
+        "operationId": "CuentaController_ver",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Datos de la cuenta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MiCuentaRespuesta"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el token, no es válido o expiró",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Ver mi cuenta (RF28)",
+        "tags": [
+          "Mi cuenta"
+        ]
+      }
+    },
+    "/api/cuenta/contacto": {
+      "patch": {
+        "operationId": "CuentaController_contacto",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contacto actualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactoRespuesta"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos de entrada inválidos (ver \"detalles\")",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el token, no es válido o expiró",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Su rol no tiene permiso para esta operación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "El celular no es válido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Actualizar mi correo y celular (RF28, auditable)",
+        "tags": [
+          "Mi cuenta"
+        ]
+      }
+    },
+    "/api/cuenta/clave": {
+      "patch": {
+        "description": "Pide la contraseña actual. La nueva tiene al menos 8 caracteres.",
+        "operationId": "CuentaController_clave",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CambiarClaveDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contraseña actualizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MensajeRespuesta"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos de entrada inválidos (ver \"detalles\")",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Falta el token, no es válido o expiró",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "La contraseña actual no es correcta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Cambiar mi contraseña (RF28, auditable)",
+        "tags": [
+          "Mi cuenta"
+        ]
+      }
+    },
+    "/api/auth/recuperacion": {
+      "post": {
+        "description": "Envía un código de 6 dígitos al correo del postulante. Responde lo mismo exista o no la cuenta.",
+        "operationId": "CuentaController_solicitar",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SolicitarCodigoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Solicitud recibida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MensajeRespuesta"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos de entrada inválidos (ver \"detalles\")",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Pedir un código para recuperar la contraseña (RF28)",
+        "tags": [
+          "Mi cuenta"
+        ]
+      }
+    },
+    "/api/auth/recuperacion/confirmar": {
+      "post": {
+        "description": "El código vence en 15 minutos, admite 5 intentos y sirve una sola vez.",
+        "operationId": "CuentaController_confirmar",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmarCodigoDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Contraseña actualizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MensajeRespuesta"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Datos de entrada inválidos (ver \"detalles\")",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "El código no es válido o ya venció",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorRespuesta"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Crear una contraseña nueva con el código (RF28)",
+        "tags": [
+          "Mi cuenta"
+        ]
+      }
+    },
     "/api/requisitos": {
       "get": {
         "description": "Se responde desde la caché en memoria (ADR-009). No requiere sesión.",
@@ -4675,6 +4954,175 @@
           "nombre",
           "correo",
           "celular"
+        ]
+      },
+      "DatosPostulanteRespuesta": {
+        "type": "object",
+        "properties": {
+          "dni": {
+            "type": "string",
+            "example": "45892014",
+            "description": "No editable: viene de RENIEC (API Perú)"
+          },
+          "nombres": {
+            "type": "string",
+            "example": "JUAN CARLOS",
+            "description": "No editable"
+          },
+          "apellidos": {
+            "type": "string",
+            "example": "QUISPE HUAMÁN",
+            "description": "No editable"
+          },
+          "correo": {
+            "type": "string",
+            "example": "postulante@correo.com"
+          },
+          "celular": {
+            "type": "string",
+            "example": "987654321"
+          }
+        },
+        "required": [
+          "dni",
+          "nombres",
+          "apellidos",
+          "correo",
+          "celular"
+        ]
+      },
+      "MiCuentaRespuesta": {
+        "type": "object",
+        "properties": {
+          "usuario": {
+            "type": "string",
+            "example": "45892014",
+            "description": "DNI del postulante o usuario del personal"
+          },
+          "nombre": {
+            "type": "string",
+            "example": "JUAN CARLOS QUISPE HUAMÁN"
+          },
+          "rol": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Rol"
+              }
+            ]
+          },
+          "postulante": {
+            "nullable": true,
+            "description": "Solo para postulantes",
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DatosPostulanteRespuesta"
+              }
+            ]
+          }
+        },
+        "required": [
+          "usuario",
+          "nombre",
+          "rol",
+          "postulante"
+        ]
+      },
+      "ContactoDto": {
+        "type": "object",
+        "properties": {
+          "correo": {
+            "type": "string",
+            "example": "postulante@correo.com"
+          },
+          "celular": {
+            "type": "string",
+            "example": "987654321"
+          }
+        },
+        "required": [
+          "correo",
+          "celular"
+        ]
+      },
+      "ContactoRespuesta": {
+        "type": "object",
+        "properties": {
+          "correo": {
+            "type": "string",
+            "example": "postulante@correo.com"
+          },
+          "celular": {
+            "type": "string",
+            "example": "987654321"
+          }
+        },
+        "required": [
+          "correo",
+          "celular"
+        ]
+      },
+      "CambiarClaveDto": {
+        "type": "object",
+        "properties": {
+          "claveActual": {
+            "type": "string",
+            "example": "demo123"
+          },
+          "claveNueva": {
+            "type": "string",
+            "example": "NuevaClave2026"
+          }
+        },
+        "required": [
+          "claveActual",
+          "claveNueva"
+        ]
+      },
+      "MensajeRespuesta": {
+        "type": "object",
+        "properties": {
+          "mensaje": {
+            "type": "string",
+            "example": "Contraseña actualizada"
+          }
+        },
+        "required": [
+          "mensaje"
+        ]
+      },
+      "SolicitarCodigoDto": {
+        "type": "object",
+        "properties": {
+          "dni": {
+            "type": "string",
+            "example": "45892014"
+          }
+        },
+        "required": [
+          "dni"
+        ]
+      },
+      "ConfirmarCodigoDto": {
+        "type": "object",
+        "properties": {
+          "dni": {
+            "type": "string",
+            "example": "45892014"
+          },
+          "codigo": {
+            "type": "string",
+            "example": "482913"
+          },
+          "claveNueva": {
+            "type": "string",
+            "example": "NuevaClave2026"
+          }
+        },
+        "required": [
+          "dni",
+          "codigo",
+          "claveNueva"
         ]
       },
       "TipoTramite": {

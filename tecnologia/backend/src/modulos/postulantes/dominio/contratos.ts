@@ -10,6 +10,7 @@ export interface RepositorioPostulantes {
   crear(datos: Omit<Postulante, 'id' | 'nombreCompleto'>): Promise<Postulante>;
   buscarPorId(id: number): Promise<Postulante | null>;
   buscarVarios(ids: number[]): Promise<Postulante[]>;
+  actualizarContacto(id: number, correo: string, celular: string): Promise<void>;
 }
 
 export const VERIFICADOR_IDENTIDAD = Symbol('VerificadorIdentidad');

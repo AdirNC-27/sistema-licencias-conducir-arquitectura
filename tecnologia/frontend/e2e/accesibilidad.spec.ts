@@ -17,7 +17,7 @@ const PANTALLAS: { usuario: string | null; rutas: string[] }[] = [
 async function ingresar(page: Page, usuario: string) {
   await page.goto('/login');
   await page.getByLabel('DNI o usuario').fill(usuario);
-  await page.getByLabel('Contraseña').fill('demo123');
+  await page.getByLabel('Contraseña', { exact: true }).fill('demo123');
   await page.getByRole('button', { name: 'Iniciar sesión' }).click();
   await page.waitForURL((u) => !u.pathname.endsWith('/login'));
 }

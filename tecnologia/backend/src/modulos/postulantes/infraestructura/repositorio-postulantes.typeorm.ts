@@ -25,4 +25,8 @@ export class RepositorioPostulantesTypeOrm implements RepositorioPostulantes {
     if (ids.length === 0) return [];
     return (await this.orm.findBy({ id: In(ids) })).map((f) => f.aDominio());
   }
+
+  async actualizarContacto(id: number, correo: string, celular: string): Promise<void> {
+    await this.orm.update({ id }, { correo, celular });
+  }
 }

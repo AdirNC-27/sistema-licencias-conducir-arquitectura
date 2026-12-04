@@ -10,7 +10,7 @@ El contrato **se genera desde el código**, no se escribe a mano. Cada operació
 |---|---|---|
 | `npm run contrato:verificar` | `openapi.json` es igual al que genera el código | GitHub Actions |
 | `npm run contrato:verificar` (tabla) | La tabla de [Operaciones](#operaciones) de esta guía, con sus conteos, es la que genera el contrato | GitHub Actions |
-| Prueba `contrato-openapi.spec.ts` | Las 48 operaciones de negocio tienen resumen, una respuesta exitosa con esquema, 401 si exigen token, 400 y 404 si llevan `{id}`, y errores con el formato único | Jest |
+| Prueba `contrato-openapi.spec.ts` | Las 56 operaciones de negocio tienen resumen, una respuesta exitosa con esquema, 401 si exigen token, 400 y 404 si llevan `{id}`, y errores con el formato único | Jest |
 | Colección de Postman | Cada respuesta real cumple exactamente el esquema documentado (sin campos de más ni de menos) | Newman en GitHub Actions |
 
 Después de cambiar un endpoint: `npm run contrato` en `tecnologia/backend` y `node generar-coleccion.mjs` en `tecnologia/pruebas-calidad/postman`.
@@ -64,7 +64,7 @@ Todos los errores, sean del dominio, de validación o de seguridad, responden co
 
 <!-- operaciones:inicio (generado por "npm run contrato"; no editar a mano) -->
 
-**44 rutas y 52 operaciones**: 51 de negocio declaradas con `@Contrato` más `GET /health`, que genera `@nestjs/terminus`. 4 son públicas y 48 exigen token.
+**49 rutas y 57 operaciones**: 56 de negocio declaradas con `@Contrato` más `GET /health`, que genera `@nestjs/terminus`. 6 son públicas y 51 exigen token.
 
 | Recurso | Método | Ruta | Operación | Éxito | Errores | Acceso |
 |---|---|---|---|---|---|---|
@@ -75,6 +75,11 @@ Todos los errores, sean del dominio, de validación o de seguridad, responden co
 | Postulantes | GET | `/postulantes` | Nombres y DNI de varios postulantes (bandeja del personal, una sola consulta) | 200 | 401 403 | Token |
 | Postulantes | POST | `/postulantes` | Crear cuenta de postulante con DNI validado en API Perú (RF03, RF04) | 201 | 400 404 409 422 | Pública |
 | Postulantes | GET | `/postulantes/{id}` | Datos de un postulante (el propio o, para el personal, cualquiera) | 200 | 400 401 403 404 | Token |
+| Mi cuenta | GET | `/cuenta` | Ver mi cuenta (RF28) | 200 | 401 | Token |
+| Mi cuenta | PATCH | `/cuenta/contacto` | Actualizar mi correo y celular (RF28, auditable) | 200 | 400 401 403 422 | Token |
+| Mi cuenta | PATCH | `/cuenta/clave` | Cambiar mi contraseña (RF28, auditable) | 200 | 400 401 422 | Token |
+| Mi cuenta | POST | `/auth/recuperacion` | Pedir un código para recuperar la contraseña (RF28) | 200 | 400 | Pública |
+| Mi cuenta | POST | `/auth/recuperacion/confirmar` | Crear una contraseña nueva con el código (RF28) | 200 | 400 422 | Pública |
 | Requisitos (TUPA) | GET | `/requisitos` | Requisitos del TUPA por trámite y categoría (RF22) | 200 | 400 | Pública |
 | Expedientes y seguimiento | GET | `/expedientes` | Bandeja de expedientes del personal, con filtros y paginación | 200 | 400 401 403 | Token |
 | Expedientes y seguimiento | POST | `/expedientes` | Registrar una solicitud de emisión, revalidación o duplicado (RF02, RF25, RF26) | 201 | 400 401 403 409 422 | Token |

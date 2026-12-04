@@ -37,6 +37,7 @@ Los requisitos funcionales definen las principales operaciones que debe proporci
 | **RF25** | Expedientes | El sistema debe gestionar la revalidación de la licencia sin examen de manejo, verificando el certificado médico y el examen de conocimientos registrados en el SNC. | HU30 |
 | **RF26** | Expedientes | El sistema debe gestionar el duplicado de la licencia por pérdida, robo o deterioro, y rechazarlo si la licencia está retenida o suspendida. | HU31 |
 | **RF27** | Expedientes | El sistema debe registrar la verificación del gestor en el Registro Nacional de Sanciones (II-C, revalidación y duplicado) y no permitir la aprobación si existen multas o sanciones pendientes. | HU32 |
+| **RF28** | Identidad y acceso | El sistema debe permitir que cada usuario vea sus datos (los de identidad del postulante vienen de RENIEC y no se editan), que el postulante actualice su correo y celular, que cualquier usuario cambie su contraseña y que el postulante la recupere con un código enviado a su correo. | HU33 |
 
 ## Relación entre módulos y actores
 
@@ -44,7 +45,7 @@ Los requisitos se agrupan en los trece módulos del monolito definidos en el est
 
 | Módulo | Requisitos | Actores relacionados |
 |---|---|---|
-| Identidad y acceso | RF01 | Todos los actores |
+| Identidad y acceso | RF01, RF28 | Todos los actores |
 | Postulantes | RF03, RF04 | Postulante y gestor |
 | Expedientes | RF02, RF11, RF12, RF20, RF24, RF25, RF26, RF27 | Postulante, gestor y supervisor |
 | Requisitos y documentos | RF03, RF04, RF22, RF23, RF24 | Postulante y gestor |

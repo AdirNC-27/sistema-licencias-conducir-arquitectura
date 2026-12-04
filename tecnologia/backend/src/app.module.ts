@@ -10,6 +10,7 @@ import { opcionesBaseDeDatos } from './configuracion/base-de-datos';
 import { AsistenteModule } from './modulos/asistente/asistente.module';
 import { AuditoriaModule } from './modulos/auditoria/auditoria.module';
 import { CitasModule } from './modulos/citas/citas.module';
+import { CuentaModule } from './modulos/cuenta/cuenta.module';
 import { DocumentosModule } from './modulos/documentos/documentos.module';
 import { EvaluacionesModule } from './modulos/evaluaciones/evaluaciones.module';
 import { ExpedientesModule } from './modulos/expedientes/expedientes.module';
@@ -31,6 +32,7 @@ import { SaludModule } from './modulos/salud/salud.module';
     EventEmitterModule.forRoot(),
     IdentidadModule,
     PostulantesModule,
+    CuentaModule,
     RequisitosModule,
     ExpedientesModule,
     DocumentosModule,

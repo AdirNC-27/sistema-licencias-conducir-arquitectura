@@ -14,7 +14,7 @@ async function capturar(page: Page, nombre: string) {
 async function ingresar(page: Page, usuario: string, destino: RegExp) {
   await page.goto('/login');
   await page.getByLabel('DNI o usuario').fill(usuario);
-  await page.getByLabel('Contraseña').fill('demo123');
+  await page.getByLabel('Contraseña', { exact: true }).fill('demo123');
   await page.getByRole('button', { name: 'Iniciar sesión' }).click();
   await expect(page).toHaveURL(destino);
 }
@@ -48,7 +48,7 @@ test.describe.serial('Trámite de licencia II-C de inicio a fin', () => {
     await page.goto('/login');
     await capturar(page, '01-login');
     await page.getByLabel('DNI o usuario').fill('gestor');
-    await page.getByLabel('Contraseña').fill('equivocada');
+    await page.getByLabel('Contraseña', { exact: true }).fill('equivocada');
     await page.getByRole('button', { name: 'Iniciar sesión' }).click();
     await expect(page.getByText(/incorrect/i)).toBeVisible();
   });

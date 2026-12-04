@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { mensajeError } from '../../componentes/useDatos';
-import { Aviso, Icono } from '../../componentes/ui';
+import { Aviso, CampoClave, Icono } from '../../componentes/ui';
 import { INICIO_POR_ROL, useSesion } from '../../sesion/sesion';
 import portada from '../../assets/portada-licencias.webp';
+import fondoMenu from '../../assets/fondo-menu.webp';
 
 /** Un solo login para todos (RF01): el rol lo define la cuenta y el sistema lleva al panel correspondiente. */
 export function Login() {
@@ -12,6 +13,7 @@ export function Login() {
   const [usuario, setUsuario] = useState('');
   const [clave, setClave] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const aviso = (useLocation().state as { aviso?: string } | null)?.aviso;
   const [enviando, setEnviando] = useState(false);
 
   const enviar = async (e: FormEvent) => {
@@ -64,15 +66,22 @@ export function Login() {
         </div>
       </section>
 
-      <section className="flex items-center justify-center bg-gradient-to-b from-white to-fondo p-6">
-        <div className="w-full max-w-md">
-          <div className="mb-8 flex items-center gap-3 lg:hidden">
-            <Escudo className="h-16 w-auto" />
+      <section className="flex flex-col items-center bg-gradient-to-b from-white to-fondo lg:justify-center lg:p-6">
+        {/* En celular: franja azul con la Catedral, el escudo y el lema (en laptop lo muestra el panel izquierdo) */}
+        <div className="w-full rounded-b-[2rem] bg-[#0a2a8c] bg-cover bg-bottom px-6 pb-8 pt-6 text-white shadow-lg shadow-blue-950/30 lg:hidden" style={{ backgroundImage: `url(${fondoMenu})` }}>
+          <div className="flex items-center gap-3">
+            <Escudo className="h-16 w-auto drop-shadow" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-marca">Municipalidad Provincial de Huamanga</p>
-              <h1 className="text-xl font-extrabold text-marca-oscuro">Licencias Clase B</h1>
+              <p className="text-xs font-semibold uppercase tracking-wider text-blue-200">Municipalidad Provincial de Huamanga</p>
+              <h1 className="text-xl font-extrabold">Licencias Clase B</h1>
             </div>
           </div>
+          <p className="mt-5 text-lg font-bold leading-snug">
+            <span aria-hidden="true" className="mr-1.5 inline-block -skew-x-12 text-red-400">/</span>Tu licencia clase B, paso a paso y en línea
+          </p>
+          <p className="mt-1 text-sm text-blue-100">Motos (II-B) y mototaxis (II-C), sin ir en persona.</p>
+        </div>
+        <div className="w-full max-w-md p-6 pt-8 lg:pt-6">
           <div className="flex items-start gap-4">
             <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-marca-claro text-marca"><Icono nombre="person" className="text-2xl" /></div>
             <div>
@@ -80,6 +89,7 @@ export function Login() {
               <p className="subtitulo">Ciudadanos con su DNI; personal con su usuario de la MPH.</p>
             </div>
           </div>
+          {aviso && <div className="mt-6"><Aviso tipo="ok">{aviso}</Aviso></div>}
           <form onSubmit={enviar} className="mt-8 space-y-5">
             <div>
               <label className="etiqueta" htmlFor="usuario">DNI o usuario</label>
@@ -90,12 +100,10 @@ export function Login() {
             </div>
             <div>
               <label className="etiqueta" htmlFor="clave">Contraseña</label>
-              <div className="relative">
-                <Icono nombre="lock" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-lg text-slate-500" />
-                <input id="clave" type="password" className="campo pl-11" autoComplete="current-password" value={clave} onChange={(e) => setClave(e.target.value)} required />
-              </div>
+              <CampoClave id="clave" valor={clave} alCambiar={setClave} />
             </div>
             {error && <Aviso tipo="error">{error}</Aviso>}
+            <p className="-mt-2 text-right text-sm"><Link to="/recuperar" className="font-semibold text-marca hover:underline">¿Olvidaste tu contraseña?</Link></p>
             <button className="btn-acento w-full py-3.5 text-base shadow-lg shadow-orange-600/25" disabled={enviando}>
               <Icono nombre="login" className="text-xl" />{enviando ? 'Ingresando…' : 'Iniciar sesión'}
             </button>

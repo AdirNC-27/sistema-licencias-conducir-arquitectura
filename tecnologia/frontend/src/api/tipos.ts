@@ -197,3 +197,11 @@ export interface Reporte {
   citas: { tipo: string; reservadas: number; capacidad: number; ocupados: number; ocupacion: number }[];
   evaluaciones: { tipo: string; aprobados: number; agotados: number; enCurso: number; intentosDesaprobados: number; aprobadosAlPrimerIntento: number; conIntentos: number; aprobacionPrimerIntento: number }[];
 }
+
+/** RF28 · Mi cuenta: los datos de identidad vienen de RENIEC y no se editan. */
+export interface MiCuenta {
+  usuario: string;
+  nombre: string;
+  rol: Rol;
+  postulante: { dni: string; nombres: string; apellidos: string; correo: string; celular: string } | null;
+}

@@ -67,7 +67,7 @@ docs/
 │   ├── Nivel2-DiagramadeContenedores.md
 │   ├── Nivel3-Diagrama-de-Componentes.md
 │   └── Nivel4-DiagramadeCodigo.md
-├── 05-especificaciones-sdd/      # SDD-01 … SDD-13 (sprint 2) y SDD-14, SDD-15 (sprint 3)
+├── 05-especificaciones-sdd/      # SDD-01 … SDD-13 (sprint 2) y SDD-14 a SDD-16 (sprint 3)
 ├── 06-validacion-calidad/        # evidencias de los escenarios EQ
 ├── 07-contrato-api/              # contrato OpenAPI (openapi.json) y convenciones de la API
 ├── 08-integracion-continua/      # pipelines de GitHub Actions y publicación de la imagen
@@ -93,11 +93,11 @@ prototipo/                        # prototipo navegable (Google Stitch)
 
 | Tipo | Herramienta | Comando | Resultado |
 |---|---|---|---|
-| Unitarias del backend (dominio, casos de uso, controladores, adaptadores, seguridad, contrato) | Jest | `npm run test:cov` (backend) | 284 pruebas, 99.7 % de líneas de todo el backend salvo la persistencia |
-| API con PostgreSQL | Jest + Supertest | `npm run test:e2e:cov` (backend) | 49 pruebas, con la matriz rol × operación (226 casos); 96.8 % de líneas de los repositorios |
-| Unitarias del portal | Vitest + Testing Library | `npm run test:cov` (frontend) | 44 pruebas, 98.9 % de líneas |
+| Unitarias del backend (dominio, casos de uso, controladores, adaptadores, seguridad, contrato) | Jest | `npm run test:cov` (backend) | 296 pruebas, 99.7 % de líneas de todo el backend salvo la persistencia |
+| API con PostgreSQL | Jest + Supertest | `npm run test:e2e:cov` (backend) | 52 pruebas, con la matriz rol × operación (236 casos); 96.8 % de líneas de los repositorios |
+| Unitarias del portal | Vitest + Testing Library | `npm run test:cov` (frontend) | 49 pruebas, 98.9 % de líneas |
 | Funcionales y de contrato | Postman + Newman | ver [postman](tecnologia/pruebas-calidad/postman/README.md) | 173 solicitudes, 608 aserciones |
-| Contrato OpenAPI | `npm run contrato:verificar` | ver [guía de la API](docs/07-contrato-api/README.md) | 44 rutas y 52 operaciones; la tabla de la guía se genera desde el código |
+| Contrato OpenAPI | `npm run contrato:verificar` | ver [guía de la API](docs/07-contrato-api/README.md) | 49 rutas y 57 operaciones; la tabla de la guía se genera desde el código |
 | Asistente con IA (EQ-08) | promptfoo | ver [promptfoo](tecnologia/pruebas-calidad/promptfoo/README.md) | 30 de 30 (con Gemini y sin clave de IA) |
 | Reglas de arquitectura | dependency-cruiser | `npm run arquitectura` (backend) | 0 violaciones |
 | Portal en el navegador | Playwright + axe-core | `npm run e2e` (frontend) | 22 pruebas, WCAG 2.1 AA |

@@ -4,12 +4,12 @@
 
 | Dato | Valor |
 |---|---|
-| Commit evaluado | `rama sprint3-requisitos-y-despliegue` |
-| Fecha de ejecución | 2026-11-30 |
-| Criterios de aceptación | 80 en 15 especificaciones |
-| Criterios con al menos una prueba ejecutada que pasa | **79 de 80** |
-| Pruebas unitarias (Jest) | 284 de 284 pasan |
-| Pruebas de la API con PostgreSQL (Jest + Supertest) | 49 de 49 pasan |
+| Commit evaluado | `rama mi-cuenta` |
+| Fecha de ejecución | 2026-12-04 |
+| Criterios de aceptación | 86 en 16 especificaciones |
+| Criterios con al menos una prueba ejecutada que pasa | **85 de 86** |
+| Pruebas unitarias (Jest) | 296 de 296 pasan |
+| Pruebas de la API con PostgreSQL (Jest + Supertest) | 52 de 52 pasan |
 | Pruebas del portal (Playwright) | 22 de 22 pasan |
 
 Leyenda: ✅ la prueba se ejecutó y pasó · ❌ falla o no se encontró · 📄 respaldado por una evidencia medida (k6, concurrencia, promptfoo), no por una prueba automática.
@@ -168,3 +168,14 @@ Leyenda: ✅ la prueba se ejecutó y pasó · ❌ falla o no se encontró · �
 | CA4 | Descarga: el archivo usa punto y coma, BOM UTF-8 y el periodo en el nombre, para abrirlo en Excel | `GET /reportes/resumen.csv · reporteCsv()` | Jest `modulos/reportes/__tests__/reportes.spec.ts`: «el CSV usa punto y coma, BOM y escapa los textos con separadores (CA4)» ✅<br>Jest `modulos/reportes/__tests__/reportes.spec.ts`: «el CSV se descarga como adjunto con el periodo en el nombre» ✅<br>Supertest `test/flujo-tramite.e2e-spec.ts`: «el supervisor y el administrador ven el reporte del periodo; nadie más (RF18)» ✅ | ✅ Cumple |
 | CA5 | Acceso y privacidad: recibe 403; el reporte no incluye nombres ni DNI | `@Roles(SUPERVISOR, ADMINISTRADOR) · solo agregados` | Supertest `test/flujo-tramite.e2e-spec.ts`: «el supervisor y el administrador ven el reporte del periodo; nadie más (RF18)» ✅<br>Supertest `test/matriz-roles.e2e-spec.ts`: «cada rol sin permiso recibe 403 sin datos en cada operación restringida por rol» ✅ | ✅ Cumple |
 | CA6 | Sin datos: responde ceros, no un error | `armarReporte() con datos vacíos` | Jest `modulos/reportes/__tests__/reportes.spec.ts`: «sin datos en el periodo responde ceros, no errores» ✅ | ✅ Cumple |
+
+## [SDD-16 · Mi cuenta y recuperación de la contraseña](sdd-16-mi-cuenta.md)
+
+| Criterio | Escenario y resultado esperado | Regla o endpoint | Pruebas | Resultado |
+|---|---|---|---|---|
+| CA1 | Datos de identidad: ve nombres, apellidos y DNI de RENIEC sin poder editarlos | `GET /cuenta · MiCuentaUseCase.consultar()` | Jest `modulos/cuenta/__tests__/cuenta.spec.ts`: «muestra los datos de RENIEC y el contacto del postulante; al personal, solo su cuenta» ✅<br>Supertest `test/cuenta.e2e-spec.ts`: «muestra los datos de RENIEC y permite cambiar solo el correo y el celular» ✅ | ✅ Cumple |
+| CA2 | Contacto: quedan actualizados y la operación se audita; un celular que no empieza con 9 o un campo extra (por ejemplo, `nombres`) responde 400 | `PATCH /cuenta/contacto · ContactoDto` | Jest `modulos/cuenta/__tests__/cuenta.spec.ts`: «actualiza el correo y el celular, y lo deja en la auditoría» ✅<br>Jest `modulos/cuenta/__tests__/cuenta.spec.ts`: «rechaza un celular inválido, al personal y a un postulante inexistente» ✅<br>Supertest `test/cuenta.e2e-spec.ts`: «muestra los datos de RENIEC y permite cambiar solo el correo y el celular» ✅ | ✅ Cumple |
+| CA3 | Cambiar contraseña: la nueva sirve para entrar y la anterior ya no; con la actual errada responde 422; la clave nunca se guarda en la auditoría | `PATCH /cuenta/clave · MiCuentaUseCase.cambiarClave()` | Jest `modulos/cuenta/__tests__/cuenta.spec.ts`: «cambia la contraseña solo con la actual correcta; la clave nunca va a la auditoría» ✅<br>Jest `modulos/cuenta/__tests__/cuenta.spec.ts`: «no permite repetir la misma contraseña» ✅<br>Supertest `test/cuenta.e2e-spec.ts`: «cambia la contraseña con la actual y la nueva sirve para entrar» ✅ | ✅ Cumple |
+| CA4 | Pedir código: la respuesta es la misma exista o no la cuenta; solo los postulantes activos reciben un código de 6 dígitos por correo, cifrado en la base y con 1 minuto entre envíos | `POST /auth/recuperacion · RecuperarClaveUseCase.solicitar()` | Jest `modulos/cuenta/__tests__/cuenta.spec.ts`: «responde lo mismo exista o no la cuenta, y solo envía código a postulantes activos» ✅<br>Jest `modulos/cuenta/__tests__/cuenta.spec.ts`: «guarda el código cifrado y no reenvía antes de un minuto» ✅<br>Supertest `test/cuenta.e2e-spec.ts`: «recupera la contraseña con el código del correo, una sola vez» ✅ | ✅ Cumple |
+| CA5 | Usar el código: la contraseña cambia, el código no se puede reutilizar y le llega un aviso; tras 5 intentos errados el código deja de servir | `POST /auth/recuperacion/confirmar · CodigoRecuperacion.vigente()` | Jest `modulos/cuenta/__tests__/cuenta.spec.ts`: «con el código correcto cambia la contraseña una sola vez y avisa al titular» ✅<br>Jest `modulos/cuenta/__tests__/cuenta.spec.ts`: «rechaza el código vencido, el ajeno y bloquea tras 5 intentos fallidos» ✅<br>Jest `modulos/notificaciones/__tests__/notificaciones.spec.ts`: «envía el código de recuperación solo por correo, sin guardarlo como aviso (RF28)» ✅<br>Supertest `test/cuenta.e2e-spec.ts`: «recupera la contraseña con el código del correo, una sola vez» ✅ | ✅ Cumple |
+| CA6 | Personal: la restablece el administrador (`cambiar-clave.sh`); no recibe códigos por correo | `RecuperarClaveUseCase · cambiar-clave.sh` | Jest `modulos/cuenta/__tests__/cuenta.spec.ts`: «responde lo mismo exista o no la cuenta, y solo envía código a postulantes activos» ✅<br>Jest `modulos/cuenta/__tests__/cuenta.spec.ts`: «rechaza el código vencido, el ajeno y bloquea tras 5 intentos fallidos» ✅ | ✅ Cumple |

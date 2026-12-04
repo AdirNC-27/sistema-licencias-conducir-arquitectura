@@ -2,7 +2,8 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../../api/cliente';
 import { mensajeError } from '../../componentes/useDatos';
-import { Aviso, Icono } from '../../componentes/ui';
+import { Aviso, CampoClave, Icono } from '../../componentes/ui';
+import fondoMenu from '../../assets/fondo-menu.webp';
 import { useSesion } from '../../sesion/sesion';
 
 /** RF03 y RF04: registro con DNI validado en API Perú. */
@@ -10,12 +11,17 @@ export function Registro() {
   const { iniciar } = useSesion();
   const navegar = useNavigate();
   const [f, setF] = useState({ dni: '', correo: '', celular: '', clave: '' });
+  const [repetida, setRepetida] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const campo = (k: keyof typeof f) => (e: React.ChangeEvent<HTMLInputElement>) => setF({ ...f, [k]: e.target.value });
 
   const enviar = async (e: FormEvent) => {
     e.preventDefault();
+    if (f.clave !== repetida) {
+      setError('Las contraseñas no coinciden. Escríbelas de nuevo.');
+      return;
+    }
     setEnviando(true);
     setError(null);
     try {
@@ -30,7 +36,7 @@ export function Registro() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-marca-oscuro to-marca p-4">
+    <div className="flex min-h-screen items-center justify-center bg-[#0a2a8c] bg-cover bg-bottom p-4" style={{ backgroundImage: `url(${fondoMenu})` }}>
       <form onSubmit={enviar} className="tarjeta w-full max-w-lg space-y-4 p-7">
         <div className="flex items-center gap-3">
           <div className="grid h-11 w-11 place-items-center rounded-xl bg-marca-claro text-marca"><Icono nombre="person_add" /></div>
@@ -53,9 +59,15 @@ export function Registro() {
             <input id="celular" className="campo" inputMode="numeric" maxLength={9} pattern="\d{9}" value={f.celular} onChange={campo('celular')} required />
           </div>
         </div>
-        <div>
-          <label className="etiqueta" htmlFor="clave">Contraseña (mínimo 6 caracteres)</label>
-          <input id="clave" type="password" minLength={6} className="campo" value={f.clave} onChange={campo('clave')} required />
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label className="etiqueta" htmlFor="clave">Contraseña (mínimo 6 caracteres)</label>
+            <CampoClave id="clave" valor={f.clave} alCambiar={(v) => setF({ ...f, clave: v })} autoComplete="new-password" minLength={6} />
+          </div>
+          <div>
+            <label className="etiqueta" htmlFor="repetida">Repite la contraseña</label>
+            <CampoClave id="repetida" valor={repetida} alCambiar={setRepetida} autoComplete="new-password" minLength={6} />
+          </div>
         </div>
         {error && <Aviso tipo="error">{error}</Aviso>}
         <button className="btn-acento w-full py-3" disabled={enviando}>{enviando ? 'Validando DNI…' : 'Crear cuenta'}</button>

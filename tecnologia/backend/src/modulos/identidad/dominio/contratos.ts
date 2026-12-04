@@ -7,6 +7,7 @@ export interface RepositorioUsuarios {
   listar(): Promise<Usuario[]>;
   crear(datos: { usuario: string; nombre: string; claveCifrada: string; rol: Rol; postulanteId?: number | null }): Promise<Usuario>;
   guardarRol(usuario: Usuario): Promise<void>;
+  guardarClave(id: number, claveCifrada: string): Promise<void>;
 }
 
 export interface CifradorClaves {

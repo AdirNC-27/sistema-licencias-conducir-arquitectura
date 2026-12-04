@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { OnEvent } from '@nestjs/event-emitter';
-import { CitaReservada, ConsultaRespondida, EtapaCambiada, EVENTOS, LicenciaRegistrada } from '../../../compartido/eventos/eventos';
+import { CitaReservada, ClaveCambiada, CodigoRecuperacion, ConsultaRespondida, EtapaCambiada, EVENTOS, LicenciaRegistrada } from '../../../compartido/eventos/eventos';
 import { REPOSITORIO_POSTULANTES, RepositorioPostulantes } from '../../postulantes/dominio/contratos';
 import { NOMBRE_ETAPA, REPOSITORIO_AVISOS, RepositorioAvisos, SERVICIO_NOTIFICACIONES, ServicioNotificaciones } from '../dominio/servicio-notificaciones';
 
@@ -43,6 +43,25 @@ export class NotificarListener {
   async alResponderConsulta(e: ConsultaRespondida): Promise<void> {
     const pregunta = e.pregunta.length > 80 ? `${e.pregunta.slice(0, 77)}...` : e.pregunta;
     await this.avisar(e.postulanteId, 'El gestor respondió tu consulta', `El gestor de trámites respondió tu consulta «${pregunta}». Puedes leer la respuesta en el asistente.`);
+  }
+
+  /** RF28: el código solo se envía por correo; no se guarda como aviso interno. */
+  @OnEvent(EVENTOS.CODIGO_RECUPERACION, { async: true, promisify: true })
+  async alPedirRecuperacion(e: CodigoRecuperacion): Promise<void> {
+    const postulante = await this.postulantes.buscarPorId(e.postulanteId);
+    if (!postulante) return;
+    await this.servicio.enviar({
+      correo: postulante.correo,
+      asunto: `${e.codigo} es tu código para recuperar la contraseña`,
+      texto: `Usa el código ${e.codigo} para crear una nueva contraseña en el portal de Licencias Clase B. Vence en ${e.minutos} minutos y sirve una sola vez. Si no lo pediste, ignora este correo: tu contraseña no cambió.`,
+    });
+  }
+
+  /** RF28: aviso de seguridad al titular. */
+  @OnEvent(EVENTOS.CLAVE_CAMBIADA, { async: true, promisify: true })
+  async alCambiarClave(e: ClaveCambiada): Promise<void> {
+    const como = e.porRecuperacion ? 'con un código de recuperación enviado a tu correo' : 'desde «Mi cuenta»';
+    await this.avisar(e.postulanteId, 'Tu contraseña fue cambiada', `La contraseña de tu cuenta se cambió ${como}. Si no fuiste tú, acércate al MAC de Huamanga para bloquear tu cuenta.`);
   }
 
   private async avisar(postulanteId: number, asunto: string, texto: string): Promise<void> {

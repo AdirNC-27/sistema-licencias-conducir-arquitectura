@@ -1108,5 +1108,105 @@
     }
    ]
   }
+ },
+ "SDD-16": {
+  "CA1": {
+   "regla": "GET /cuenta · MiCuentaUseCase.consultar()",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "muestra los datos de RENIEC y el contacto del postulante; al personal, solo su cuenta"
+    },
+    {
+     "tipo": "api",
+     "prueba": "muestra los datos de RENIEC y permite cambiar solo el correo y el celular"
+    }
+   ]
+  },
+  "CA2": {
+   "regla": "PATCH /cuenta/contacto · ContactoDto",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "actualiza el correo y el celular, y lo deja en la auditoría"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "rechaza un celular inválido, al personal y a un postulante inexistente"
+    },
+    {
+     "tipo": "api",
+     "prueba": "muestra los datos de RENIEC y permite cambiar solo el correo y el celular"
+    }
+   ]
+  },
+  "CA3": {
+   "regla": "PATCH /cuenta/clave · MiCuentaUseCase.cambiarClave()",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "cambia la contraseña solo con la actual correcta; la clave nunca va a la auditoría"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "no permite repetir la misma contraseña"
+    },
+    {
+     "tipo": "api",
+     "prueba": "cambia la contraseña con la actual y la nueva sirve para entrar"
+    }
+   ]
+  },
+  "CA4": {
+   "regla": "POST /auth/recuperacion · RecuperarClaveUseCase.solicitar()",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "responde lo mismo exista o no la cuenta, y solo envía código a postulantes activos"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "guarda el código cifrado y no reenvía antes de un minuto"
+    },
+    {
+     "tipo": "api",
+     "prueba": "recupera la contraseña con el código del correo, una sola vez"
+    }
+   ]
+  },
+  "CA5": {
+   "regla": "POST /auth/recuperacion/confirmar · CodigoRecuperacion.vigente()",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "con el código correcto cambia la contraseña una sola vez y avisa al titular"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "rechaza el código vencido, el ajeno y bloquea tras 5 intentos fallidos"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "envía el código de recuperación solo por correo, sin guardarlo como aviso (RF28)"
+    },
+    {
+     "tipo": "api",
+     "prueba": "recupera la contraseña con el código del correo, una sola vez"
+    }
+   ]
+  },
+  "CA6": {
+   "regla": "RecuperarClaveUseCase · cambiar-clave.sh",
+   "pruebas": [
+    {
+     "tipo": "unitaria",
+     "prueba": "responde lo mismo exista o no la cuenta, y solo envía código a postulantes activos"
+    },
+    {
+     "tipo": "unitaria",
+     "prueba": "rechaza el código vencido, el ajeno y bloquea tras 5 intentos fallidos"
+    }
+   ]
+  }
  }
 }

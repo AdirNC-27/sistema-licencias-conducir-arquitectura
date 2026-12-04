@@ -36,6 +36,7 @@ Las historias de usuario describen las necesidades de los actores que interactú
 | **HU30** | Postulante | Como postulante, quiero solicitar la revalidación de mi licencia cuando esté por vencer, para seguir conduciendo de manera legal. |
 | **HU31** | Postulante | Como postulante, quiero solicitar un duplicado de mi licencia por pérdida, robo o deterioro, para contar nuevamente con ella. |
 | **HU32** | Gestor de trámites | Como gestor de trámites, quiero confirmar que el postulante no tenga multas ni sanciones pendientes y dejar constancia en el sistema, para cumplir con los requisitos del TUPA. |
+| **HU33** | Postulante y personal de la MPH | Como usuario del sistema, quiero ver mis datos, actualizar mi correo y celular, y cambiar o recuperar mi contraseña sin acudir al MAC, para mantener mi cuenta al día y no perder el acceso. |
 
 ## Reglas generales
 
