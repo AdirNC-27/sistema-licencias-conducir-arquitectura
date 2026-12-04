@@ -8,7 +8,7 @@ Colección de pruebas funcionales y de contrato de la API. Recorre el trámite c
 
 | Archivo | Contenido |
 |---|---|
-| `licencias-clase-b.postman_collection.json` | 173 solicitudes en 12 carpetas |
+| `licencias-clase-b.postman_collection.json` | 188 solicitudes en 13 carpetas |
 | `local.postman_environment.json` | Variable `baseUrl` = `http://localhost:3000/api` |
 | `archivos/` | PDF de prueba y un `.txt` para el caso de formato no permitido |
 | `generar-coleccion.mjs` | Genera la colección a partir del contrato OpenAPI |
@@ -29,6 +29,7 @@ Colección de pruebas funcionales y de contrato de la API. Recorre el trámite c
 | 10 Privacidad | **20 accesos de un postulante al trámite del otro: 20 de 20 con 403** | EQ-02 |
 | 11 Asistente | Respuesta con contenido aprobado, estado del trámite, pedido de acción y pregunta ajena derivados, respuesta del gestor, contenido del administrador, pendientes por rol y asistente del personal | RF14, RF15, HU25 |
 | 12 Duplicado, revalidación y reportes | Duplicado sin motivo (422), tasa de S/ 38.10, rechazo sin verificación no conforme (422), rechazo por el gestor (403), rechazo (200) y repetido (409), revalidación sin licencia (422), reporte del supervisor, CSV, periodo inválido (422 y 400), gestor sin acceso (403) | RF25, RF26, RF18 |
+| 13 Mi cuenta y personal | Datos propios del postulante y del gestor, sin token (401), nombres no editables (400), contraseña actual equivocada (422), recuperación con DNI inexistente (misma respuesta), código inválido (422), el gestor no crea cuentas (403), clave del admin equivocada (422), alta con clave temporal (201), usuario repetido (409), con clave temporal solo «Mi cuenta» (403), restablecer y desactivar |
 
 ## Requisito
 

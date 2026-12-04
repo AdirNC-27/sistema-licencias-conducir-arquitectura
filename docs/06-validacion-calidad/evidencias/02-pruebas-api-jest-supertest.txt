@@ -2,149 +2,10 @@
 > licencias-clase-b-backend@0.0.1 test:e2e:cov
 > jest --config ./test/jest-e2e.json --runInBand --rootDir . --coverage --collectCoverageFrom="src/**/*.typeorm.ts" --collectCoverageFrom="src/**/*.sql.ts" --coverageDirectory=coverage-api
 
-PASS test/flujo-tramite.e2e-spec.ts (5.805 s)
-PASS test/matriz-roles.e2e-spec.ts
-  ● Console
-
-    console.log
-      Matriz rol × operación: 130 casos con 403
-      GESTOR POST /api/asistente/consultas
-      EVALUADOR POST /api/asistente/consultas
-      SUPERVISOR POST /api/asistente/consultas
-      ADMINISTRADOR POST /api/asistente/consultas
-      POSTULANTE PATCH /api/asistente/consultas/1/respuesta
-      EVALUADOR PATCH /api/asistente/consultas/1/respuesta
-      SUPERVISOR PATCH /api/asistente/consultas/1/respuesta
-      ADMINISTRADOR PATCH /api/asistente/consultas/1/respuesta
-      GESTOR GET /api/asistente/consultas/mias
-      EVALUADOR GET /api/asistente/consultas/mias
-      SUPERVISOR GET /api/asistente/consultas/mias
-      ADMINISTRADOR GET /api/asistente/consultas/mias
-      POSTULANTE GET /api/asistente/contenidos
-      EVALUADOR GET /api/asistente/contenidos
-      SUPERVISOR GET /api/asistente/contenidos
-      POSTULANTE POST /api/asistente/contenidos
-      GESTOR POST /api/asistente/contenidos
-      EVALUADOR POST /api/asistente/contenidos
-      SUPERVISOR POST /api/asistente/contenidos
-      POSTULANTE PUT /api/asistente/contenidos/1
-      GESTOR PUT /api/asistente/contenidos/1
-      EVALUADOR PUT /api/asistente/contenidos/1
-      SUPERVISOR PUT /api/asistente/contenidos/1
-      POSTULANTE GET /api/asistente/derivadas
-      EVALUADOR GET /api/asistente/derivadas
-      SUPERVISOR GET /api/asistente/derivadas
-      ADMINISTRADOR GET /api/asistente/derivadas
-      POSTULANTE POST /api/asistente/personal/consultas
-      POSTULANTE GET /api/auditoria
-      GESTOR GET /api/auditoria
-      EVALUADOR GET /api/auditoria
-      POSTULANTE POST /api/cupos
-      GESTOR POST /api/cupos
-      EVALUADOR POST /api/cupos
-      SUPERVISOR POST /api/cupos
-      POSTULANTE PATCH /api/documentos/1/revision
-      EVALUADOR PATCH /api/documentos/1/revision
-      SUPERVISOR PATCH /api/documentos/1/revision
-      ADMINISTRADOR PATCH /api/documentos/1/revision
-      POSTULANTE PATCH /api/evaluaciones/1/resultado
-      GESTOR PATCH /api/evaluaciones/1/resultado
-      SUPERVISOR PATCH /api/evaluaciones/1/resultado
-      ADMINISTRADOR PATCH /api/evaluaciones/1/resultado
-      POSTULANTE POST /api/evaluaciones/1/validacion
-      GESTOR POST /api/evaluaciones/1/validacion
-      EVALUADOR POST /api/evaluaciones/1/validacion
-      ADMINISTRADOR POST /api/evaluaciones/1/validacion
-      POSTULANTE GET /api/evaluaciones/por-validar
-      GESTOR GET /api/evaluaciones/por-validar
-      ADMINISTRADOR GET /api/evaluaciones/por-validar
-      POSTULANTE GET /api/expedientes
-      GESTOR POST /api/expedientes
-      EVALUADOR POST /api/expedientes
-      SUPERVISOR POST /api/expedientes
-      ADMINISTRADOR POST /api/expedientes
-      GESTOR PATCH /api/expedientes/1/categoria
-      EVALUADOR PATCH /api/expedientes/1/categoria
-      SUPERVISOR PATCH /api/expedientes/1/categoria
-      ADMINISTRADOR PATCH /api/expedientes/1/categoria
-      GESTOR POST /api/expedientes/1/citas
-      EVALUADOR POST /api/expedientes/1/citas
-      SUPERVISOR POST /api/expedientes/1/citas
-      ADMINISTRADOR POST /api/expedientes/1/citas
-      GESTOR POST /api/expedientes/1/documentos
-      EVALUADOR POST /api/expedientes/1/documentos
-      SUPERVISOR POST /api/expedientes/1/documentos
-      ADMINISTRADOR POST /api/expedientes/1/documentos
-      POSTULANTE PATCH /api/expedientes/1/emision
-      GESTOR PATCH /api/expedientes/1/emision
-      EVALUADOR PATCH /api/expedientes/1/emision
-      ADMINISTRADOR PATCH /api/expedientes/1/emision
-      POSTULANTE POST /api/expedientes/1/evaluaciones/1/resultado
-      GESTOR POST /api/expedientes/1/evaluaciones/1/resultado
-      SUPERVISOR POST /api/expedientes/1/evaluaciones/1/resultado
-      ADMINISTRADOR POST /api/expedientes/1/evaluaciones/1/resultado
-      POSTULANTE POST /api/expedientes/1/licencia
-      EVALUADOR POST /api/expedientes/1/licencia
-      SUPERVISOR POST /api/expedientes/1/licencia
-      ADMINISTRADOR POST /api/expedientes/1/licencia
-      POSTULANTE POST /api/expedientes/1/observaciones
-      GESTOR POST /api/expedientes/1/observaciones
-      EVALUADOR POST /api/expedientes/1/observaciones
-      ADMINISTRADOR POST /api/expedientes/1/observaciones
-      GESTOR POST /api/expedientes/1/pagos
-      EVALUADOR POST /api/expedientes/1/pagos
-      SUPERVISOR POST /api/expedientes/1/pagos
-      ADMINISTRADOR POST /api/expedientes/1/pagos
-      POSTULANTE PATCH /api/expedientes/1/rechazo
-      GESTOR PATCH /api/expedientes/1/rechazo
-      EVALUADOR PATCH /api/expedientes/1/rechazo
-      ADMINISTRADOR PATCH /api/expedientes/1/rechazo
-      POSTULANTE GET /api/expedientes/1/revision
-      POSTULANTE POST /api/expedientes/1/verificaciones
-      EVALUADOR POST /api/expedientes/1/verificaciones
-      SUPERVISOR POST /api/expedientes/1/verificaciones
-      ADMINISTRADOR POST /api/expedientes/1/verificaciones
-      GESTOR GET /api/expedientes/mios
-      EVALUADOR GET /api/expedientes/mios
-      SUPERVISOR GET /api/expedientes/mios
-      ADMINISTRADOR GET /api/expedientes/mios
-      GESTOR GET /api/notificaciones/mias
-      EVALUADOR GET /api/notificaciones/mias
-      SUPERVISOR GET /api/notificaciones/mias
-      ADMINISTRADOR GET /api/notificaciones/mias
-      POSTULANTE PATCH /api/observaciones/1/atencion
-      EVALUADOR PATCH /api/observaciones/1/atencion
-      SUPERVISOR PATCH /api/observaciones/1/atencion
-      ADMINISTRADOR PATCH /api/observaciones/1/atencion
-      POSTULANTE GET /api/observaciones/abiertas
-      EVALUADOR GET /api/observaciones/abiertas
-      ADMINISTRADOR GET /api/observaciones/abiertas
-      POSTULANTE PATCH /api/pagos/1/verificacion
-      EVALUADOR PATCH /api/pagos/1/verificacion
-      SUPERVISOR PATCH /api/pagos/1/verificacion
-      ADMINISTRADOR PATCH /api/pagos/1/verificacion
-      POSTULANTE GET /api/postulantes
-      POSTULANTE GET /api/reportes/resumen
-      GESTOR GET /api/reportes/resumen
-      EVALUADOR GET /api/reportes/resumen
-      POSTULANTE GET /api/reportes/resumen.csv
-      GESTOR GET /api/reportes/resumen.csv
-      EVALUADOR GET /api/reportes/resumen.csv
-      POSTULANTE GET /api/usuarios
-      GESTOR GET /api/usuarios
-      EVALUADOR GET /api/usuarios
-      SUPERVISOR GET /api/usuarios
-      POSTULANTE PATCH /api/usuarios/1/rol
-      GESTOR PATCH /api/usuarios/1/rol
-      EVALUADOR PATCH /api/usuarios/1/rol
-      SUPERVISOR PATCH /api/usuarios/1/rol
-
-      at Object.<anonymous> (test/matriz-roles.e2e-spec.ts:117:13)
-
 -------------------------------------|---------|----------|---------|---------|-------------------
 File                                 | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------------------------|---------|----------|---------|---------|-------------------
-All files                            |   93.77 |    57.89 |    91.4 |   96.79 |                   
+All files                            |   94.48 |    65.43 |   92.75 |   97.22 |                   
  asistente/infraestructura           |   91.89 |    63.63 |   81.81 |   94.44 |                   
   asistente.typeorm.ts               |   97.01 |     87.5 |   94.11 |     100 | 89                
   lectura-pendientes.sql.ts          |   84.09 |       50 |   68.75 |   86.48 | 57,75-84          
@@ -152,28 +13,30 @@ All files                            |   93.77 |    57.89 |    91.4 |   96.79 |
   bitacora-auditoria.typeorm.ts      |     100 |    83.33 |     100 |     100 | 34                
  citas/infraestructura               |   94.11 |     62.5 |     100 |   97.56 |                   
   citas.typeorm.ts                   |   94.11 |     62.5 |     100 |   97.56 | 48                
+ cuenta/infraestructura              |     100 |      100 |     100 |     100 |                   
+  repositorio-codigos.typeorm.ts     |     100 |      100 |     100 |     100 |                   
  documentos/infraestructura          |   77.27 |    33.33 |   85.71 |   82.35 |                   
   repositorio-documentos.typeorm.ts  |   77.27 |    33.33 |   85.71 |   82.35 | 42-44             
  evaluaciones/infraestructura        |    92.1 |       60 |      90 |     100 |                   
   evaluaciones.typeorm.ts            |    92.1 |       60 |      90 |     100 | 25-58             
- expedientes/infraestructura         |   85.18 |    16.66 |   81.81 |    90.9 |                   
-  repositorio-expedientes.typeorm.ts |   85.18 |    16.66 |   81.81 |    90.9 | 39-45             
- identidad/infraestructura           |     100 |       50 |     100 |     100 |                   
-  repositorio-usuarios.typeorm.ts    |     100 |       50 |     100 |     100 | 14-26             
+ expedientes/infraestructura         |   96.29 |       50 |     100 |     100 |                   
+  repositorio-expedientes.typeorm.ts |   96.29 |       50 |     100 |     100 | 34-40             
+ identidad/infraestructura           |   94.73 |    88.88 |      90 |   93.75 |                   
+  repositorio-usuarios.typeorm.ts    |   94.73 |    88.88 |      90 |   93.75 | 43                
  notificaciones/infraestructura      |     100 |      100 |     100 |     100 |                   
   repositorio-avisos.typeorm.ts      |     100 |      100 |     100 |     100 |                   
  pagos/infraestructura               |   93.75 |       50 |      90 |     100 |                   
   pagos.typeorm.ts                   |   93.75 |       50 |      90 |     100 | 33                
- postulantes/infraestructura         |   93.33 |       50 |     100 |     100 |                   
-  repositorio-postulantes.typeorm.ts |   93.33 |       50 |     100 |     100 | 21-25             
+ postulantes/infraestructura         |   93.75 |       50 |     100 |     100 |                   
+  repositorio-postulantes.typeorm.ts |   93.75 |       50 |     100 |     100 | 21-25             
  reportes/infraestructura            |     100 |       50 |     100 |     100 |                   
   lectura-reportes.sql.ts            |     100 |       50 |     100 |     100 | 12                
  revision/infraestructura            |     100 |      100 |     100 |     100 |                   
   revision.typeorm.ts                |     100 |      100 |     100 |     100 |                   
 -------------------------------------|---------|----------|---------|---------|-------------------
 
-Test Suites: 2 passed, 2 total
-Tests:       49 passed, 49 total
+Test Suites: 4 passed, 4 total
+Tests:       54 passed, 54 total
 Snapshots:   0 total
-Time:        7.358 s, estimated 11 s
+Time:        10.064 s, estimated 105 s
 Ran all test suites.

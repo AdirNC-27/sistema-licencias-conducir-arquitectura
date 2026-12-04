@@ -3,58 +3,64 @@
 > vitest run --coverage
 
 
- RUN  v3.2.7 …/tecnologia/frontend
+ RUN  v3.2.7 ./tecnologia/frontend
       Coverage enabled with v8
 
- ✓ src/paginas/postulante/__tests__/cambiar-categoria.test.tsx (3 tests) 600ms
-   ✓ Cambiar la categoría del trámite > exige un motivo de al menos 10 caracteres y envía el cambio con el motivo sin espacios  379ms
- ✓ src/paginas/postulante/__tests__/crear-tramite.test.tsx (4 tests) 541ms
- ✓ src/paginas/publico/__tests__/login.test.tsx (2 tests) 487ms
-   ✓ Inicio de sesión > con credenciales correctas lleva al panel de su rol  302ms
- ✓ src/paginas/compartido/__tests__/reportes.test.tsx (3 tests) 335ms
- ✓ src/componentes/__tests__/datos-y-tablas.test.tsx (7 tests) 265ms
- ✓ src/componentes/__tests__/ui.test.tsx (6 tests) 140ms
- ✓ src/paginas/postulante/__tests__/solicitud-pdf.test.ts (1 test) 104ms
- ✓ src/sesion/__tests__/sesion.test.tsx (5 tests) 44ms
- ✓ src/api/__tests__/textos.test.ts (6 tests) 19ms
- ✓ src/api/__tests__/cliente.test.ts (7 tests) 14ms
+ ✓ src/paginas/publico/__tests__/recuperar.test.tsx (3 tests) 828ms
+   ✓ Recuperar contraseña > pide el código con el DNI y luego cambia la contraseña  419ms
+   ✓ Recuperar contraseña > no envía si las contraseñas no coinciden y muestra el error de la API  336ms
+ ✓ src/paginas/compartido/__tests__/mi-cuenta.test.tsx (3 tests) 710ms
+   ✓ Mi cuenta > al personal no le muestra contacto y avisa si la contraseña actual es incorrecta  327ms
+ ✓ src/paginas/admin/__tests__/usuarios.test.tsx (3 tests) 612ms
+   ✓ Usuarios y roles · cuentas del personal > crea una cuenta y muestra la clave temporal una sola vez  351ms
+ ✓ src/paginas/postulante/__tests__/cambiar-categoria.test.tsx (3 tests) 464ms
+ ✓ src/paginas/postulante/__tests__/crear-tramite.test.tsx (4 tests) 542ms
+ ✓ src/paginas/publico/__tests__/login.test.tsx (2 tests) 523ms
+   ✓ Inicio de sesión > con credenciales correctas lleva al panel de su rol  341ms
+ ✓ src/paginas/compartido/__tests__/reportes.test.tsx (3 tests) 317ms
+ ✓ src/componentes/__tests__/datos-y-tablas.test.tsx (7 tests) 254ms
+ ✓ src/componentes/__tests__/ui.test.tsx (6 tests) 116ms
+ ✓ src/paginas/postulante/__tests__/solicitud-pdf.test.ts (1 test) 64ms
+ ✓ src/sesion/__tests__/sesion.test.tsx (5 tests) 33ms
+ ✓ src/api/__tests__/textos.test.ts (6 tests) 15ms
+ ✓ src/api/__tests__/cliente.test.ts (7 tests) 13ms
 
- Test Files  10 passed (10)
-      Tests  44 passed (44)
-   Start at  21:15:01
-   Duration  11.13s (transform 327ms, setup 1.08s, collect 1.15s, tests 2.55s, environment 3.39s, prepare 751ms)
+ Test Files  13 passed (13)
+      Tests  53 passed (53)
+   Start at  17:25:57
+   Duration  15.81s (transform 545ms, setup 1.32s, collect 2.13s, tests 4.49s, environment 4.39s, prepare 884ms)
 
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   98.89 |    86.33 |      95 |   98.89 |                   
+All files          |   98.83 |    86.81 |   95.12 |   98.83 |                   
  api               |   97.05 |    90.56 |     100 |   97.05 |                   
   cliente.ts       |   94.64 |     87.5 |     100 |   94.64 | 18-19,27          
   textos.ts        |     100 |    95.23 |     100 |     100 | 48                
- componentes       |     100 |    84.25 |     100 |     100 |                   
-  Pendientes.tsx   |     100 |    83.33 |     100 |     100 | 18,24,35          
+ componentes       |     100 |     87.7 |     100 |     100 |                   
+  Pendientes.tsx   |     100 |    89.28 |     100 |     100 | 18,24             
   ...pedientes.tsx |     100 |    73.52 |     100 |     100 | ...51-52,56,63,79 
   iconos.tsx       |     100 |      100 |     100 |     100 |                   
-  ui.tsx           |     100 |       92 |     100 |     100 | 27,86             
+  ui.tsx           |     100 |    97.14 |     100 |     100 | 27                
   useDatos.ts      |     100 |      100 |     100 |     100 |                   
   useNombres.ts    |     100 |       75 |     100 |     100 | 7-8               
  ...nas/compartido |     100 |    88.23 |    90.9 |     100 |                   
   Reportes.tsx     |     100 |    88.23 |    90.9 |     100 | 87-94,98,112      
- ...nas/postulante |    98.7 |    86.59 |    87.5 |    98.7 |                   
+ ...nas/postulante |   98.73 |    87.61 |    87.5 |   98.73 |                   
   ...Categoria.tsx |     100 |      100 |   85.71 |     100 |                   
   CrearTramite.tsx |     100 |      100 |   83.33 |     100 |                   
   categorias.ts    |     100 |      100 |     100 |     100 |                   
   solicitudPdf.ts  |   96.61 |       48 |     100 |   96.61 | 25,81,83,105      
- paginas/publico   |     100 |    91.66 |   85.71 |     100 |                   
-  Login.tsx        |     100 |    91.66 |   85.71 |     100 | 118               
- sesion            |   91.83 |    77.77 |     100 |   91.83 |                   
-  sesion.tsx       |   91.83 |    77.77 |     100 |   91.83 | 20-21,43,56       
+ paginas/publico   |     100 |    76.92 |   83.33 |     100 |                   
+  Login.tsx        |     100 |    76.92 |   83.33 |     100 | 16,92,126         
+ sesion            |    91.8 |    72.72 |     100 |    91.8 |                   
+  sesion.tsx       |    91.8 |    72.72 |     100 |    91.8 | 22-23,45,58,72    
 -------------------|---------|----------|---------|---------|-------------------
 
 =============================== Coverage summary ===============================
-Statements   : 98.89% ( 982/993 )
-Branches     : 86.33% ( 278/322 )
-Functions    : 95% ( 76/80 )
-Lines        : 98.89% ( 982/993 )
+Statements   : 98.83% ( 1020/1032 )
+Branches     : 86.81% ( 303/349 )
+Functions    : 95.12% ( 78/82 )
+Lines        : 98.83% ( 1020/1032 )
 ================================================================================

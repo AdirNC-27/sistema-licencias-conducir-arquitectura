@@ -695,6 +695,41 @@ pm.test('Recaudado verificado mayor a cero', () => pm.expect(cuerpo.pagos.recaud
       s('El gestor no ve reportes', 'GET /api/reportes/resumen', 403, { como: 'gestor' }),
     ],
   },
+  {
+    name: '13 · Mi cuenta y cuentas del personal (RF28, RF16)',
+    description: 'Datos propios, cambio de contraseña, recuperación por correo y altas del personal con clave temporal. Crea una cuenta con nombre único en cada corrida.',
+    item: [
+      s('Mi cuenta del postulante', 'GET /api/cuenta', 200, { como: 'postulante', pruebas: `pm.test('Trae sus datos de postulante', () => pm.expect(cuerpo.postulante).to.be.an('object'));` }),
+      s('Mi cuenta del gestor', 'GET /api/cuenta', 200, { como: 'gestor' }),
+      s('Mi cuenta sin token', 'GET /api/cuenta', 401),
+      s('No deja cambiar los nombres', 'PATCH /api/cuenta/contacto', 400, { como: 'postulante', json: { correo: 'otro@correo.pe', celular: '912000111', nombres: 'OTRO' } }),
+      s('Contraseña actual equivocada', 'PATCH /api/cuenta/clave', 422, { como: 'gestor', json: { claveActual: 'equivocada', claveNueva: 'Segunda2026' } }),
+      s('Recuperar con un DNI que no existe', 'POST /api/auth/recuperacion', 200, { json: { dni: '99999998' }, pruebas: `pm.test('No revela si la cuenta existe', () => pm.expect(cuerpo.mensaje).to.be.a('string'));` }),
+      s('Código de recuperación inválido', 'POST /api/auth/recuperacion/confirmar', 422, { json: { dni: '99999998', codigo: '000000', claveNueva: 'Tercera2026' } }),
+      s('El gestor no crea cuentas', 'POST /api/usuarios', 403, { como: 'gestor', json: { usuario: 'intruso', nombre: 'Cuenta Intrusa', rol: 'GESTOR', claveAdmin: 'demo123' } }),
+      s('Crear cuenta con la clave del admin equivocada', 'POST /api/usuarios', 422, { como: 'admin', json: { usuario: 'gestor{{numeroOperacion}}', nombre: 'Gestora de Prueba', rol: 'GESTOR', claveAdmin: 'mala' } }),
+      s('Crear cuenta de gestor', 'POST /api/usuarios', 201, {
+        como: 'admin',
+        json: { usuario: 'gestor{{numeroOperacion}}', nombre: 'Gestora de Prueba', rol: 'GESTOR', claveAdmin: 'demo123' },
+        pruebas: `pm.collectionVariables.set('personalId', cuerpo.id);
+pm.collectionVariables.set('claveTemporal', cuerpo.claveTemporal);
+pm.test('Clave temporal en tres bloques de 4', () => pm.expect(cuerpo.claveTemporal).to.match(/^[A-Za-z0-9]{4}-[A-Za-z0-9]{4}-[A-Za-z0-9]{4}$/));`,
+      }),
+      s('Usuario repetido', 'POST /api/usuarios', 409, { como: 'admin', json: { usuario: 'gestor{{numeroOperacion}}', nombre: 'Gestora de Prueba', rol: 'GESTOR', claveAdmin: 'demo123' } }),
+      s('Entrar con la clave temporal', 'POST /api/auth/login', 200, {
+        json: { usuario: 'gestor{{numeroOperacion}}', clave: '{{claveTemporal}}' },
+        pruebas: `pm.collectionVariables.set('tokenTemporal', cuerpo.token);`,
+      }),
+      s('Con clave temporal solo ve «Mi cuenta»', 'GET /api/expedientes', 403, { cabeceras: { Authorization: 'Bearer {{tokenTemporal}}' }, pruebas: mensaje('Debes cambiar tu contraseña temporal') }),
+      s('Restablecer con clave temporal', 'POST /api/usuarios/{id}/clave-temporal', 200, { como: 'admin', url: '/usuarios/{{personalId}}/clave-temporal', json: { claveAdmin: 'demo123' } }),
+      s('Desactivar la cuenta', 'PATCH /api/usuarios/{id}/estado', 200, {
+        como: 'admin',
+        url: '/usuarios/{{personalId}}/estado',
+        json: { activo: false, claveAdmin: 'demo123' },
+        pruebas: `pm.test('Queda inactiva', () => pm.expect(cuerpo.activo).to.eql(false));`,
+      }),
+    ],
+  },
 ];
 
 const coleccion = {

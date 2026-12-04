@@ -14,6 +14,7 @@
 | 20 accesos a expedientes ajenos → 403 | Postman + Newman | **20 de 20**: 10 operaciones de cada postulante sobre el expediente del otro (ver, documentos, pagos, citas, evaluaciones, datos personales, adjuntar, pagar, reservar, descargar) | carpeta «10 · Privacidad entre postulantes» de [newman-ejecucion.txt](../postman/newman-ejecucion.txt) | Registro del 26/11 (CI) |
 | Descarga de documentos sin token → 401 | Jest + Supertest y Newman | 401 sin token y 403 para otro postulante | prueba «sube los 4 documentos…» y [newman-ejecucion.txt](../postman/newman-ejecucion.txt) | Ejecutado hoy |
 | Escaneo de la API | OWASP ZAP 2.16.1 (escaneo básico pasivo sobre las 48 operaciones del contrato) | **0 alertas altas y 0 medias**. Primera corrida: 2 bajas (`X-Powered-By` y falta de `X-Content-Type-Options`). Se corrigieron en `configurarAplicacion` y la segunda corrida quedó con 1 informativa (el login entrega un token, es lo esperado) | [antes](zap-antes.html) · [después](zap-despues.html) · [JSON](zap-despues.json) | Ejecutado hoy |
+| Escaneo en producción (HTTPS) | OWASP ZAP `zap-api-scan` sobre https://licenciasclaseb.com, 72 rutas importadas del contrato (04/12/2026) | **0 fallas, 0 altas, 0 medias, 3 tipos de alerta baja y 119 controles aprobados.** Las bajas: (1) un 500 en `POST /api/auth/login` cuando el usuario trae el carácter nulo `\u0000`, que PostgreSQL rechaza; ahora el filtro de errores lo responde como 400; (2) faltaba `Cross-Origin-Resource-Policy`, agregado en el `Caddyfile` como `same-origin`; (3) respuestas `text/html` en rutas que no son de la API: es el portal, servido en el mismo dominio, como se espera | [zap-produccion.html](zap-produccion.html) | Ejecutado 04/12 |
 
 ## Cómo se arma la matriz
 
@@ -27,4 +28,11 @@ Plan de automatización: [`tecnologia/pruebas-calidad/zap/plan-api.yaml`](../../
 zap.sh -cmd -autorun plan-api.yaml     # con la API en http://localhost:3000
 ```
 
-Pendiente para el Sprint 3: repetir el escaneo sobre la URL desplegada (HTTPS) y agregar un escaneo autenticado.
+En producción se usa la imagen oficial desde el servidor:
+
+```bash
+docker run --rm -u root -v $PWD/zap-prod:/zap/wrk ghcr.io/zaproxy/zaproxy:stable zap-api-scan.py \
+  -t /zap/wrk/openapi.json -f openapi -O https://licenciasclaseb.com -r zap-produccion.html
+```
+
+Queda para una siguiente versión un escaneo autenticado con un token por rol.
