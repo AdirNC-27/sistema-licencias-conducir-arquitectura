@@ -29,6 +29,6 @@ Salida de `git diff --stat`: [git-diff-stat.txt](git-diff-stat.txt).
 
 `NotificarListener` (aplicación) depende del puerto `ServicioNotificaciones` (dominio) y no conoce Nodemailer ni Brevo (inversión de dependencias, patrón Adapter). El módulo de NestJS es el único lugar que une el puerto con una implementación. Las reglas `dominio-independiente` y `aplicacion-sin-infraestructura` de dependency-cruiser impiden que el dominio o la aplicación importen un adaptador.
 
-## Pendiente
+## En producción
 
-La clave real de Brevo se configurará al desplegar (Sprint 3). Hasta entonces el sistema usa el SMTP de Gmail, que ya envía correos reales ([captura](../capturas/integraciones/)).
+Al desplegar (04/12) se eligió el SMTP de Gmail (`CORREO_PROVEEDOR=smtp` en `despliegue/.env`): ya enviaba correos reales y no requiere otra cuenta. Brevo queda disponible cambiando solo esa variable y su clave, sin tocar código, que es justo lo que este escenario demuestra.

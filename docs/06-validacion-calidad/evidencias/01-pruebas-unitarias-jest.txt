@@ -2,58 +2,21 @@
 > licencias-clase-b-backend@0.0.1 test:cov
 > jest --coverage
 
-PASS src/configuracion/__tests__/contrato-openapi.spec.ts
-PASS src/modulos/identidad/__tests__/controlador-y-adaptadores.spec.ts
-PASS src/modulos/revision/__tests__/revision.spec.ts
-PASS src/modulos/revision/__tests__/controlador.spec.ts
-PASS src/modulos/auditoria/__tests__/auditoria.spec.ts
-PASS src/modulos/asistente/__tests__/pendientes.spec.ts
-[Nest] 7275  - 12/01/2026, 2:14:49 AM    WARN [ConsultarAsistentePersonalUseCase] La IA afirmó haber realizado una acción; se entrega el contenido aprobado
-PASS src/modulos/documentos/__tests__/controlador.spec.ts
-PASS src/modulos/citas/__tests__/controlador.spec.ts
-PASS src/modulos/evaluaciones/__tests__/controlador.spec.ts
-PASS src/modulos/asistente/__tests__/asistente.spec.ts
-[Nest] 7275  - 12/01/2026, 2:14:50 AM    WARN [ConsultarAsistenteUseCase] La IA afirmó haber realizado una acción; se entrega el contenido aprobado
-PASS src/modulos/reportes/__tests__/reportes.spec.ts
-PASS src/modulos/notificaciones/__tests__/controlador.spec.ts
-PASS src/modulos/requisitos/__tests__/requisitos-cache.spec.ts
-PASS src/modulos/asistente/__tests__/controlador.spec.ts
-PASS src/configuracion/__tests__/aplicacion.spec.ts
-PASS src/modulos/expedientes/__tests__/controlador.spec.ts
-PASS src/modulos/postulantes/__tests__/controlador.spec.ts
-PASS src/modulos/pagos/__tests__/pagos.spec.ts
-PASS src/modulos/pagos/__tests__/controlador.spec.ts
-PASS src/modulos/requisitos/__tests__/controlador.spec.ts
-PASS src/modulos/expedientes/__tests__/expediente.spec.ts
-PASS src/modulos/salud/__tests__/salud.spec.ts
-PASS src/compartido/__tests__/seguridad.spec.ts
-PASS src/compartido/__tests__/filtro-errores.spec.ts
-PASS src/modulos/documentos/__tests__/documentos.spec.ts
-PASS src/modulos/postulantes/__tests__/api-peru-dni.spec.ts
-PASS src/modulos/expedientes/__tests__/revalidacion-y-duplicado.spec.ts
-[Nest] 7275  - 12/01/2026, 2:14:51 AM    WARN [ApiPeruDniAdapter] API Perú no validó el DNI 00000000: No se encontraron resultados
-[Nest] 7275  - 12/01/2026, 2:14:51 AM    WARN [ApiPeruDniAdapter] API Perú no validó el DNI 00000000: 500
-PASS src/modulos/citas/__tests__/citas.spec.ts
-[Nest] 7275  - 12/01/2026, 2:14:51 AM   ERROR [NotificadorCorreo] No se pudo enviar el correo a ana@correo.pe: Invalid login
-PASS src/modulos/notificaciones/__tests__/notificador-correo.spec.ts
-PASS src/modulos/notificaciones/__tests__/notificaciones.spec.ts
-[Nest] 7275  - 12/01/2026, 2:14:51 AM    WARN [NotificadorCorreo] SMTP no configurado: no se envió "Tu trámite avanzó" a ana@correo.pe
-PASS src/modulos/identidad/__tests__/identidad.spec.ts
-PASS src/modulos/evaluaciones/__tests__/casos-de-uso.spec.ts
-PASS src/modulos/asistente/__tests__/adaptador-ia-gemini.spec.ts
-[Nest] 7275  - 12/01/2026, 2:14:51 AM   ERROR [NotificadorBrevo] Brevo rechazó el correo a ana@correo.pe: HTTP 401
-[Nest] 7275  - 12/01/2026, 2:14:51 AM   ERROR [NotificadorBrevo] No se pudo enviar el correo a ana@correo.pe: timeout
-PASS src/modulos/notificaciones/__tests__/notificador-brevo.spec.ts
-PASS src/modulos/postulantes/__tests__/postulantes.spec.ts
-[Nest] 7275  - 12/01/2026, 2:14:51 AM    WARN [AdaptadorIAGemini] La IA respondió 429: cuota agotada
-[Nest] 7275  - 12/01/2026, 2:14:51 AM    WARN [AdaptadorIAGemini] No se pudo consultar la IA: timeout
-[Nest] 7275  - 12/01/2026, 2:14:51 AM    WARN [NotificadorBrevo] BREVO_API_KEY no configurada: no se envió "Tu trámite avanzó" a ana@correo.pe
-PASS src/modulos/asistente/__tests__/conversacion.spec.ts
-PASS src/modulos/evaluaciones/__tests__/evaluacion.spec.ts
+[33m[Nest] 285  - [39m12/04/2026, 5:24:02 PM [33m   WARN[39m [38;5;3m[ConsultarAsistenteUseCase] [39m[33mLa IA afirmó haber realizado una acción; se entrega el contenido aprobado[39m
+[33m[Nest] 285  - [39m12/04/2026, 5:24:02 PM [33m   WARN[39m [38;5;3m[ConsultarAsistentePersonalUseCase] [39m[33mLa IA afirmó haber realizado una acción; se entrega el contenido aprobado[39m
+[33m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [33m   WARN[39m [38;5;3m[AdaptadorIAGemini] [39m[33mLa IA respondió 429: cuota agotada[39m
+[33m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [33m   WARN[39m [38;5;3m[AdaptadorIAGemini] [39m[33mNo se pudo consultar la IA: timeout[39m
+[33m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [33m   WARN[39m [38;5;3m[ApiPeruDniAdapter] [39m[33mAPI Perú no validó el DNI 00000000: No se encontraron resultados[39m
+[33m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [33m   WARN[39m [38;5;3m[ApiPeruDniAdapter] [39m[33mAPI Perú no validó el DNI 00000000: 500[39m
+[33m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [33m   WARN[39m [38;5;3m[NotificadorBrevo] [39m[33mBREVO_API_KEY no configurada: no se envió "Tu trámite avanzó" a ana@correo.pe[39m
+[31m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [31m  ERROR[39m [38;5;3m[NotificadorBrevo] [39m[31mBrevo rechazó el correo a ana@correo.pe: HTTP 401[39m
+[31m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [31m  ERROR[39m [38;5;3m[NotificadorBrevo] [39m[31mNo se pudo enviar el correo a ana@correo.pe: timeout[39m
+[33m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [33m   WARN[39m [38;5;3m[NotificadorCorreo] [39m[33mSMTP no configurado: no se envió "Tu trámite avanzó" a ana@correo.pe[39m
+[31m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [31m  ERROR[39m [38;5;3m[NotificadorCorreo] [39m[31mNo se pudo enviar el correo a ana@correo.pe: Invalid login[39m
 -------------------------------------------|---------|----------|---------|---------|-------------------------------------
 File                                       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                   
 -------------------------------------------|---------|----------|---------|---------|-------------------------------------
-All files                                  |   99.28 |    93.25 |   98.37 |   99.68 |                                     
+All files                                  |   99.23 |    93.12 |   98.28 |   99.62 |                                     
  compartido/dominio                        |     100 |      100 |     100 |     100 |                                     
   categoria.ts                             |     100 |      100 |     100 |     100 |                                     
   errores.ts                               |     100 |      100 |     100 |     100 |                                     
@@ -68,9 +31,9 @@ All files                                  |   99.28 |    93.25 |   98.37 |   99
   decoradores.ts                           |     100 |      100 |     100 |     100 |                                     
   guardas.ts                               |     100 |      100 |     100 |     100 |                                     
   jwt.strategy.ts                          |     100 |      100 |     100 |     100 |                                     
- configuracion                             |   95.94 |    40.74 |   89.47 |   97.05 |                                     
+ configuracion                             |      96 |    40.74 |   89.47 |    97.1 |                                     
   aplicacion.ts                            |   94.44 |      100 |      80 |   94.11 | 36                                  
-  base-de-datos.ts                         |   93.75 |        0 |       0 |   93.75 | 37                                  
+  base-de-datos.ts                         |   94.11 |        0 |       0 |   94.11 | 51                                  
   contrato-openapi.ts                      |    97.5 |       75 |     100 |     100 | 57-60,95                            
  modulos/asistente/aplicacion              |     100 |    96.77 |     100 |     100 |                                     
   casos-de-uso.ts                          |     100 |    96.77 |     100 |     100 | 195                                 
@@ -98,6 +61,14 @@ All files                                  |   99.28 |    93.25 |   98.37 |   99
   cupo.ts                                  |     100 |      100 |     100 |     100 |                                     
  modulos/citas/presentacion                |     100 |      100 |     100 |     100 |                                     
   citas.controller.ts                      |     100 |      100 |     100 |     100 |                                     
+ modulos/cuenta/aplicacion                 |   98.07 |     90.9 |      90 |   98.96 |                                     
+  mi-cuenta.use-case.ts                    |   98.14 |    92.85 |     100 |      98 | 36                                  
+  recuperar-clave.use-case.ts              |      98 |    88.88 |      75 |     100 | 45,74,82                            
+ modulos/cuenta/dominio                    |     100 |      100 |     100 |     100 |                                     
+  codigo-recuperacion.ts                   |     100 |      100 |     100 |     100 |                                     
+  contratos.ts                             |     100 |      100 |     100 |     100 |                                     
+ modulos/cuenta/presentacion               |     100 |      100 |     100 |     100 |                                     
+  cuenta.controller.ts                     |     100 |      100 |     100 |     100 |                                     
  modulos/documentos/aplicacion             |     100 |      100 |     100 |     100 |                                     
   casos-de-uso.ts                          |     100 |      100 |     100 |     100 |                                     
  modulos/documentos/dominio                |     100 |      100 |     100 |     100 |                                     
@@ -127,8 +98,9 @@ All files                                  |   99.28 |    93.25 |   98.37 |   99
   plazo.ts                                 |     100 |      100 |     100 |     100 |                                     
  modulos/expedientes/presentacion          |   90.47 |      100 |      75 |     100 |                                     
   expedientes.controller.ts                |   90.47 |      100 |      75 |     100 |                                     
- modulos/identidad/aplicacion              |     100 |      100 |     100 |     100 |                                     
+ modulos/identidad/aplicacion              |   99.03 |    93.22 |     100 |   98.83 |                                     
   cambiar-rol.use-case.ts                  |     100 |      100 |     100 |     100 |                                     
+  gestionar-personal.use-case.ts           |   98.52 |    90.47 |     100 |   98.18 | 64                                  
   iniciar-sesion.use-case.ts               |     100 |      100 |     100 |     100 |                                     
  modulos/identidad/dominio                 |     100 |      100 |     100 |     100 |                                     
   contratos.ts                             |     100 |      100 |     100 |     100 |                                     
@@ -137,8 +109,8 @@ All files                                  |   99.28 |    93.25 |   98.37 |   99
   adaptadores.ts                           |     100 |      100 |     100 |     100 |                                     
  modulos/identidad/presentacion            |     100 |      100 |     100 |     100 |                                     
   identidad.controller.ts                  |     100 |      100 |     100 |     100 |                                     
- modulos/notificaciones/aplicacion         |     100 |       80 |     100 |     100 |                                     
-  notificar.listener.ts                    |     100 |       80 |     100 |     100 | 19-22                               
+ modulos/notificaciones/aplicacion         |     100 |    85.71 |     100 |     100 |                                     
+  notificar.listener.ts                    |     100 |    85.71 |     100 |     100 | 19-22                               
  modulos/notificaciones/dominio            |     100 |      100 |     100 |     100 |                                     
   servicio-notificaciones.ts               |     100 |      100 |     100 |     100 |                                     
  modulos/notificaciones/infraestructura    |     100 |       90 |     100 |     100 |                                     
@@ -166,7 +138,7 @@ All files                                  |   99.28 |    93.25 |   98.37 |   99
   casos-de-uso.ts                          |     100 |      100 |     100 |     100 |                                     
  modulos/reportes/dominio                  |     100 |    95.45 |     100 |     100 |                                     
   contratos.ts                             |     100 |      100 |     100 |     100 |                                     
-  reporte.ts                               |     100 |    95.45 |     100 |     100 | 21                                  
+  reporte.ts                               |     100 |    95.45 |     100 |     100 | 24                                  
  modulos/reportes/presentacion             |     100 |      100 |     100 |     100 |                                     
   reportes.controller.ts                   |     100 |      100 |     100 |     100 |                                     
  modulos/requisitos/dominio                |     100 |      100 |     100 |     100 |                                     
@@ -187,14 +159,14 @@ All files                                  |   99.28 |    93.25 |   98.37 |   99
 -------------------------------------------|---------|----------|---------|---------|-------------------------------------
 
 =============================== Coverage summary ===============================
-Statements   : 99.28% ( 2211/2227 )
-Branches     : 93.25% ( 746/800 )
-Functions    : 98.37% ( 424/431 )
-Lines        : 99.68% ( 1875/1881 )
+Statements   : 99.23% ( 2458/2477 )
+Branches     : 93.12% ( 854/917 )
+Functions    : 98.28% ( 458/466 )
+Lines        : 99.62% ( 2098/2106 )
 ================================================================================
 
-Test Suites: 37 passed, 37 total
-Tests:       284 passed, 284 total
+Test Suites: 40 passed, 40 total
+Tests:       306 passed, 306 total
 Snapshots:   0 total
-Time:        7.38 s
+Time:        7.753 s, estimated 18 s
 Ran all test suites.

@@ -8932,6 +8932,769 @@
           }
         }
       ]
+    },
+    {
+      "name": "13 · Mi cuenta y cuentas del personal (RF28, RF16)",
+      "description": "Datos propios, cambio de contraseña, recuperación por correo y altas del personal con clave temporal. Crea una cuenta con nombre único en cada corrida.",
+      "item": [
+        {
+          "name": "Mi cuenta del postulante",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"debeCambiarClave\":{\"type\":\"boolean\"},\"postulante\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"dni\":{\"type\":\"string\"},\"nombres\":{\"type\":\"string\"},\"apellidos\":{\"type\":\"string\"},\"correo\":{\"type\":\"string\"},\"celular\":{\"type\":\"string\"}},\"required\":[\"dni\",\"nombres\",\"apellidos\",\"correo\",\"celular\"],\"additionalProperties\":false},{\"type\":\"null\"}]}},\"required\":[\"usuario\",\"nombre\",\"rol\",\"debeCambiarClave\",\"postulante\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Trae sus datos de postulante', () => pm.expect(cuerpo.postulante).to.be.an('object'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cuenta",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cuenta"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPostulante}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mi cuenta del gestor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"debeCambiarClave\":{\"type\":\"boolean\"},\"postulante\":{\"anyOf\":[{\"type\":\"object\",\"properties\":{\"dni\":{\"type\":\"string\"},\"nombres\":{\"type\":\"string\"},\"apellidos\":{\"type\":\"string\"},\"correo\":{\"type\":\"string\"},\"celular\":{\"type\":\"string\"}},\"required\":[\"dni\",\"nombres\",\"apellidos\",\"correo\",\"celular\"],\"additionalProperties\":false},{\"type\":\"null\"}]}},\"required\":[\"usuario\",\"nombre\",\"rol\",\"debeCambiarClave\",\"postulante\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cuenta",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cuenta"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenGestor}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Mi cuenta sin token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401', () => pm.response.to.have.status(401));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (401)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/cuenta",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cuenta"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "No deja cambiar los nombres",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400', () => pm.response.to.have.status(400));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (400)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/cuenta/contacto",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cuenta",
+                "contacto"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenPostulante}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"correo\": \"otro@correo.pe\",\n  \"celular\": \"912000111\",\n  \"nombres\": \"OTRO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Contraseña actual equivocada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (422)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/cuenta/clave",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cuenta",
+                "clave"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenGestor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claveActual\": \"equivocada\",\n  \"claveNueva\": \"Segunda2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Recuperar con un DNI que no existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"mensaje\":{\"type\":\"string\"}},\"required\":[\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('No revela si la cuenta existe', () => pm.expect(cuerpo.mensaje).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/recuperacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "recuperacion"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"99999998\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Código de recuperación inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (422)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/recuperacion/confirmar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "recuperacion",
+                "confirmar"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dni\": \"99999998\",\n  \"codigo\": \"000000\",\n  \"claveNueva\": \"Tercera2026\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "El gestor no crea cuentas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (403)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenGestor}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"intruso\",\n  \"nombre\": \"Cuenta Intrusa\",\n  \"rol\": \"GESTOR\",\n  \"claveAdmin\": \"demo123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Crear cuenta con la clave del admin equivocada",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 422', () => pm.response.to.have.status(422));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (422)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"gestor{{numeroOperacion}}\",\n  \"nombre\": \"Gestora de Prueba\",\n  \"rol\": \"GESTOR\",\n  \"claveAdmin\": \"mala\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Crear cuenta de gestor",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"claveTemporal\":{\"type\":\"string\"}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"claveTemporal\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (201)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.collectionVariables.set('personalId', cuerpo.id);",
+                  "pm.collectionVariables.set('claveTemporal', cuerpo.claveTemporal);",
+                  "pm.test('Clave temporal en tres bloques de 4', () => pm.expect(cuerpo.claveTemporal).to.match(/^[A-Za-z0-9]{4}-[A-Za-z0-9]{4}-[A-Za-z0-9]{4}$/));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"gestor{{numeroOperacion}}\",\n  \"nombre\": \"Gestora de Prueba\",\n  \"rol\": \"GESTOR\",\n  \"claveAdmin\": \"demo123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Usuario repetido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 409', () => pm.response.to.have.status(409));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (409)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"gestor{{numeroOperacion}}\",\n  \"nombre\": \"Gestora de Prueba\",\n  \"rol\": \"GESTOR\",\n  \"claveAdmin\": \"demo123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Entrar con la clave temporal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"token\":{\"type\":\"string\"},\"usuario\":{\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"nombre\":{\"type\":\"string\"},\"rol\":{\"type\":\"string\",\"enum\":[\"POSTULANTE\",\"GESTOR\",\"EVALUADOR\",\"SUPERVISOR\",\"ADMINISTRADOR\"]},\"postulanteId\":{\"type\":[\"number\",\"null\"]},\"debeCambiarClave\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"usuario\",\"nombre\",\"rol\",\"postulanteId\",\"debeCambiarClave\"],\"additionalProperties\":false}},\"required\":[\"token\",\"usuario\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.collectionVariables.set('tokenTemporal', cuerpo.token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"usuario\": \"gestor{{numeroOperacion}}\",\n  \"clave\": \"{{claveTemporal}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Con clave temporal solo ve «Mi cuenta»",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 403', () => pm.response.to.have.status(403));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"estado\":{\"type\":\"number\"},\"error\":{\"type\":\"string\"},\"mensaje\":{\"type\":\"string\"},\"detalles\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"estado\",\"error\",\"mensaje\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (403)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Mensaje: Debes cambiar tu contraseña temporal', () => pm.expect(cuerpo.mensaje).to.include('Debes cambiar tu contraseña temporal'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenTemporal}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Restablecer con clave temporal",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"claveTemporal\":{\"type\":\"string\"}},\"required\":[\"claveTemporal\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{personalId}}/clave-temporal",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{personalId}}",
+                "clave-temporal"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"claveAdmin\": \"demo123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Desactivar la cuenta",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Responde en menos de 1 s (EQ-03)', () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "const esquema = {\"type\":\"object\",\"properties\":{\"id\":{\"type\":\"number\"},\"usuario\":{\"type\":\"string\"},\"activo\":{\"type\":\"boolean\"}},\"required\":[\"id\",\"usuario\",\"activo\"],\"additionalProperties\":false};",
+                  "pm.test('Cumple el contrato OpenAPI (200)', () => pm.response.to.have.jsonSchema(esquema));",
+                  "const cuerpo = pm.response.json();",
+                  "pm.test('Queda inactiva', () => pm.expect(cuerpo.activo).to.eql(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{personalId}}/estado",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{personalId}}",
+                "estado"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenAdmin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": false,\n  \"claveAdmin\": \"demo123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   ],
   "variable": []

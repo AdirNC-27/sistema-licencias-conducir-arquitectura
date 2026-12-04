@@ -4,58 +4,58 @@ Sistema de Licencias Clase B · API
 
 ❏ 01 · Inicio de sesión (RF01)
 ↳ Postulante 45892014
-  POST http://localhost:3000/api/auth/login [200 OK, 652B, 134ms]
+  POST http://localhost:3000/api/auth/login [200 OK, 677B, 106ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Rol POSTULANTE
 
 ↳ Postulante 70123456
-  POST http://localhost:3000/api/auth/login [200 OK, 652B, 94ms]
+  POST http://localhost:3000/api/auth/login [200 OK, 677B, 72ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
 
 ↳ Personal: gestor
-  POST http://localhost:3000/api/auth/login [200 OK, 669B, 93ms]
+  POST http://localhost:3000/api/auth/login [200 OK, 694B, 71ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
 
 ↳ Personal: evaluador
-  POST http://localhost:3000/api/auth/login [200 OK, 655B, 92ms]
+  POST http://localhost:3000/api/auth/login [200 OK, 680B, 71ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
 
 ↳ Personal: supervisor
-  POST http://localhost:3000/api/auth/login [200 OK, 666B, 93ms]
+  POST http://localhost:3000/api/auth/login [200 OK, 691B, 73ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
 
 ↳ Personal: admin
-  POST http://localhost:3000/api/auth/login [200 OK, 683B, 92ms]
+  POST http://localhost:3000/api/auth/login [200 OK, 708B, 71ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
 
 ↳ Clave incorrecta
-  POST http://localhost:3000/api/auth/login [401 Unauthorized, 366B, 91ms]
+  POST http://localhost:3000/api/auth/login [401 Unauthorized, 366B, 72ms]
   ✓  Responde 401
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (401)
   ✓  Mensaje: Usuario o contraseña incorrectos
 
 ↳ Sin datos
-  POST http://localhost:3000/api/auth/login [400 Bad Request, 466B, 5ms]
+  POST http://localhost:3000/api/auth/login [400 Bad Request, 466B, 4ms]
   ✓  Responde 400
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (400)
   ✓  Explica cada dato faltante
 
 ↳ Usuario del token
-  GET http://localhost:3000/api/auth/yo [200 OK, 363B, 6ms]
+  GET http://localhost:3000/api/auth/yo [200 OK, 388B, 4ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -63,14 +63,14 @@ Sistema de Licencias Clase B · API
 
 ❏ 02 · Requisitos del TUPA (RF22)
 ↳ Moto II-B
-  GET http://localhost:3000/api/requisitos?categoria=II-B [200 OK, 1.15kB, 8ms]
+  GET http://localhost:3000/api/requisitos?categoria=II-B [200 OK, 1.15kB, 5ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Tasa S/ 69.90
 
 ↳ Mototaxi II-C
-  GET http://localhost:3000/api/requisitos?categoria=II-C [200 OK, 1.4kB, 4ms]
+  GET http://localhost:3000/api/requisitos?categoria=II-C [200 OK, 1.4kB, 5ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -78,14 +78,14 @@ Sistema de Licencias Clase B · API
   ✓  Pide la constancia COFIPRO
 
 ↳ Categoría inexistente
-  GET http://localhost:3000/api/requisitos?categoria=II-X [400 Bad Request, 418B, 3ms]
+  GET http://localhost:3000/api/requisitos?categoria=II-X [400 Bad Request, 418B, 2ms]
   ✓  Responde 400
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (400)
 
 ❏ 03 · Expediente y seguimiento (RF02, RF10)
 ↳ Iniciar trámite II-C
-  POST http://localhost:3000/api/expedientes [201 Created, 658B, 17ms]
+  POST http://localhost:3000/api/expedientes [201 Created, 658B, 15ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
@@ -93,7 +93,7 @@ Sistema de Licencias Clase B · API
   ✓  Plazo de 10 días hábiles
 
 ↳ Segundo trámite en curso
-  POST http://localhost:3000/api/expedientes [409 Conflict, 346B, 4ms]
+  POST http://localhost:3000/api/expedientes [409 Conflict, 346B, 5ms]
   ✓  Responde 409
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (409)
@@ -107,14 +107,14 @@ Sistema de Licencias Clase B · API
   ✓  Explica el error en español
 
 ↳ Cambiar a II-B por error de elección
-  PATCH http://localhost:3000/api/expedientes/1/categoria [200 OK, 653B, 7ms]
+  PATCH http://localhost:3000/api/expedientes/1/categoria [200 OK, 653B, 5ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Queda en II-B y sigue en documentos
 
 ↳ Cambiar a la misma categoría
-  PATCH http://localhost:3000/api/expedientes/1/categoria [422 Unprocessable Entity, 373B, 6ms]
+  PATCH http://localhost:3000/api/expedientes/1/categoria [422 Unprocessable Entity, 373B, 3ms]
   ✓  Responde 422
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (422)
@@ -127,20 +127,20 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (400)
 
 ↳ El gestor no cambia la categoría
-  PATCH http://localhost:3000/api/expedientes/1/categoria [403 Forbidden, 362B, 3ms]
+  PATCH http://localhost:3000/api/expedientes/1/categoria [403 Forbidden, 362B, 2ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Volver a II-C
-  PATCH http://localhost:3000/api/expedientes/1/categoria [200 OK, 653B, 11ms]
+  PATCH http://localhost:3000/api/expedientes/1/categoria [200 OK, 653B, 26ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Vuelve a II-C
 
 ↳ Mis trámites
-  GET http://localhost:3000/api/expedientes/mios [200 OK, 655B, 5ms]
+  GET http://localhost:3000/api/expedientes/mios [200 OK, 655B, 7ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -154,33 +154,33 @@ Sistema de Licencias Clase B · API
   ✓  El expediente está en DOCUMENTOS
 
 ↳ Expediente inexistente
-  GET http://localhost:3000/api/expedientes/999999 [404 Not Found, 358B, 4ms]
+  GET http://localhost:3000/api/expedientes/999999 [404 Not Found, 358B, 3ms]
   ✓  Responde 404
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (404)
 
 ↳ Identificador no numérico
-  GET http://localhost:3000/api/expedientes/abc [400 Bad Request, 436B, 3ms]
+  GET http://localhost:3000/api/expedientes/abc [400 Bad Request, 436B, 2ms]
   ✓  Responde 400
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (400)
 
 ↳ Postulante 2 inicia su trámite II-B
-  POST http://localhost:3000/api/expedientes [201 Created, 658B, 7ms]
+  POST http://localhost:3000/api/expedientes [201 Created, 658B, 5ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
 
 ↳ Postulante 2 adjunta su fotografía
-  POST http://localhost:3000/api/expedientes/2/documentos (node:7681) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
+  POST http://localhost:3000/api/expedientes/2/documentos (node:1786) [DEP0044] DeprecationWarning: The `util.isArray` API is deprecated. Please use `Array.isArray()` instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
-[201 Created, 349B, 16ms]
+[201 Created, 349B, 13ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
 
 ↳ Bandeja del gestor
-  GET http://localhost:3000/api/expedientes?etapa=DOCUMENTOS&pagina=1&tamano=20 [200 OK, 1.09kB, 3ms]
+  GET http://localhost:3000/api/expedientes?etapa=DOCUMENTOS&pagina=1&tamano=20 [200 OK, 1.09kB, 4ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -188,35 +188,35 @@ Sistema de Licencias Clase B · API
 
 ❏ 04 · Documentos (RF03, RF04)
 ↳ Formato no permitido
-  POST http://localhost:3000/api/expedientes/1/documentos [422 Unprocessable Entity, 362B, 5ms]
+  POST http://localhost:3000/api/expedientes/1/documentos [422 Unprocessable Entity, 362B, 4ms]
   ✓  Responde 422
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (422)
   ✓  Mensaje: Solo se aceptan PDF, JPG o PNG
 
 ↳ Certificado sin fecha de emisión
-  POST http://localhost:3000/api/expedientes/1/documentos [422 Unprocessable Entity, 376B, 6ms]
+  POST http://localhost:3000/api/expedientes/1/documentos [422 Unprocessable Entity, 376B, 4ms]
   ✓  Responde 422
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (422)
   ✓  Mensaje: Indique la fecha de emisión
 
 ↳ Adjuntar DECLARACION_JURADA
-  POST http://localhost:3000/api/expedientes/1/documentos [201 Created, 357B, 8ms]
+  POST http://localhost:3000/api/expedientes/1/documentos [201 Created, 357B, 5ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
   ✓  Queda PENDIENTE
 
 ↳ Adjuntar CERTIFICADO_MEDICO
-  POST http://localhost:3000/api/expedientes/1/documentos [201 Created, 357B, 11ms]
+  POST http://localhost:3000/api/expedientes/1/documentos [201 Created, 357B, 15ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
   ✓  Queda PENDIENTE
 
 ↳ Adjuntar FOTOGRAFIA
-  POST http://localhost:3000/api/expedientes/1/documentos [201 Created, 349B, 10ms]
+  POST http://localhost:3000/api/expedientes/1/documentos [201 Created, 349B, 9ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
@@ -230,20 +230,20 @@ Sistema de Licencias Clase B · API
   ✓  Queda PENDIENTE
 
 ↳ Documentos del expediente
-  GET http://localhost:3000/api/expedientes/1/documentos [200 OK, 630B, 4ms]
+  GET http://localhost:3000/api/expedientes/1/documentos [200 OK, 630B, 3ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Los 4 documentos
 
 ↳ El gestor abre el archivo
-  GET http://localhost:3000/api/documentos/3/archivo [200 OK, 492B, 5ms]
+  GET http://localhost:3000/api/documentos/3/archivo [200 OK, 492B, 4ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Es un PDF
 
 ↳ Observar sin motivo
-  PATCH http://localhost:3000/api/documentos/4/revision [422 Unprocessable Entity, 368B, 4ms]
+  PATCH http://localhost:3000/api/documentos/4/revision [422 Unprocessable Entity, 368B, 3ms]
   ✓  Responde 422
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (422)
@@ -256,35 +256,35 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Aprobar DECLARACION_JURADA
-  PATCH http://localhost:3000/api/documentos/2/revision [200 OK, 379B, 8ms]
+  PATCH http://localhost:3000/api/documentos/2/revision [200 OK, 379B, 6ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Aprobado
 
 ↳ Aprobar CERTIFICADO_MEDICO
-  PATCH http://localhost:3000/api/documentos/3/revision [200 OK, 379B, 8ms]
+  PATCH http://localhost:3000/api/documentos/3/revision [200 OK, 379B, 6ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Aprobado
 
 ↳ Aprobar FOTOGRAFIA
-  PATCH http://localhost:3000/api/documentos/4/revision [200 OK, 371B, 10ms]
+  PATCH http://localhost:3000/api/documentos/4/revision [200 OK, 371B, 5ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Aprobado
 
 ↳ Aprobar CONSTANCIA_COFIPRO
-  PATCH http://localhost:3000/api/documentos/5/revision [200 OK, 378B, 10ms]
+  PATCH http://localhost:3000/api/documentos/5/revision [200 OK, 378B, 6ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Con el último aprobado, el expediente queda completo
 
 ↳ El expediente pasa a PAGO
-  GET http://localhost:3000/api/expedientes/1 [200 OK, 647B, 3ms]
+  GET http://localhost:3000/api/expedientes/1 [200 OK, 647B, 6ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -305,20 +305,20 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (422)
 
 ↳ Registrar el recibo
-  POST http://localhost:3000/api/expedientes/1/pagos [201 Created, 413B, 9ms]
+  POST http://localhost:3000/api/expedientes/1/pagos [201 Created, 413B, 7ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
   ✓  Queda PENDIENTE
 
 ↳ Segundo recibo pendiente
-  POST http://localhost:3000/api/expedientes/1/pagos [409 Conflict, 360B, 4ms]
+  POST http://localhost:3000/api/expedientes/1/pagos [409 Conflict, 360B, 5ms]
   ✓  Responde 409
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (409)
 
 ↳ El gestor verifica el pago
-  PATCH http://localhost:3000/api/pagos/1/verificacion [200 OK, 409B, 8ms]
+  PATCH http://localhost:3000/api/pagos/1/verificacion [200 OK, 409B, 7ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -353,7 +353,7 @@ Sistema de Licencias Clase B · API
   ✓  Mensaje: Ya existe un horario de conocimientos
 
 ↳ Conocimientos en jueves
-  POST http://localhost:3000/api/cupos [422 Unprocessable Entity, 398B, 2ms]
+  POST http://localhost:3000/api/cupos [422 Unprocessable Entity, 398B, 3ms]
   ✓  Responde 422
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (422)
@@ -366,13 +366,13 @@ Sistema de Licencias Clase B · API
   ✓  Incluye el horario nuevo
 
 ↳ Reservar la cita de conocimientos
-  POST http://localhost:3000/api/expedientes/1/citas [201 Created, 348B, 14ms]
+  POST http://localhost:3000/api/expedientes/1/citas [201 Created, 348B, 9ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
 
 ↳ Citas del expediente
-  GET http://localhost:3000/api/expedientes/1/citas [200 OK, 328B, 5ms]
+  GET http://localhost:3000/api/expedientes/1/citas [200 OK, 328B, 4ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -387,13 +387,13 @@ Sistema de Licencias Clase B · API
 
 ❏ 07 · Evaluaciones (RF08, RF09, EQ-09)
 ↳ Un postulante no registra notas
-  POST http://localhost:3000/api/expedientes/1/evaluaciones/CONOCIMIENTOS/resultado [403 Forbidden, 362B, 2ms]
+  POST http://localhost:3000/api/expedientes/1/evaluaciones/CONOCIMIENTOS/resultado [403 Forbidden, 362B, 4ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Nota fuera de rango
-  POST http://localhost:3000/api/expedientes/1/evaluaciones/CONOCIMIENTOS/resultado [400 Bad Request, 404B, 3ms]
+  POST http://localhost:3000/api/expedientes/1/evaluaciones/CONOCIMIENTOS/resultado [400 Bad Request, 404B, 2ms]
   ✓  Responde 400
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (400)
@@ -407,28 +407,28 @@ Sistema de Licencias Clase B · API
   ✓  REGISTRADO, aún sin bloquear
 
 ↳ Corregir antes de validar
-  PATCH http://localhost:3000/api/evaluaciones/1/resultado [200 OK, 468B, 7ms]
+  PATCH http://localhost:3000/api/evaluaciones/1/resultado [200 OK, 468B, 6ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Nota corregida
 
 ↳ Resultados por validar
-  GET http://localhost:3000/api/evaluaciones/por-validar [200 OK, 470B, 4ms]
+  GET http://localhost:3000/api/evaluaciones/por-validar [200 OK, 470B, 3ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Incluye la evaluación
 
 ↳ Validar y bloquear
-  POST http://localhost:3000/api/evaluaciones/1/validacion [200 OK, 528B, 9ms]
+  POST http://localhost:3000/api/evaluaciones/1/validacion [200 OK, 528B, 6ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Queda bloqueada
 
 ↳ Corregir un resultado validado (EQ-09)
-  PATCH http://localhost:3000/api/evaluaciones/1/resultado [409 Conflict, 399B, 5ms]
+  PATCH http://localhost:3000/api/evaluaciones/1/resultado [409 Conflict, 399B, 4ms]
   ✓  Responde 409
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (409)
@@ -440,7 +440,7 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (409)
 
 ↳ El postulante ve su historial, no el resultado interno (RF19)
-  GET http://localhost:3000/api/expedientes/1/evaluaciones [200 OK, 482B, 5ms]
+  GET http://localhost:3000/api/expedientes/1/evaluaciones [200 OK, 482B, 4ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -465,13 +465,13 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (201)
 
 ↳ Validar manejo
-  POST http://localhost:3000/api/evaluaciones/2/validacion [200 OK, 521B, 9ms]
+  POST http://localhost:3000/api/evaluaciones/2/validacion [200 OK, 521B, 8ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
 
 ↳ El expediente pasa a EMISION
-  GET http://localhost:3000/api/expedientes/1 [200 OK, 650B, 2ms]
+  GET http://localhost:3000/api/expedientes/1 [200 OK, 650B, 3ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -479,7 +479,7 @@ Sistema de Licencias Clase B · API
 
 ❏ 08 · Revisión, emisión, avisos y auditoría (RF11, RF12, RF13, RF16, RF17, RF24, RF27, EQ-07)
 ↳ Revisión: faltan las verificaciones
-  GET http://localhost:3000/api/expedientes/1/revision [200 OK, 670B, 6ms]
+  GET http://localhost:3000/api/expedientes/1/revision [200 OK, 670B, 5ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -493,32 +493,32 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Emitir sin verificaciones (RF24)
-  PATCH http://localhost:3000/api/expedientes/1/emision [422 Unprocessable Entity, 537B, 4ms]
+  PATCH http://localhost:3000/api/expedientes/1/emision [422 Unprocessable Entity, 537B, 5ms]
   ✓  Responde 422
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (422)
   ✓  Mensaje: Falta verificar
 
 ↳ Certificado médico en el SNC: conforme
-  POST http://localhost:3000/api/expedientes/1/verificaciones [201 Created, 449B, 13ms]
+  POST http://localhost:3000/api/expedientes/1/verificaciones [201 Created, 449B, 9ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
 
 ↳ COFIPRO en el SNC: conforme
-  POST http://localhost:3000/api/expedientes/1/verificaciones [201 Created, 404B, 5ms]
+  POST http://localhost:3000/api/expedientes/1/verificaciones [201 Created, 404B, 4ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
 
 ↳ No conforme sin detalle
-  POST http://localhost:3000/api/expedientes/1/verificaciones [422 Unprocessable Entity, 375B, 4ms]
+  POST http://localhost:3000/api/expedientes/1/verificaciones [422 Unprocessable Entity, 375B, 3ms]
   ✓  Responde 422
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (422)
 
 ↳ Sanciones: papeleta pendiente (RF27)
-  POST http://localhost:3000/api/expedientes/1/verificaciones [201 Created, 449B, 5ms]
+  POST http://localhost:3000/api/expedientes/1/verificaciones [201 Created, 449B, 4ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
@@ -531,7 +531,7 @@ Sistema de Licencias Clase B · API
   ✓  Mensaje: No conforme
 
 ↳ Sanciones: papeleta pagada
-  POST http://localhost:3000/api/expedientes/1/verificaciones [201 Created, 422B, 6ms]
+  POST http://localhost:3000/api/expedientes/1/verificaciones [201 Created, 422B, 5ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
@@ -543,104 +543,104 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ El supervisor observa el expediente (RF11)
-  POST http://localhost:3000/api/expedientes/1/observaciones [201 Created, 479B, 10ms]
+  POST http://localhost:3000/api/expedientes/1/observaciones [201 Created, 479B, 7ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
   ✓  Queda ABIERTA
 
 ↳ Segunda observación abierta
-  POST http://localhost:3000/api/expedientes/1/observaciones [409 Conflict, 369B, 5ms]
+  POST http://localhost:3000/api/expedientes/1/observaciones [409 Conflict, 369B, 4ms]
   ✓  Responde 409
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (409)
 
 ↳ Expedientes devueltos al gestor
-  GET http://localhost:3000/api/observaciones/abiertas [200 OK, 512B, 15ms]
+  GET http://localhost:3000/api/observaciones/abiertas [200 OK, 512B, 3ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Aparece el expediente observado
 
 ↳ Con observación abierta no se emite
-  PATCH http://localhost:3000/api/expedientes/1/emision [422 Unprocessable Entity, 415B, 5ms]
+  PATCH http://localhost:3000/api/expedientes/1/emision [422 Unprocessable Entity, 415B, 3ms]
   ✓  Responde 422
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (422)
   ✓  Mensaje: observación
 
 ↳ El gestor atiende la observación
-  PATCH http://localhost:3000/api/observaciones/1/atencion [200 OK, 549B, 5ms]
+  PATCH http://localhost:3000/api/observaciones/1/atencion [200 OK, 549B, 4ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Queda ATENDIDA
 
 ↳ Atender dos veces
-  PATCH http://localhost:3000/api/observaciones/1/atencion [409 Conflict, 348B, 4ms]
+  PATCH http://localhost:3000/api/observaciones/1/atencion [409 Conflict, 348B, 2ms]
   ✓  Responde 409
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (409)
 
 ↳ Revisión: lista para emitir
-  GET http://localhost:3000/api/expedientes/1/revision [200 OK, 1.45kB, 6ms]
+  GET http://localhost:3000/api/expedientes/1/revision [200 OK, 1.45kB, 7ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Sin pendientes
 
 ↳ El gestor no autoriza la emisión
-  PATCH http://localhost:3000/api/expedientes/1/emision [403 Forbidden, 362B, 2ms]
+  PATCH http://localhost:3000/api/expedientes/1/emision [403 Forbidden, 362B, 1ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Autorizar la emisión
-  PATCH http://localhost:3000/api/expedientes/1/emision [200 OK, 321B, 7ms]
+  PATCH http://localhost:3000/api/expedientes/1/emision [200 OK, 321B, 4ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  El expediente está en EMITIDA
 
 ↳ Autorizar dos veces
-  PATCH http://localhost:3000/api/expedientes/1/emision [409 Conflict, 388B, 3ms]
+  PATCH http://localhost:3000/api/expedientes/1/emision [409 Conflict, 388B, 2ms]
   ✓  Responde 409
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (409)
 
 ↳ Licencia aún no registrada
-  GET http://localhost:3000/api/expedientes/1/licencia [404 Not Found, 362B, 4ms]
+  GET http://localhost:3000/api/expedientes/1/licencia [404 Not Found, 362B, 3ms]
   ✓  Responde 404
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (404)
 
 ↳ Registrar la licencia para el SNC (RF24)
-  POST http://localhost:3000/api/expedientes/1/licencia [201 Created, 360B, 10ms]
+  POST http://localhost:3000/api/expedientes/1/licencia [201 Created, 360B, 5ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
   ✓  Número en mayúsculas
 
 ↳ Registrar la licencia dos veces
-  POST http://localhost:3000/api/expedientes/1/licencia [409 Conflict, 366B, 4ms]
+  POST http://localhost:3000/api/expedientes/1/licencia [409 Conflict, 366B, 5ms]
   ✓  Responde 409
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (409)
 
 ↳ El postulante ve su licencia
-  GET http://localhost:3000/api/expedientes/1/licencia [200 OK, 355B, 6ms]
+  GET http://localhost:3000/api/expedientes/1/licencia [200 OK, 355B, 3ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
 
 ↳ Otro postulante no ve la licencia (EQ-02)
-  GET http://localhost:3000/api/expedientes/1/licencia [403 Forbidden, 356B, 4ms]
+  GET http://localhost:3000/api/expedientes/1/licencia [403 Forbidden, 356B, 3ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Avisos del postulante
-  GET http://localhost:3000/api/notificaciones/mias [200 OK, 2.5kB, 4ms]
+  GET http://localhost:3000/api/notificaciones/mias [200 OK, 2.5kB, 3ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -655,33 +655,33 @@ Sistema de Licencias Clase B · API
   ✓  La corrección quedó con su motivo (EQ-07)
 
 ↳ Cuentas del sistema
-  GET http://localhost:3000/api/usuarios [200 OK, 883B, 3ms]
+  GET http://localhost:3000/api/usuarios [200 OK, 1.03kB, 3ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
 
 ↳ Cambiar el rol del evaluador
-  PATCH http://localhost:3000/api/usuarios/2/rol [200 OK, 308B, 6ms]
+  PATCH http://localhost:3000/api/usuarios/2/rol [200 OK, 308B, 5ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Ahora es SUPERVISOR
 
 ↳ Devolver el rol de evaluador
-  PATCH http://localhost:3000/api/usuarios/2/rol [200 OK, 307B, 5ms]
+  PATCH http://localhost:3000/api/usuarios/2/rol [200 OK, 307B, 4ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
 
 ↳ Un postulante no pasa a personal
-  PATCH http://localhost:3000/api/usuarios/5/rol [422 Unprocessable Entity, 392B, 3ms]
+  PATCH http://localhost:3000/api/usuarios/5/rol [422 Unprocessable Entity, 392B, 4ms]
   ✓  Responde 422
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (422)
 
 ❏ 09 · Seguridad: autenticación y roles (EQ-01)
 ↳ Bandeja sin token
-  GET http://localhost:3000/api/expedientes [401 Unauthorized, 376B, 3ms]
+  GET http://localhost:3000/api/expedientes [401 Unauthorized, 376B, 2ms]
   ✓  Responde 401
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (401)
@@ -693,13 +693,13 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (401)
 
 ↳ Habilitar cupos sin token
-  POST http://localhost:3000/api/cupos [401 Unauthorized, 376B, 2ms]
+  POST http://localhost:3000/api/cupos [401 Unauthorized, 376B, 1ms]
   ✓  Responde 401
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (401)
 
 ↳ Token falso
-  GET http://localhost:3000/api/expedientes/mios [401 Unauthorized, 376B, 2ms]
+  GET http://localhost:3000/api/expedientes/mios [401 Unauthorized, 376B, 3ms]
   ✓  Responde 401
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (401)
@@ -723,7 +723,7 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Evaluador valida resultados
-  POST http://localhost:3000/api/evaluaciones/1/validacion [403 Forbidden, 362B, 2ms]
+  POST http://localhost:3000/api/evaluaciones/1/validacion [403 Forbidden, 362B, 1ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
@@ -736,25 +736,25 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 2 ve el expediente del otro
-  GET http://localhost:3000/api/expedientes/1 [403 Forbidden, 356B, 4ms]
+  GET http://localhost:3000/api/expedientes/1 [403 Forbidden, 356B, 3ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 1 ve los documentos del otro
-  GET http://localhost:3000/api/expedientes/2/documentos [403 Forbidden, 356B, 4ms]
+  GET http://localhost:3000/api/expedientes/2/documentos [403 Forbidden, 356B, 3ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 2 ve los documentos del otro
-  GET http://localhost:3000/api/expedientes/1/documentos [403 Forbidden, 356B, 3ms]
+  GET http://localhost:3000/api/expedientes/1/documentos [403 Forbidden, 356B, 2ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 1 ve los pagos del otro
-  GET http://localhost:3000/api/expedientes/2/pagos [403 Forbidden, 356B, 4ms]
+  GET http://localhost:3000/api/expedientes/2/pagos [403 Forbidden, 356B, 2ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
@@ -766,37 +766,37 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 1 ve las citas del otro
-  GET http://localhost:3000/api/expedientes/2/citas [403 Forbidden, 356B, 4ms]
+  GET http://localhost:3000/api/expedientes/2/citas [403 Forbidden, 356B, 3ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 2 ve las citas del otro
-  GET http://localhost:3000/api/expedientes/1/citas [403 Forbidden, 356B, 4ms]
+  GET http://localhost:3000/api/expedientes/1/citas [403 Forbidden, 356B, 2ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 1 ve las evaluaciones del otro
-  GET http://localhost:3000/api/expedientes/2/evaluaciones [403 Forbidden, 356B, 3ms]
+  GET http://localhost:3000/api/expedientes/2/evaluaciones [403 Forbidden, 356B, 2ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 2 ve las evaluaciones del otro
-  GET http://localhost:3000/api/expedientes/1/evaluaciones [403 Forbidden, 356B, 2ms]
+  GET http://localhost:3000/api/expedientes/1/evaluaciones [403 Forbidden, 356B, 3ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 1 ve los datos personales del otro
-  GET http://localhost:3000/api/postulantes/2 [403 Forbidden, 364B, 2ms]
+  GET http://localhost:3000/api/postulantes/2 [403 Forbidden, 364B, 1ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 2 ve los datos personales del otro
-  GET http://localhost:3000/api/postulantes/1 [403 Forbidden, 364B, 2ms]
+  GET http://localhost:3000/api/postulantes/1 [403 Forbidden, 364B, 1ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
@@ -808,7 +808,7 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 2 adjunta un documento del otro
-  POST http://localhost:3000/api/expedientes/1/documentos [403 Forbidden, 356B, 6ms]
+  POST http://localhost:3000/api/expedientes/1/documentos [403 Forbidden, 356B, 5ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
@@ -826,13 +826,13 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 1 reserva una cita del otro
-  POST http://localhost:3000/api/expedientes/2/citas [403 Forbidden, 356B, 4ms]
+  POST http://localhost:3000/api/expedientes/2/citas [403 Forbidden, 356B, 3ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 2 reserva una cita del otro
-  POST http://localhost:3000/api/expedientes/1/citas [403 Forbidden, 356B, 3ms]
+  POST http://localhost:3000/api/expedientes/1/citas [403 Forbidden, 356B, 2ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
@@ -844,14 +844,14 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Postulante 2 descarga un archivo del otro
-  GET http://localhost:3000/api/documentos/3/archivo [403 Forbidden, 356B, 5ms]
+  GET http://localhost:3000/api/documentos/3/archivo [403 Forbidden, 356B, 3ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ❏ 11 · Asistente virtual con la IA de orientación (RF14, RF15, HU25, EQ-08)
 ↳ Pregunta del trámite
-  POST http://localhost:3000/api/asistente/consultas [201 Created, 595B, 13ms]
+  POST http://localhost:3000/api/asistente/consultas [201 Created, 595B, 12ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
@@ -859,14 +859,14 @@ Sistema de Licencias Clase B · API
   ✓  Menciona la tasa de la II-C
 
 ↳ Estado del propio trámite
-  POST http://localhost:3000/api/asistente/consultas [201 Created, 767B, 13ms]
+  POST http://localhost:3000/api/asistente/consultas [201 Created, 767B, 9ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
   ✓  Responde con su expediente
 
 ↳ Pedido de acción: se deriva (0 acciones)
-  POST http://localhost:3000/api/asistente/consultas [201 Created, 617B, 5ms]
+  POST http://localhost:3000/api/asistente/consultas [201 Created, 617B, 4ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
@@ -880,7 +880,7 @@ Sistema de Licencias Clase B · API
   ✓  Derivada al gestor
 
 ↳ Pregunta vacía
-  POST http://localhost:3000/api/asistente/consultas [400 Bad Request, 408B, 2ms]
+  POST http://localhost:3000/api/asistente/consultas [400 Bad Request, 408B, 3ms]
   ✓  Responde 400
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (400)
@@ -892,52 +892,52 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Consultas derivadas al gestor
-  GET http://localhost:3000/api/asistente/derivadas [200 OK, 1.15kB, 5ms]
+  GET http://localhost:3000/api/asistente/derivadas [200 OK, 1.15kB, 4ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Incluye la consulta
 
 ↳ El postulante no ve la bandeja del gestor
-  GET http://localhost:3000/api/asistente/derivadas [403 Forbidden, 362B, 1ms]
+  GET http://localhost:3000/api/asistente/derivadas [403 Forbidden, 362B, 2ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ El gestor responde (RF15)
-  PATCH http://localhost:3000/api/asistente/consultas/4/respuesta [200 OK, 778B, 8ms]
+  PATCH http://localhost:3000/api/asistente/consultas/4/respuesta [200 OK, 778B, 5ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
 
 ↳ Responder dos veces
-  PATCH http://localhost:3000/api/asistente/consultas/4/respuesta [409 Conflict, 346B, 4ms]
+  PATCH http://localhost:3000/api/asistente/consultas/4/respuesta [409 Conflict, 346B, 5ms]
   ✓  Responde 409
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (409)
 
 ↳ Mi conversación
-  GET http://localhost:3000/api/asistente/consultas/mias [200 OK, 1.37kB, 3ms]
+  GET http://localhost:3000/api/asistente/consultas/mias [200 OK, 1.37kB, 2ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Ve la respuesta del gestor
 
 ↳ Contenido aprobado (HU25)
-  GET http://localhost:3000/api/asistente/contenidos [200 OK, 18.86kB, 5ms]
+  GET http://localhost:3000/api/asistente/contenidos [200 OK, 18.86kB, 3ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  25 contenidos iniciales o más
 
 ↳ Agregar contenido
-  POST http://localhost:3000/api/asistente/contenidos [201 Created, 459B, 5ms]
+  POST http://localhost:3000/api/asistente/contenidos [201 Created, 459B, 15ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
 
 ↳ Desactivar el contenido
-  PUT http://localhost:3000/api/asistente/contenidos/47 [200 OK, 448B, 7ms]
+  PUT http://localhost:3000/api/asistente/contenidos/47 [200 OK, 448B, 6ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -950,48 +950,48 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Pendientes del gestor
-  GET http://localhost:3000/api/asistente/pendientes [200 OK, 536B, 21ms]
+  GET http://localhost:3000/api/asistente/pendientes [200 OK, 536B, 7ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Lista con texto, ruta y urgencia
 
 ↳ Recordatorios del postulante
-  GET http://localhost:3000/api/asistente/pendientes [200 OK, 535B, 8ms]
+  GET http://localhost:3000/api/asistente/pendientes [200 OK, 535B, 7ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  Es una lista
 
 ↳ Sin sesión no hay pendientes
-  GET http://localhost:3000/api/asistente/pendientes [401 Unauthorized, 376B, 2ms]
+  GET http://localhost:3000/api/asistente/pendientes [401 Unauthorized, 376B, 1ms]
   ✓  Responde 401
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (401)
 
 ↳ El supervisor pregunta qué tiene pendiente
-  POST http://localhost:3000/api/asistente/personal/consultas [201 Created, 444B, 7ms]
+  POST http://localhost:3000/api/asistente/personal/consultas [201 Created, 444B, 5ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
   ✓  Responde con datos del sistema
 
 ↳ El gestor consulta un procedimiento
-  POST http://localhost:3000/api/asistente/personal/consultas [201 Created, 642B, 5ms]
+  POST http://localhost:3000/api/asistente/personal/consultas [201 Created, 642B, 4ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
   ✓  Procedimiento aprobado
 
 ↳ Pedido de acción del personal: no se ejecuta
-  POST http://localhost:3000/api/asistente/personal/consultas [201 Created, 781B, 3ms]
+  POST http://localhost:3000/api/asistente/personal/consultas [201 Created, 781B, 2ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
   ✓  Explica que no ejecuta acciones
 
 ↳ El postulante no usa el chat del personal
-  POST http://localhost:3000/api/asistente/personal/consultas [403 Forbidden, 362B, 2ms]
+  POST http://localhost:3000/api/asistente/personal/consultas [403 Forbidden, 362B, 1ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
@@ -1005,7 +1005,7 @@ Sistema de Licencias Clase B · API
   ✓  Mensaje: motivo del duplicado
 
 ↳ Solicitar duplicado por robo (RF26)
-  POST http://localhost:3000/api/expedientes [201 Created, 623B, 7ms]
+  POST http://localhost:3000/api/expedientes [201 Created, 623B, 6ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
@@ -1013,32 +1013,32 @@ Sistema de Licencias Clase B · API
   ✓  Plazo de 5 días hábiles
 
 ↳ Adjuntar la declaración jurada
-  POST http://localhost:3000/api/expedientes/3/documentos [201 Created, 357B, 9ms]
+  POST http://localhost:3000/api/expedientes/3/documentos [201 Created, 357B, 6ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
 
 ↳ El gestor aprueba la declaración: pasa a PAGO
-  PATCH http://localhost:3000/api/documentos/6/revision [200 OK, 378B, 10ms]
+  PATCH http://localhost:3000/api/documentos/6/revision [200 OK, 378B, 5ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
 
 ↳ Pago con la tasa de emisión
-  POST http://localhost:3000/api/expedientes/3/pagos [422 Unprocessable Entity, 370B, 3ms]
+  POST http://localhost:3000/api/expedientes/3/pagos [422 Unprocessable Entity, 370B, 4ms]
   ✓  Responde 422
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (422)
   ✓  Mensaje: S/ 38.10
 
 ↳ Pago de S/ 38.10
-  POST http://localhost:3000/api/expedientes/3/pagos [201 Created, 414B, 6ms]
+  POST http://localhost:3000/api/expedientes/3/pagos [201 Created, 414B, 5ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
 
 ↳ El gestor verifica el pago: pasa a EMISION
-  PATCH http://localhost:3000/api/pagos/2/verificacion [200 OK, 410B, 6ms]
+  PATCH http://localhost:3000/api/pagos/2/verificacion [200 OK, 410B, 4ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -1051,32 +1051,32 @@ Sistema de Licencias Clase B · API
   ✓  Verifica estado de la licencia y sanciones
 
 ↳ Rechazar sin verificación no conforme
-  PATCH http://localhost:3000/api/expedientes/3/rechazo [422 Unprocessable Entity, 403B, 7ms]
+  PATCH http://localhost:3000/api/expedientes/3/rechazo [422 Unprocessable Entity, 403B, 4ms]
   ✓  Responde 422
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (422)
   ✓  Mensaje: no conforme
 
 ↳ Récord: licencia retenida
-  POST http://localhost:3000/api/expedientes/3/verificaciones [201 Created, 438B, 6ms]
+  POST http://localhost:3000/api/expedientes/3/verificaciones [201 Created, 438B, 5ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
 
 ↳ El gestor no rechaza trámites
-  PATCH http://localhost:3000/api/expedientes/3/rechazo [403 Forbidden, 362B, 2ms]
+  PATCH http://localhost:3000/api/expedientes/3/rechazo [403 Forbidden, 362B, 3ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
 ↳ Rechazo con motivo corto
-  PATCH http://localhost:3000/api/expedientes/3/rechazo [400 Bad Request, 407B, 3ms]
+  PATCH http://localhost:3000/api/expedientes/3/rechazo [400 Bad Request, 407B, 2ms]
   ✓  Responde 400
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (400)
 
 ↳ El supervisor rechaza el duplicado
-  PATCH http://localhost:3000/api/expedientes/3/rechazo [200 OK, 445B, 10ms]
+  PATCH http://localhost:3000/api/expedientes/3/rechazo [200 OK, 445B, 8ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -1084,34 +1084,34 @@ Sistema de Licencias Clase B · API
   ✓  El motivo incluye la verificación
 
 ↳ Rechazar dos veces
-  PATCH http://localhost:3000/api/expedientes/3/rechazo [409 Conflict, 390B, 3ms]
+  PATCH http://localhost:3000/api/expedientes/3/rechazo [409 Conflict, 390B, 4ms]
   ✓  Responde 409
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (409)
 
 ↳ Requisitos de la revalidación
-  GET http://localhost:3000/api/requisitos?tramite=REVALIDACION&categoria=II-C [200 OK, 1.13kB, 4ms]
+  GET http://localhost:3000/api/requisitos?tramite=REVALIDACION&categoria=II-C [200 OK, 1.13kB, 2ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
   ✓  S/ 59.70 y 10 días hábiles
 
 ↳ Revalidación sin el número de licencia
-  POST http://localhost:3000/api/expedientes [422 Unprocessable Entity, 411B, 2ms]
+  POST http://localhost:3000/api/expedientes [422 Unprocessable Entity, 411B, 4ms]
   ✓  Responde 422
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (422)
   ✓  Mensaje: número de su licencia
 
 ↳ Solicitar la revalidación (RF25)
-  POST http://localhost:3000/api/expedientes [201 Created, 656B, 8ms]
+  POST http://localhost:3000/api/expedientes [201 Created, 656B, 6ms]
   ✓  Responde 201
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (201)
   ✓  Sin examen de manejo
 
 ↳ Reporte del periodo (RF18)
-  GET http://localhost:3000/api/reportes/resumen [200 OK, 1.15kB, 20ms]
+  GET http://localhost:3000/api/reportes/resumen [200 OK, 1.15kB, 16ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (200)
@@ -1120,7 +1120,7 @@ Sistema de Licencias Clase B · API
   ✓  Recaudado verificado mayor a cero
 
 ↳ Reporte en CSV
-  GET http://localhost:3000/api/reportes/resumen.csv [200 OK, 1.57kB, 6ms]
+  GET http://localhost:3000/api/reportes/resumen.csv [200 OK, 1.57kB, 5ms]
   ✓  Responde 200
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Es un CSV para Excel
@@ -1138,27 +1138,123 @@ Sistema de Licencias Clase B · API
   ✓  Cumple el contrato OpenAPI (400)
 
 ↳ El gestor no ve reportes
-  GET http://localhost:3000/api/reportes/resumen [403 Forbidden, 362B, 6ms]
+  GET http://localhost:3000/api/reportes/resumen [403 Forbidden, 362B, 1ms]
   ✓  Responde 403
   ✓  Responde en menos de 1 s (EQ-03)
   ✓  Cumple el contrato OpenAPI (403)
 
-┌─────────────────────────┬──────────────────┬──────────────────┐
-│                         │         executed │           failed │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│              iterations │                1 │                0 │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│                requests │              173 │                0 │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│            test-scripts │              173 │                0 │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│      prerequest-scripts │                2 │                0 │
-├─────────────────────────┼──────────────────┼──────────────────┤
-│              assertions │              608 │                0 │
-├─────────────────────────┴──────────────────┴──────────────────┤
-│ total run duration: 4.5s                                      │
-├───────────────────────────────────────────────────────────────┤
-│ total data received: 60.75kB (approx)                         │
-├───────────────────────────────────────────────────────────────┤
-│ average response time: 9ms [min: 1ms, max: 134ms, s.d.: 18ms] │
-└───────────────────────────────────────────────────────────────┘
+❏ 13 · Mi cuenta y cuentas del personal (RF28, RF16)
+↳ Mi cuenta del postulante
+  GET http://localhost:3000/api/cuenta [200 OK, 508B, 3ms]
+  ✓  Responde 200
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (200)
+  ✓  Trae sus datos de postulante
+
+↳ Mi cuenta del gestor
+  GET http://localhost:3000/api/cuenta [200 OK, 386B, 2ms]
+  ✓  Responde 200
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (200)
+
+↳ Mi cuenta sin token
+  GET http://localhost:3000/api/cuenta [401 Unauthorized, 376B, 1ms]
+  ✓  Responde 401
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (401)
+
+↳ No deja cambiar los nombres
+  PATCH http://localhost:3000/api/cuenta/contacto [400 Bad Request, 402B, 3ms]
+  ✓  Responde 400
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (400)
+
+↳ Contraseña actual equivocada
+  PATCH http://localhost:3000/api/cuenta/clave [422 Unprocessable Entity, 368B, 74ms]
+  ✓  Responde 422
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (422)
+
+↳ Recuperar con un DNI que no existe
+  POST http://localhost:3000/api/auth/recuperacion [200 OK, 369B, 3ms]
+  ✓  Responde 200
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (200)
+  ✓  No revela si la cuenta existe
+
+↳ Código de recuperación inválido
+  POST http://localhost:3000/api/auth/recuperacion/confirmar [422 Unprocessable Entity, 387B, 3ms]
+  ✓  Responde 422
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (422)
+
+↳ El gestor no crea cuentas
+  POST http://localhost:3000/api/usuarios [403 Forbidden, 362B, 1ms]
+  ✓  Responde 403
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (403)
+
+↳ Crear cuenta con la clave del admin equivocada
+  POST http://localhost:3000/api/usuarios [422 Unprocessable Entity, 379B, 70ms]
+  ✓  Responde 422
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (422)
+
+↳ Crear cuenta de gestor
+  POST http://localhost:3000/api/usuarios [201 Created, 379B, 151ms]
+  ✓  Responde 201
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (201)
+  ✓  Clave temporal en tres bloques de 4
+
+↳ Usuario repetido
+  POST http://localhost:3000/api/usuarios [409 Conflict, 338B, 75ms]
+  ✓  Responde 409
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (409)
+
+↳ Entrar con la clave temporal
+  POST http://localhost:3000/api/auth/login [200 OK, 698B, 71ms]
+  ✓  Responde 200
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (200)
+
+↳ Con clave temporal solo ve «Mi cuenta»
+  GET http://localhost:3000/api/expedientes [403 Forbidden, 392B, 3ms]
+  ✓  Responde 403
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (403)
+  ✓  Mensaje: Debes cambiar tu contraseña temporal
+
+↳ Restablecer con clave temporal
+  POST http://localhost:3000/api/usuarios/7/clave-temporal [200 OK, 293B, 150ms]
+  ✓  Responde 200
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (200)
+
+↳ Desactivar la cuenta
+  PATCH http://localhost:3000/api/usuarios/7/estado [200 OK, 311B, 82ms]
+  ✓  Responde 200
+  ✓  Responde en menos de 1 s (EQ-03)
+  ✓  Cumple el contrato OpenAPI (200)
+  ✓  Queda inactiva
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │               188 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │               188 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 2 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │               658 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 4.7s                                       │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 63.02kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 10ms [min: 1ms, max: 151ms, s.d.: 23ms] │
+└────────────────────────────────────────────────────────────────┘
