@@ -39,21 +39,21 @@ export function TablaExpedientes({ expedientes, accion, elegido, compacto = fals
   const nombres = useNombres(expedientes);
   return (
     <>
-      <div className="hidden overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70 md:block">
+      <div className="hidden overflow-x-auto rounded-xl border border-slate-200/80 bg-white md:block">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500">
+          <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-medium text-slate-500">
             <tr>{!compacto && <th className="px-4 py-3">Expediente</th>}<th className="px-4 py-3">Postulante</th>{!compacto && <th className="px-4 py-3">Categoría</th>}<th className="px-4 py-3">Etapa</th><th className="px-4 py-3">Plazo</th><th className="px-4 py-3" /></tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
             {expedientes.map((e) => {
               const p = nombres.get(e.postulanteId);
               return (
-                <tr key={e.id} className={`transition ${elegido === e.id ? 'bg-marca-claro/60' : 'hover:bg-fondo'}`}>
-                  {!compacto && <td className="whitespace-nowrap px-4 py-3"><p className="font-bold text-marca">{e.numero}</p>{e.tipoTramite !== 'EMISION' && <p className="text-xs font-semibold text-slate-500">{nombreTramite(e.tipoTramite)}</p>}</td>}
+                <tr key={e.id} className={`transition ${elegido === e.id ? 'bg-marca-claro/60' : 'hover:bg-slate-50'}`}>
+                  {!compacto && <td className="whitespace-nowrap px-4 py-3"><p className="font-semibold text-marca">{e.numero}</p>{e.tipoTramite !== 'EMISION' && <p className="text-xs font-semibold text-slate-500">{nombreTramite(e.tipoTramite)}</p>}</td>}
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <Avatar nombre={p?.nombre} />
-                      <div className="min-w-0"><p className="font-semibold capitalize text-slate-800">{p?.nombre.toLowerCase() ?? '…'}</p><p className="text-xs text-slate-500">DNI {p?.dni ?? ''}{compacto && ` · ${e.categoria}`}</p>{compacto && <p className="text-xs font-semibold text-marca">{e.numero}</p>}</div>
+                      <div className="min-w-0"><p className="font-medium capitalize text-slate-800">{p?.nombre.toLowerCase() ?? '…'}</p><p className="text-xs text-slate-500">DNI {p?.dni ?? ''}{compacto && ` · ${e.categoria}`}</p>{compacto && <p className="text-xs font-semibold text-marca">{e.numero}</p>}</div>
                     </div>
                   </td>
                   {!compacto && <td className="px-4 py-3">

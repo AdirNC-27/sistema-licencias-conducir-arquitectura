@@ -87,7 +87,7 @@ export function Layout() {
             </NavLink>
           ))}
         </nav>
-        <div className="rounded-2xl bg-white/10 p-3 text-sm ring-1 ring-white/15 backdrop-blur-sm">
+        <div className="rounded-xl bg-white/10 p-3 text-sm ring-1 ring-white/15 backdrop-blur-sm">
           <NavLink to={`${INICIO_POR_ROL[usuario.rol]}/cuenta`} onClick={() => setAbierto(false)} title={`${usuario.nombre} · Mi cuenta`} className="-m-1.5 flex items-center gap-2.5 rounded-xl p-1.5 transition hover:bg-white/10">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/20"><Icono nombre="person" className="text-lg" /></span>
             <div className="min-w-0 flex-1">

@@ -49,7 +49,7 @@ export function Revision() {
         <div className="flex items-center gap-4">
           <Avatar nombre={postulante.datos?.nombre} className="h-14 w-14 text-lg" />
           <div>
-          <p className="text-2xl font-extrabold text-marca">{e.numero}</p>
+          <p className="text-2xl font-bold text-marca">{e.numero}</p>
           <p className="font-medium capitalize">{postulante.datos?.nombre.toLowerCase()} · DNI {postulante.datos?.dni}</p>
           </div>
         </div>

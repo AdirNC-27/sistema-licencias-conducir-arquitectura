@@ -47,8 +47,8 @@ export function PorValidar() {
                     <p className="text-xs text-slate-500">Expediente #{ev.expedienteId} · intento {ev.intentos} de 3</p>
                   </div>
                 </div>
-                <div className={`mt-4 flex items-center justify-between rounded-2xl px-4 py-3 ${aprobado ? 'bg-emerald-50' : 'bg-red-50'}`}>
-                  <p className={`text-4xl font-extrabold ${aprobado ? 'text-emerald-700' : 'text-red-600'}`}>{ev.resultadoActual?.puntaje}<span className="text-lg font-bold text-slate-400">/20</span></p>
+                <div className={`mt-4 flex items-center justify-between rounded-xl px-4 py-3 ${aprobado ? 'bg-emerald-50' : 'bg-red-50'}`}>
+                  <p className={`text-4xl font-bold ${aprobado ? 'text-emerald-700' : 'text-red-600'}`}>{ev.resultadoActual?.puntaje}<span className="text-lg font-bold text-slate-400">/20</span></p>
                   <Chip color={aprobado ? 'verde' : 'rojo'}><Icono nombre={aprobado ? 'check_circle' : 'cancel'} />{aprobado ? 'Aprobado' : 'Desaprobado'}</Chip>
                 </div>
                 {ev.resultadoActual?.observaciones && <p className="mt-3 text-sm text-slate-600">«{ev.resultadoActual.observaciones}»</p>}

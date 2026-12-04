@@ -43,7 +43,7 @@ export function Pago() {
         <div className="space-y-4 lg:col-span-2">
           <div className="tarjeta bg-gradient-to-br from-marca-oscuro to-marca text-white">
             <p className="text-sm text-blue-100">Tasa licencia {expediente.categoria}</p>
-            <p className="text-4xl font-extrabold">{soles(tasa)}</p>
+            <p className="text-4xl font-bold">{soles(tasa)}</p>
             <p className="mt-3 flex items-center gap-2 text-sm text-blue-100"><Icono nombre="location_on" className="text-lg" />Módulo 11 del MAC Huamanga (SAT)</p>
           </div>
           {expediente.etapa === 'DOCUMENTOS' && (

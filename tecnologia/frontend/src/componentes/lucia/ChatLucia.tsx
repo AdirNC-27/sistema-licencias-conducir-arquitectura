@@ -149,10 +149,10 @@ export function ChatLucia() {
     return () => document.body.classList.remove('lucia-abierta');
   }, [abierto]);
 
-  // La invitación se esconde sola a los 10 segundos.
+  // La invitación se esconde sola a los 6 segundos.
   useEffect(() => {
     if (!invitacion) return;
-    const t = setTimeout(() => setInvitacion(false), 10_000);
+    const t = setTimeout(() => setInvitacion(false), 6_000);
     return () => clearTimeout(t);
   }, [invitacion]);
 
@@ -207,7 +207,7 @@ export function ChatLucia() {
             </span>
             <div className="min-w-0 flex-1 leading-tight">
               <p className="flex items-center gap-2">
-                <span className="text-lg font-extrabold">Lucía</span>
+                <span className="text-lg font-bold">Lucía</span>
                 <span className="rounded-full bg-white/20 px-2 py-0.5 text-[10px] font-semibold ring-1 ring-white/30">Asistente virtual</span>
               </p>
               <p className="mt-0.5 flex items-center gap-1.5 text-xs text-blue-100">
@@ -315,10 +315,10 @@ export function ChatLucia() {
         aria-label={abierto ? 'Cerrar chat con Lucía' : 'Abrir chat con Lucía'}
         aria-expanded={abierto}
         onClick={() => setAbierto((a) => !a)}
-        className={`fixed right-4 z-40 rounded-full shadow-xl shadow-blue-900/30 transition hover:scale-105 sm:right-6 ${postulante ? 'bottom-24 lg:bottom-6' : 'bottom-6'} ${abierto ? 'hidden sm:block' : ''}`}
+        className={`fixed right-4 z-40 rounded-full shadow-lg shadow-blue-900/20 transition hover:scale-105 sm:right-6 ${postulante ? 'bottom-24 lg:bottom-6' : 'bottom-6'} ${abierto ? 'hidden sm:block' : ''}`}
       >
         <span className={`block ${!abierto ? 'lucia-flota' : ''}`}>
-          <AvatarLucia className="h-16 w-16 ring-[3px] ring-white" saludando={!abierto} />
+          <AvatarLucia className="h-12 w-12 ring-2 ring-white sm:h-14 sm:w-14" saludando={!abierto} />
         </span>
         {!abierto && urgentes > 0 && (
           <span className="absolute -right-0.5 -top-0.5 grid h-6 min-w-6 place-items-center rounded-full bg-red-600 px-1.5 text-xs font-bold text-white ring-2 ring-white">{urgentes}</span>

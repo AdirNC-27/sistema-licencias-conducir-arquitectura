@@ -56,7 +56,7 @@ export function Recuperar() {
         <div className="flex items-center gap-3">
           <div className="grid h-11 w-11 place-items-center rounded-xl bg-marca-claro text-marca"><Icono nombre="key" /></div>
           <div>
-            <h1 className="text-xl font-extrabold text-marca-oscuro">Recuperar contraseña</h1>
+            <h1 className="text-xl font-bold text-marca-oscuro">Recuperar contraseña</h1>
             <p className="text-sm text-slate-600">{paso === 'dni' ? 'Te enviaremos un código a tu correo.' : 'Revisa tu correo, también la carpeta de spam.'}</p>
           </div>
         </div>

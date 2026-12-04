@@ -3,24 +3,32 @@ import { api } from '../../api/cliente';
 import { NOMBRE_DOCUMENTO, nombreTramite, soles, tasaDe, TRAMITES } from '../../api/textos';
 import type { Categoria, Documento, Expediente, Requisito, TipoTramite } from '../../api/tipos';
 import { mensajeError, useDatos } from '../../componentes/useDatos';
-import { Aviso, Cargando, ChipEstado, Encabezado, Icono } from '../../componentes/ui';
+import { Aviso, Barra, Cargando, Chip, ChipEstado, Encabezado, Icono } from '../../componentes/ui';
 import { SinTramite } from './SinTramite';
 import { useMiExpediente } from './useMiExpediente';
 import { CambiarCategoria } from './CambiarCategoria';
-import { GuiaRequisito, PorDondeEmpiezo } from './GuiaRequisito';
+import { DescargarSolicitud, GuiaRequisito, PorDondeEmpiezo } from './GuiaRequisito';
 
 interface RespuestaRequisitos { tasa: number | null; plazoDiasHabiles: number; requisitos: Requisito[] }
 
-function FilaDocumento({ requisito, documento, expediente, editable, alSubir, paso }: {
-  requisito: Requisito; documento?: Documento; expediente: Expediente; editable: boolean; alSubir: () => void; paso: number;
+/** Lo indispensable de cada documento, en una línea. */
+const DESCRIPCION_BREVE: Record<string, string> = {
+  DECLARACION_JURADA: 'Descárgala con tus datos, fírmala y adjúntala.',
+  CERTIFICADO_MEDICO: 'Examen psicosomático en una clínica autorizada por el MTC. Vale 6 meses.',
+  FOTOGRAFIA: '2 fotos tamaño carné, a color, con terno y fondo blanco.',
+  CONSTANCIA_COFIPRO: 'Curso de conductores en una escuela autorizada (solo mototaxi).',
+};
+
+function TarjetaDocumento({ requisito, documento, expediente, editable, alSubir }: {
+  requisito: Requisito; documento?: Documento; expediente: Expediente; editable: boolean; alSubir: () => void;
 }) {
-  const expedienteId = expediente.id;
   const [archivo, setArchivo] = useState<File | null>(null);
   const [fechaEmision, setFechaEmision] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
   const tipo = requisito.documento!;
   const puedeSubir = editable && documento?.estado !== 'APROBADO' && documento?.estado !== 'PENDIENTE';
+  const idArchivo = `archivo-${tipo}`;
 
   const subir = async () => {
     if (!archivo) return;
@@ -31,7 +39,7 @@ function FilaDocumento({ requisito, documento, expediente, editable, alSubir, pa
     if (fechaEmision) datos.append('fechaEmision', fechaEmision);
     datos.append('archivo', archivo);
     try {
-      await api.post(`/expedientes/${expedienteId}/documentos`, datos);
+      await api.post(`/expedientes/${expediente.id}/documentos`, datos);
       setArchivo(null);
       alSubir();
     } catch (e) {
@@ -42,47 +50,55 @@ function FilaDocumento({ requisito, documento, expediente, editable, alSubir, pa
   };
 
   return (
-    <li className="py-4">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="flex gap-3">
-          <span className="relative grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-marca-claro text-marca">
-            <Icono nombre="description" />
-            <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-marca text-[11px] font-bold text-white">{paso}</span>
-          </span>
-          <div>
-            <p className="font-semibold text-slate-800">{NOMBRE_DOCUMENTO[tipo] ?? tipo}</p>
-            <p className="text-sm text-slate-500">{requisito.descripcion}</p>
-          </div>
+    <li className="tarjeta">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="font-semibold text-slate-900">{NOMBRE_DOCUMENTO[tipo] ?? tipo}</h3>
+          <p className="mt-0.5 text-sm text-slate-600" title={requisito.descripcion}>{DESCRIPCION_BREVE[tipo] ?? requisito.descripcion}</p>
         </div>
-        {documento ? <ChipEstado estado={documento.estado} /> : <span className="text-xs font-semibold text-slate-500">Sin adjuntar</span>}
+        {documento ? <ChipEstado estado={documento.estado} /> : <Chip>Sin adjuntar</Chip>}
       </div>
-      {documento?.estado !== 'APROBADO' && <GuiaRequisito tipo={tipo} expediente={expediente} />}
       {documento?.estado === 'OBSERVADO' && documento.observacion && (
         <div className="mt-3"><Aviso tipo="alerta">Observación del gestor: {documento.observacion}. Vuelve a adjuntarlo.</Aviso></div>
       )}
+      {tipo === 'DECLARACION_JURADA' && documento?.estado !== 'APROBADO' && <DescargarSolicitud expediente={expediente} />}
       {puedeSubir && (
-        <div className="mt-3 flex flex-col gap-3 rounded-xl bg-fondo p-3 sm:flex-row sm:flex-wrap sm:items-end">
-          <div className="min-w-0 flex-1 basis-64">
-            <span className="etiqueta">Archivo (PDF, JPG o PNG, máx. 2 MB)</span>
-            <label className="flex cursor-pointer items-center gap-3">
-              <input type="file" accept=".pdf,.jpg,.jpeg,.png" className="peer sr-only" onChange={(e) => setArchivo(e.target.files?.[0] ?? null)} />
-              <span className="btn-primario shrink-0 peer-focus-visible:ring-4 peer-focus-visible:ring-blue-200"><Icono nombre="upload" className="text-lg" />Seleccionar archivo</span>
-              <span className={`truncate text-sm ${archivo ? 'font-medium text-slate-800' : 'text-slate-500'}`}>{archivo?.name ?? 'Sin archivos seleccionados'}</span>
-            </label>
+        <div className="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-end">
+          <div className="min-w-0 sm:flex-1">
+            <div className="flex items-center gap-3">
+              <label className="btn-secundario shrink-0 cursor-pointer has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-marca">
+                <input id={idArchivo} type="file" aria-label={`Archivo: ${NOMBRE_DOCUMENTO[tipo] ?? tipo}`} accept=".pdf,.jpg,.jpeg,.png" className="sr-only" onChange={(e) => setArchivo(e.target.files?.[0] ?? null)} />
+                <Icono nombre="upload" className="text-base" />Elegir
+              </label>
+              <span className={`truncate text-sm ${archivo ? 'text-slate-800' : 'text-slate-500'}`}>{archivo?.name ?? 'PDF, JPG o PNG · máx. 2 MB'}</span>
+            </div>
           </div>
           {tipo === 'CERTIFICADO_MEDICO' && (
-            <label>
+            <label className="sm:w-44">
               <span className="etiqueta">Fecha de emisión</span>
               <input type="date" className="campo" value={fechaEmision} onChange={(e) => setFechaEmision(e.target.value)} />
             </label>
           )}
           <button className="btn-primario" disabled={!archivo || enviando || (tipo === 'CERTIFICADO_MEDICO' && !fechaEmision)} onClick={subir}>
-            <Icono nombre="upload" className="text-lg" /> {enviando ? 'Subiendo…' : 'Adjuntar'}
+            {enviando ? 'Subiendo…' : 'Adjuntar'}
           </button>
         </div>
       )}
       {error && <div className="mt-3"><Aviso tipo="error">{error}</Aviso></div>}
+      {documento?.estado !== 'APROBADO' && <GuiaRequisito tipo={tipo} expediente={expediente} />}
     </li>
+  );
+}
+
+/** Progreso: documentos adjuntados (pendientes de revisión o aprobados) sobre el total. */
+function Progreso({ hechos, total }: { hechos: number; total: number }) {
+  return (
+    <div className="tarjeta flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-4">
+      <p className="shrink-0 text-sm text-slate-700"><b className="font-semibold text-slate-900">{hechos} de {total}</b> documentos adjuntados</p>
+      <div className="flex-1" role="progressbar" aria-label="Documentos adjuntados" aria-valuemin={0} aria-valuemax={total} aria-valuenow={hechos}>
+        <Barra porcentaje={total ? (hechos / total) * 100 : 0} color={hechos === total ? 'bg-emerald-500' : 'bg-marca'} />
+      </div>
+    </div>
   );
 }
 
@@ -95,42 +111,44 @@ export function Documentos() {
   );
   const documentos = useDatos(() => (expediente ? api.get<Documento[]>(`/expedientes/${expediente.id}/documentos`) : Promise.resolve([])), [expediente?.id]);
 
-  const recargarTodo = () => recargar();
   if (cargando || requisitos.cargando) return <Cargando />;
   if (!expediente) return <SinTramite />;
   const editable = expediente.etapa === 'DOCUMENTOS';
   const lista = requisitos.datos?.requisitos ?? [];
   const conDocumento = lista.filter((r) => r.documento);
   const sinDocumento = lista.filter((r) => !r.documento);
+  const ultimo = (tipo: string) => documentos.datos?.filter((d) => d.tipo === tipo).pop();
+  const adjuntados = conDocumento.filter((r) => ['PENDIENTE', 'APROBADO'].includes(ultimo(r.documento!)?.estado ?? '')).length;
 
   return (
-    <div className="space-y-6">
-      <Encabezado icono="description" titulo="Requisitos y documentos" subtitulo={`${nombreTramite(expediente.tipoTramite)} · licencia ${expediente.categoria} · según el TUPA de la MPH Huamanga`}
-        accion={<CambiarCategoria expediente={expediente} alCambiar={recargarTodo} compacto />} />
-      {!editable && <Aviso tipo="ok">Tus documentos ya fueron revisados. Continúa con la siguiente etapa desde el inicio.</Aviso>}
-      <div className="grid gap-6 lg:grid-cols-3">
-        <div className="tarjeta lg:col-span-2">
-          <h2 className="font-bold text-marca-oscuro">Documentos para adjuntar</h2>
+    <div className="space-y-5">
+      <Encabezado icono="description" titulo="Requisitos y documentos" subtitulo={`${nombreTramite(expediente.tipoTramite)} · licencia ${expediente.categoria}`}
+        accion={<CambiarCategoria expediente={expediente} alCambiar={recargar} compacto />} />
+      {!editable && <Aviso tipo="ok">Tus documentos ya fueron revisados. Continúa desde el inicio.</Aviso>}
+      <div className="grid gap-5 lg:grid-cols-3">
+        <div className="space-y-4 lg:col-span-2">
+          <Progreso hechos={adjuntados} total={conDocumento.length} />
           {documentos.error && <Aviso tipo="error">{documentos.error}</Aviso>}
-          <ul className="divide-y divide-slate-100">
-            {conDocumento.map((r, i) => (
-              <FilaDocumento key={r.orden} paso={i + 1} requisito={r} expediente={expediente} editable={editable}
-                documento={documentos.datos?.filter((d) => d.tipo === r.documento).pop()} alSubir={documentos.recargar} />
+          <ul className="space-y-4" aria-label="Documentos para adjuntar">
+            {conDocumento.map((r) => (
+              <TarjetaDocumento key={r.orden} requisito={r} expediente={expediente} editable={editable} documento={ultimo(r.documento!)} alSubir={documentos.recargar} />
             ))}
           </ul>
         </div>
-        <div className="space-y-4">
+        <aside className="space-y-4">
           {editable && <PorDondeEmpiezo categoria={expediente.categoria} tramite={expediente.tipoTramite} />}
-          <div className="tarjeta">
-            <h2 className="mb-3 font-bold text-marca-oscuro">Otros requisitos</h2>
-            <ul className="space-y-2 text-sm text-slate-600">
-              {sinDocumento.map((r) => (
-                <li key={r.orden} className="flex gap-2"><Icono nombre="check_circle" className="text-lg text-emerald-500" />{r.descripcion}</li>
-              ))}
-            </ul>
-          </div>
-          <Aviso tipo="info">El gestor verifica tus antecedentes en los portales oficiales (SNC, SAT y Sanciones del MTC).</Aviso>
-        </div>
+          {sinDocumento.length > 0 && (
+            <div className="tarjeta">
+              <h2 className="text-sm font-semibold text-slate-900">Después de los documentos</h2>
+              <ul className="mt-2 space-y-1.5 text-sm text-slate-600">
+                {sinDocumento.map((r) => (
+                  <li key={r.orden} className="flex gap-2"><Icono nombre="check_circle" className="mt-0.5 text-slate-400" />{r.descripcion}</li>
+                ))}
+              </ul>
+              <p className="mt-3 border-t border-slate-100 pt-3 text-xs text-slate-500">El gestor verifica tus antecedentes en el SNC, el SAT y Sanciones del MTC.</p>
+            </div>
+          )}
+        </aside>
       </div>
       <InformacionLegal categoria={expediente.categoria} tramite={expediente.tipoTramite} />
     </div>
@@ -155,20 +173,26 @@ function InformacionLegal({ categoria, tramite }: { categoria: Categoria; tramit
     ['location_on', 'Atención presencial', 'MAC Ayacucho o Unidad de Atención al Ciudadano · (066) 31-5339'],
   ];
   return (
-    <section className="tarjeta" aria-labelledby="t-legal">
-      <h2 id="t-legal" className="mb-4 flex items-center gap-2 font-bold text-marca-oscuro"><Icono nombre="account_balance" className="text-lg" />Información legal del trámite</h2>
+    <details className="tarjeta group p-0">
+      <summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg px-5 py-4 text-sm font-semibold text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca [&::-webkit-details-marker]:hidden">
+        <Icono nombre="account_balance" className="text-base text-slate-500" />Información legal del trámite
+        <span className="ml-1 hidden font-normal text-slate-500 sm:inline">· procedimiento, plazo, base legal y recursos</span>
+        <Icono nombre="expand" className="ml-auto text-base text-slate-500 transition group-open:rotate-180" />
+      </summary>
+      <div className="border-t border-slate-100 px-5 pb-5 pt-4">
       <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {datos.map(([icono, titulo, texto]) => (
           <div key={titulo} className="flex gap-3">
-            <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-marca-claro text-marca"><Icono nombre={icono} className="text-lg" /></span>
-            <div><dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">{titulo}</dt><dd className="text-sm text-slate-700">{texto}</dd></div>
+            <Icono nombre={icono} className="mt-0.5 text-base text-slate-400" />
+            <div><dt className="text-xs font-medium text-slate-500">{titulo}</dt><dd className="text-sm text-slate-700">{texto}</dd></div>
           </div>
         ))}
       </dl>
-      <div className="mt-5 grid gap-3 border-t border-slate-100 pt-4 text-sm text-slate-600 md:grid-cols-2">
-        <p><b className="text-slate-700">Base legal:</b> D.S. 007-2016-MTC, D.S. 015-2016-MTC, D.S. 026-2016-MTC, Ley 27189, Ley 27444 y Ordenanza 022-2012-MPH/A.</p>
-        <p><b className="text-slate-700">Si no estás de acuerdo con la decisión:</b> puedes presentar reconsideración (Gerencia de Transportes) o apelación (Alcaldía) dentro de los 15 días hábiles.</p>
+      <div className="mt-4 grid gap-3 border-t border-slate-100 pt-4 text-sm text-slate-600 md:grid-cols-2">
+        <p><span className="font-medium text-slate-700">Base legal:</span> D.S. 007-2016-MTC, D.S. 015-2016-MTC, D.S. 026-2016-MTC, Ley 27189, Ley 27444 y Ordenanza 022-2012-MPH/A.</p>
+        <p><span className="font-medium text-slate-700">Si no estás de acuerdo con la decisión:</span> puedes presentar reconsideración (Gerencia de Transportes) o apelación (Alcaldía) dentro de los 15 días hábiles.</p>
       </div>
-    </section>
+      </div>
+    </details>
   );
 }

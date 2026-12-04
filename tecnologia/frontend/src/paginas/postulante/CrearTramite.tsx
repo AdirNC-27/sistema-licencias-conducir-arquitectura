@@ -42,7 +42,7 @@ export function CrearTramite({ alCrear, anterior }: { alCrear: () => void; anter
       <div className="flex items-start gap-3">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-marca text-white shadow-md"><Icono nombre="badge" className="text-xl" /></span>
         <div>
-          <h2 className="text-xl font-extrabold text-marca-oscuro">{anterior ? 'Inicia un trámite nuevo' : 'Inicia tu trámite'}</h2>
+          <h2 className="text-xl font-bold text-marca-oscuro">{anterior ? 'Inicia un trámite nuevo' : 'Inicia tu trámite'}</h2>
           <p className="subtitulo">Elige el trámite y la categoría de tu licencia.</p>
         </div>
       </div>
@@ -51,12 +51,12 @@ export function CrearTramite({ alCrear, anterior }: { alCrear: () => void; anter
           const elegido = tramite === t.clave;
           return (
             <button key={t.clave} type="button" role="radio" aria-checked={elegido} onClick={() => setTramite(t.clave)}
-              className={`flex items-start gap-3 rounded-2xl p-4 text-left ring-2 transition hover:shadow-md sm:block ${elegido ? 'bg-gradient-to-br from-marca to-marca-oscuro text-white shadow-lg shadow-blue-900/25 ring-marca' : 'bg-white ring-slate-200 hover:ring-blue-200'}`}>
+              className={`flex items-start gap-3 rounded-xl p-4 text-left ring-2 transition hover:shadow-md sm:block ${elegido ? 'bg-gradient-to-br from-marca to-marca-oscuro text-white shadow-lg shadow-blue-900/25 ring-marca' : 'bg-white ring-slate-200 hover:ring-blue-200'}`}>
               <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl sm:mb-3 ${elegido ? 'bg-white/15 text-white' : 'bg-marca-claro text-marca'}`} aria-hidden="true">
                 <Icono nombre={ICONO_TRAMITE[t.clave]} className="text-xl" />
               </span>
               <span className="min-w-0">
-                <span className={`block font-extrabold ${elegido ? 'text-white' : 'text-marca-oscuro'}`}>{t.nombre}</span>
+                <span className={`block font-bold ${elegido ? 'text-white' : 'text-marca-oscuro'}`}>{t.nombre}</span>
                 <span className={`mt-1 block text-sm ${elegido ? 'text-blue-100' : 'text-slate-600'}`}>{t.detalle}</span>
                 <span className={`mt-2 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${elegido ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-700'}`}>
                   <Icono nombre="clock" className="text-sm" />{t.plazo} días hábiles
@@ -76,12 +76,12 @@ export function CrearTramite({ alCrear, anterior }: { alCrear: () => void; anter
               role="radio"
               aria-checked={elegida}
               onClick={() => setCategoria(c)}
-              className={`group flex items-center gap-3 rounded-2xl p-3 text-left sm:gap-4 sm:p-4 ring-2 transition hover:-translate-y-0.5 hover:shadow-lg ${elegida ? 'bg-marca-claro/70 shadow-md ring-marca' : 'bg-white ring-slate-200 hover:ring-blue-200'}`}
+              className={`group flex items-center gap-3 rounded-xl p-3 text-left sm:gap-4 sm:p-4 ring-2 transition hover:-translate-y-0.5 hover:shadow-lg ${elegida ? 'bg-marca-claro/70 shadow-md ring-marca' : 'bg-white ring-slate-200 hover:ring-blue-200'}`}
             >
               <img src={imagen} alt={alt} className="h-20 w-24 shrink-0 object-contain drop-shadow-md transition group-hover:scale-105 sm:h-28 sm:w-40" />
               <span className="hidden h-20 w-px shrink-0 bg-slate-200 sm:block" aria-hidden="true" />
               <span className="min-w-0 flex-1">
-                <span className="block whitespace-nowrap text-base font-extrabold text-marca-oscuro sm:text-lg">{t} · {c}</span>
+                <span className="block whitespace-nowrap text-base font-bold text-marca-oscuro sm:text-lg">{t} · {c}</span>
                 <span className="block text-sm text-slate-600">{d}</span>
                 <span className="mt-2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-marca-claro px-3 py-1 text-sm font-bold text-marca-oscuro"><Icono nombre="payments" className="text-base" />{soles(tasaDe(tramite, c))}</span>
               </span>

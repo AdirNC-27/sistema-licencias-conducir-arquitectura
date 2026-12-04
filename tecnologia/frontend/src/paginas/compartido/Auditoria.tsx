@@ -20,9 +20,9 @@ export function Auditoria() {
         </select>
       } />
       {cargando ? <Cargando /> : !datos?.length ? <div className="tarjeta"><Vacio titulo="Sin registros" icono="history" /></div> : (
-        <div className="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+        <div className="overflow-x-auto rounded-xl border border-slate-200/80 bg-white">
           <table className="w-full min-w-[720px] text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+            <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-medium text-slate-500">
               <tr><th className="px-4 py-3">Fecha</th><th className="px-4 py-3">Usuario</th><th className="px-4 py-3">Acción</th><th className="px-4 py-3">Entidad</th><th className="px-4 py-3">Anterior</th><th className="px-4 py-3">Nuevo</th><th className="px-4 py-3">Motivo</th></tr>
             </thead>
             <tbody className="divide-y divide-slate-100">

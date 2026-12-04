@@ -28,8 +28,8 @@ function ListaLugares({ lugares, icono }: { lugares: Lugar[]; icono: string }) {
   return (
     <ul className="mt-2 grid gap-2 sm:grid-cols-2">
       {lugares.map((l) => (
-        <li key={l.nombre} className="flex gap-3 rounded-xl bg-white p-3 ring-1 ring-slate-200">
-          <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-marca-claro text-marca"><Icono nombre={icono} className="text-lg" /></span>
+        <li key={l.nombre} className="flex gap-3 rounded-lg border border-slate-200 bg-white p-3">
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-marca-claro text-marca"><Icono nombre={icono} className="text-base" /></span>
           <div className="min-w-0 text-sm">
             <p className="font-semibold text-slate-800">{l.nombre}</p>
             <p className="text-slate-600">{l.direccion}</p>
@@ -47,7 +47,7 @@ function ListaLugares({ lugares, icono }: { lugares: Lugar[]; icono: string }) {
 /** Ejemplo de fotografía tamaño carné: de frente, fondo blanco, con terno. Ilustración propia. */
 function EjemploFoto() {
   return (
-    <svg viewBox="0 0 120 150" className="h-36 w-auto shrink-0 rounded-md shadow ring-1 ring-slate-300" role="img" aria-label="Ejemplo de fotografía tamaño carné: de frente, fondo blanco y con terno">
+    <svg viewBox="0 0 120 150" className="h-28 w-auto shrink-0 rounded ring-1 ring-slate-300" role="img" aria-label="Ejemplo de fotografía tamaño carné: de frente, fondo blanco y con terno">
       <rect width="120" height="150" fill="#ffffff" />
       <path d="M14 150 Q18 112 60 104 Q102 112 106 150Z" fill="#1f2937" />
       <path d="M48 106 L60 128 L72 106 Z" fill="#ffffff" />
@@ -62,7 +62,8 @@ function EjemploFoto() {
   );
 }
 
-function SolicitudConDatos({ expediente }: { expediente: Expediente }) {
+/** Botón visible en la tarjeta de la solicitud: genera el PDF con los datos del postulante. */
+export function DescargarSolicitud({ expediente }: { expediente: Expediente }) {
   const [error, setError] = useState<string | null>(null);
   const [generando, setGenerando] = useState(false);
   const descargar = async () => {
@@ -79,17 +80,11 @@ function SolicitudConDatos({ expediente }: { expediente: Expediente }) {
     }
   };
   return (
-    <div className="rounded-xl bg-white p-3 ring-1 ring-blue-200">
-      <button type="button" className="btn-primario" onClick={descargar} disabled={generando}>
-        <Icono nombre="download" className="text-lg" />{generando ? 'Generando…' : 'Descargar mi solicitud con mis datos (PDF)'}
+    <div className="mt-3">
+      <button type="button" className="btn-suave" onClick={descargar} disabled={generando}>
+        <Icono nombre="download" className="text-base" />{generando ? 'Generando…' : 'Descargar mi solicitud (PDF)'}
       </button>
-      <ol className="mt-3 grid gap-2 text-sm text-slate-700 sm:grid-cols-2">
-        {[['print', 'Imprímela'], ['sign', 'Completa tu domicilio, firma y pon tu huella'], ['camera', 'Escanéala o tómale una foto nítida'], ['upload', 'Adjúntala aquí']].map(([i, t], n) => (
-          <li key={t} className="flex items-start gap-2"><span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-marca text-xs font-bold text-white">{n + 1}</span><span className="flex items-center gap-1"><Icono nombre={i} className="shrink-0 text-marca" />{t}</span></li>
-        ))}
-      </ol>
       {error && <div className="mt-2"><Aviso tipo="error">{error}</Aviso></div>}
-      <p className="mt-2 text-xs text-slate-500">Modelo referencial con los requisitos del TUPA (PA6190033B). Si en ventanilla te entregan el formulario oficial, también puedes adjuntar ese.</p>
     </div>
   );
 }
@@ -100,22 +95,26 @@ function Contenido({ tipo, expediente }: { tipo: string; expediente: Expediente 
     case 'DECLARACION_JURADA':
       return (
         <div className="space-y-3">
-          <p>Es un solo documento: tu <b>solicitud</b> dirigida al alcalde y tu <b>declaración jurada</b> de tener 18 años o más y no estar privado del derecho a conducir{expediente.categoria === 'II-C' ? ', y de no tener multas pendientes (mototaxi)' : ''}. El sistema la genera con tus datos.</p>
-          <SolicitudConDatos expediente={expediente} />
+          <p>Es un solo documento: tu <b>solicitud</b> al alcalde y tu <b>declaración jurada</b> de tener 18 años o más y no estar privado de conducir{expediente.categoria === 'II-C' ? ', ni tener multas pendientes (mototaxi)' : ''}.</p>
+          <ol className="space-y-1.5">
+            {['Descárgala con el botón de arriba e imprímela', 'Completa tu domicilio, firma y pon tu huella', 'Escanéala o tómale una foto nítida', 'Adjúntala en esta tarjeta'].map((t, n) => (
+              <li key={t} className="flex items-start gap-2"><span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-marca text-[11px] font-semibold text-white">{n + 1}</span>{t}</li>
+            ))}
+          </ol>
+          <p className="text-xs text-slate-500">Es un modelo referencial con los requisitos del TUPA (PA6190033B). Si en ventanilla te dan el formulario oficial, también puedes adjuntarlo.</p>
         </div>
       );
     case 'CERTIFICADO_MEDICO':
       return (
         <div className="space-y-3">
-          <p>Es el <b>examen psicosomático</b> (vista, oído, coordinación y evaluación psicológica) en una clínica autorizada por el MTC. La clínica registra el resultado en el Sistema Nacional de Conductores (SNC): el gestor lo verifica ahí. <b>Vale 6 meses</b>; si vence antes de terminar el trámite, hay que sacar otro.</p>
-          <ul className="grid gap-1 sm:grid-cols-3">
+          <p>Es el <b>examen psicosomático</b> (vista, oído, coordinación y evaluación psicológica) en una clínica autorizada por el MTC. La clínica registra el resultado en el Sistema Nacional de Conductores (SNC) y el gestor lo verifica ahí.</p>
+          <ul className="grid gap-1 sm:grid-cols-2">
             <li className="flex items-center gap-2"><Icono nombre="badge" className="text-marca" />Lleva tu DNI</li>
-            <li className="flex items-center gap-2"><Icono nombre="payments" className="text-marca" />Precio libre: referencia S/ 100 a S/ 200</li>
-            <li className="flex items-center gap-2"><Icono nombre="clock" className="text-marca" />Vigencia: 6 meses</li>
+            <li className="flex items-center gap-2"><Icono nombre="payments" className="text-marca" />Referencia: S/ 100 a S/ 200 (precio libre)</li>
           </ul>
-          <p className="font-semibold text-marca-oscuro">Clínicas autorizadas en Huamanga</p>
+          <p className="font-semibold text-slate-800">Clínicas autorizadas en Huamanga</p>
           <ListaLugares lugares={CLINICAS} icono="hospital" />
-          <p className="text-xs text-slate-500">Autorizaciones de la Dirección Regional de Transportes de Ayacucho (2022 a 2025). Antes de ir, confirma la clínica en la consulta oficial del MTC: rec.mtc.gob.pe → Centros médicos autorizados. Cada clínica fija su precio; la municipalidad no interviene.</p>
+          <p className="text-xs text-slate-500">Autorizadas por la DRTC Ayacucho (2022 a 2025). Confírmala antes en rec.mtc.gob.pe → Centros médicos autorizados. Cada clínica fija su precio.</p>
         </div>
       );
     case 'FOTOGRAFIA':
@@ -123,13 +122,13 @@ function Contenido({ tipo, expediente }: { tipo: string; expediente: Expediente 
         <div className="flex flex-col gap-4 sm:flex-row">
           <EjemploFoto />
           <div className="space-y-2">
-            <p>El TUPA pide <b>2 fotografías tamaño carné, a color y con terno</b>. Sácalas en un estudio fotográfico:</p>
+            <p>Sácalas en un estudio fotográfico:</p>
             <ul className="space-y-1">
-              {['De frente, mirando a la cámara y con el rostro descubierto', 'Fondo blanco y buena luz, sin sombras', 'Sin gorra ni lentes oscuros', 'Recientes: que te reconozcan con facilidad'].map((t) => (
+              {['De frente, mirando a la cámara y con el rostro descubierto', 'Fondo blanco y buena luz, sin sombras', 'Sin gorra ni lentes oscuros', 'Recientes'].map((t) => (
                 <li key={t} className="flex gap-2"><Icono nombre="check_circle" className="mt-0.5 shrink-0 text-emerald-600" />{t}</li>
               ))}
             </ul>
-            <p className="text-xs text-slate-500">Aquí adjuntas una foto o escaneo nítido de tus fotografías. Las originales las entregas cuando recojas tu licencia.</p>
+            <p className="text-xs text-slate-500">Aquí adjuntas una foto o escaneo nítido. Las originales las entregas al recoger tu licencia.</p>
           </div>
         </div>
       );
@@ -142,7 +141,7 @@ function Contenido({ tipo, expediente }: { tipo: string; expediente: Expediente 
             <li className="flex items-center gap-2"><Icono nombre="calendar_month" className="text-marca" />Horarios y fechas: los fija cada escuela</li>
             <li className="flex items-center gap-2"><Icono nombre="payments" className="text-marca" />Costo: lo fija cada escuela</li>
           </ul>
-          <p className="font-semibold text-marca-oscuro">Escuelas de conductores en Huamanga</p>
+          <p className="font-semibold text-slate-800">Escuelas de conductores en Huamanga</p>
           <ListaLugares lugares={ESCUELAS} icono="school" />
           <p className="text-xs text-slate-500">Según el listado de escuelas autorizadas del MTC. Pregunta en la escuela por el próximo grupo de COFIPRO para mototaxi y confirma que esté vigente en el portal del MTC.</p>
         </div>
@@ -154,13 +153,12 @@ function Contenido({ tipo, expediente }: { tipo: string; expediente: Expediente 
 
 export function GuiaRequisito({ tipo, expediente, abiertoAlInicio = false }: { tipo: string; expediente: Expediente; abiertoAlInicio?: boolean }) {
   return (
-    <details className="group mt-3 rounded-xl bg-marca-claro/40 ring-1 ring-blue-100" open={abiertoAlInicio}>
-      <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 text-sm font-semibold text-marca [&::-webkit-details-marker]:hidden">
-        <Icono nombre="info" className="text-base" />
-        {tipo === 'DECLARACION_JURADA' ? '¿Cómo la obtengo? Descárgala con tus datos' : '¿Cómo lo obtengo?'}
-        <Icono nombre="expand" className="ml-auto text-base transition group-open:rotate-180" />
+    <details className="group mt-3" open={abiertoAlInicio}>
+      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded text-sm font-medium text-marca hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca [&::-webkit-details-marker]:hidden">
+        {tipo === 'DECLARACION_JURADA' ? '¿Cómo la completo?' : tipo === 'CERTIFICADO_MEDICO' ? '¿Cómo lo obtengo? Clínicas, horarios y precios' : '¿Cómo lo obtengo?'}
+        <Icono nombre="expand" className="text-sm transition group-open:rotate-180" />
       </summary>
-      <div className="border-t border-blue-100 px-3 pb-3 pt-2 text-sm leading-relaxed text-slate-700">
+      <div className="mt-2 rounded-lg border border-slate-200 bg-slate-50/70 p-3 text-sm leading-relaxed text-slate-700">
         <Contenido tipo={tipo} expediente={expediente} />
       </div>
     </details>
@@ -180,14 +178,14 @@ export function PorDondeEmpiezo({ categoria, tramite = 'EMISION' }: { categoria:
         ];
   return (
     <div className="tarjeta">
-      <h2 className="mb-3 flex items-center gap-2 font-bold text-marca-oscuro"><Icono nombre="pendientes" className="text-lg" />¿Por dónde empiezo?</h2>
+      <h2 className="mb-3 text-sm font-semibold text-slate-900">Orden recomendado</h2>
       <ol className="space-y-3">
         {pasos.map(([icono, titulo, texto], i) => (
           <li key={titulo} className="flex gap-3">
-            <span className="relative grid h-8 w-8 shrink-0 place-items-center rounded-full bg-marca text-sm font-bold text-white">{i + 1}</span>
+            <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-marca-claro text-xs font-semibold text-marca">{i + 1}</span>
             <div className="text-sm">
-              <p className="flex items-center gap-1.5 font-semibold text-slate-800"><Icono nombre={icono} className="text-marca" />{titulo}</p>
-              <p className="text-slate-600">{texto}</p>
+              <p className="flex items-center gap-1.5 font-medium text-slate-800"><Icono nombre={icono} className="text-slate-500" />{titulo}</p>
+              <p className="text-slate-500">{texto}</p>
             </div>
           </li>
         ))}

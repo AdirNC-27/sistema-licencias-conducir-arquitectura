@@ -7,16 +7,17 @@
 }
 
 @layer components {
-  .tarjeta { @apply rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70; }
-  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .tarjeta { @apply rounded-xl border border-slate-200/80 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.05)]; }
+  .btn { @apply inline-flex min-h-[2.5rem] items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50; }
   .btn-primario { @apply btn bg-marca text-white hover:bg-marca-oscuro; }
-  .btn-acento { @apply btn bg-acento-fuerte text-white shadow-md shadow-orange-200 hover:brightness-90; }
+  .btn-acento { @apply btn bg-acento-fuerte text-white hover:brightness-95; }
   .btn-suave { @apply btn bg-marca-claro text-marca hover:bg-blue-100; }
-  .btn-peligro { @apply btn bg-red-50 text-red-700 ring-1 ring-red-200 hover:bg-red-100; }
-  .campo { @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-base outline-none sm:text-sm transition focus:border-marca focus:ring-4 focus:ring-blue-100; }
-  .etiqueta { @apply mb-1.5 block text-sm font-medium text-slate-700; }
-  .titulo { @apply text-2xl font-extrabold tracking-tight text-marca-oscuro; }
-  .subtitulo { @apply mt-1 text-sm text-slate-600; }
+  .btn-secundario { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+  .btn-peligro { @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50; }
+  .campo { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base outline-none transition placeholder:text-slate-400 focus:border-marca focus:ring-2 focus:ring-marca/20 sm:text-sm; }
+  .etiqueta { @apply mb-1 block text-sm font-medium text-slate-700; }
+  .titulo { @apply text-xl font-bold tracking-tight text-slate-900 sm:text-2xl; }
+  .subtitulo { @apply mt-0.5 text-sm text-slate-600; }
 }
 
 /* Lucía, la asistente virtual */
