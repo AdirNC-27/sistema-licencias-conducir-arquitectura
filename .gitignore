@@ -27,3 +27,7 @@ target/
 !.env.produccion.ejemplo
 # capturas de Stitch sin corregir
 prototipo/**/*.png
+
+# Solo para esta laptop y reportes generados por k6
+tecnologia/docker-compose.override.yml
+tecnologia/pruebas-calidad/k6/reporte-en-vivo.html
