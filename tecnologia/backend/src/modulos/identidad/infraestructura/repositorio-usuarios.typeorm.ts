@@ -30,4 +30,8 @@ export class RepositorioUsuariosTypeOrm implements RepositorioUsuarios {
   async guardarRol(usuario: Usuario): Promise<void> {
     await this.orm.update({ id: usuario.id }, { rol: usuario.rol });
   }
+
+  async guardarClave(id: number, claveCifrada: string): Promise<void> {
+    await this.orm.update({ id }, { claveCifrada });
+  }
 }

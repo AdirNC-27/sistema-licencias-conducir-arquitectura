@@ -21,6 +21,7 @@ class RepoUsuarios implements RepositorioUsuarios {
     throw new Error('no usado');
   }
   async guardarRol() {}
+  async guardarClave() {}
 }
 
 const cifrador = { cifrar: async (c: string) => `cifrada:${c}`, comparar: async (c: string, h: string) => h === `cifrada:${c}` };

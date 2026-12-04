@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { NOMBRE_ROL } from '../api/textos';
 import type { Rol } from '../api/tipos';
-import { useSesion } from '../sesion/sesion';
+import { INICIO_POR_ROL, useSesion } from '../sesion/sesion';
 import fondoContenido from '../assets/fondo-contenido.webp';
 import fondoMenu from '../assets/fondo-menu.webp';
 import { ChatLucia } from './lucia/ChatLucia';
@@ -84,13 +84,14 @@ export function Layout() {
           ))}
         </nav>
         <div className="rounded-2xl bg-white/10 p-3 text-sm ring-1 ring-white/15 backdrop-blur-sm">
-          <div className="flex items-center gap-2.5">
+          <NavLink to={`${INICIO_POR_ROL[usuario.rol]}/cuenta`} onClick={() => setAbierto(false)} title={`${usuario.nombre} · Mi cuenta`} className="-m-1.5 flex items-center gap-2.5 rounded-xl p-1.5 transition hover:bg-white/10">
             <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/20"><Icono nombre="person" className="text-lg" /></span>
-            <div className="min-w-0">
-              <p className="truncate font-semibold">{usuario.nombre}</p>
-              <p className="text-xs text-blue-200">{NOMBRE_ROL[usuario.rol]}</p>
+            <div className="min-w-0 flex-1">
+              <p className="line-clamp-2 break-words font-semibold leading-tight">{usuario.nombre}</p>
+              <p className="text-xs text-blue-200">{NOMBRE_ROL[usuario.rol]} · Mi cuenta</p>
             </div>
-          </div>
+            <Icono nombre="chevron_right" className="shrink-0 text-blue-200" />
+          </NavLink>
           <button onClick={cerrar} className="mt-3 flex items-center gap-2 text-xs font-semibold text-orange-200 hover:text-white">
             <Icono nombre="logout" className="text-base" /> Cerrar sesión
           </button>
@@ -98,32 +99,34 @@ export function Layout() {
       </aside>
       {abierto && <div className="fixed inset-0 z-30 bg-black/40 lg:hidden" onClick={() => setAbierto(false)} />}
 
-      <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-20 flex items-center gap-3 bg-[#0a2a8c] bg-cover bg-center px-4 py-3 text-white shadow-md shadow-blue-950/30 lg:hidden" style={{ backgroundImage: `url(${fondoMenu})` }}>
         {!esPostulante && (
           <button aria-label="Abrir menú" onClick={() => setAbierto(true)} className="grid h-10 w-10 place-items-center rounded-xl bg-acento text-white">
             <Icono nombre="menu" />
           </button>
         )}
-        <img src="/escudo-huamanga.png" alt="" className="h-9 w-auto" />
-        <div className="min-w-0 flex-1 leading-tight">
-          <p className="text-xs font-semibold uppercase tracking-wide text-marca">MPH Huamanga · Clase B</p>
-          <p className="truncate text-sm font-bold text-marca-oscuro">{usuario.nombre}</p>
-        </div>
-        <button onClick={cerrar} aria-label="Cerrar sesión" className="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-slate-600">
+        <img src="/escudo-huamanga.png" alt="" className="h-9 w-auto drop-shadow" />
+        <NavLink to={`${INICIO_POR_ROL[usuario.rol]}/cuenta`} aria-label={`${usuario.nombre} · Mi cuenta`} className="min-w-0 flex-1 leading-tight">
+          <p className="text-xs font-semibold uppercase tracking-wide text-blue-200">MPH Huamanga · Clase B</p>
+          <p className="flex items-center gap-1 text-sm font-bold"><span className="truncate">{usuario.nombre}</span><Icono nombre="chevron_right" className="shrink-0 text-base text-blue-200" /></p>
+        </NavLink>
+        <button onClick={cerrar} aria-label="Cerrar sesión" className="grid h-10 w-10 place-items-center rounded-xl bg-white/15 text-white ring-1 ring-white/20">
           <Icono nombre="logout" />
         </button>
       </header>
 
-      <main className={`relative mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10 ${esPostulante ? 'pb-28 lg:pb-10' : ''}`}>
+      <main className={`relative mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-10 ${esPostulante ? 'pb-36 lg:pb-10' : ''}`}>
         <Outlet />
       </main>
 
       {/* Barra inferior tipo app para el postulante en celular */}
       {esPostulante && (
-        <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-slate-200 bg-white/95 backdrop-blur lg:hidden">
+        <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(15,23,42,0.06)] backdrop-blur lg:hidden">
           {opciones.filter((o) => o.movil).map((o) => (
-            <NavLink key={o.ruta} to={o.ruta} end className={({ isActive }) => `flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-semibold ${isActive ? 'text-marca' : 'text-slate-500'}`}>
-              <Icono nombre={o.icono} className="text-2xl" />
+            <NavLink key={o.ruta} to={o.ruta} end className={({ isActive }) => `group flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${isActive ? 'active text-marca' : 'text-slate-500'}`}>
+              <span className="grid h-8 w-14 place-items-center rounded-full transition group-[.active]:bg-marca-claro">
+                <Icono nombre={o.icono} className="text-2xl" />
+              </span>
               {o.texto.split(' ')[0]}
             </NavLink>
           ))}

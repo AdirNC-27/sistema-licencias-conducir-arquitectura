@@ -6,6 +6,8 @@ import { mensajeError } from '../../componentes/useDatos';
 import { Aviso, Icono } from '../../componentes/ui';
 import { CATEGORIAS } from './categorias';
 
+const ICONO_TRAMITE: Record<TipoTramite, string> = { EMISION: 'badge', REVALIDACION: 'history', DUPLICADO: 'assignment_add' };
+
 /**
  * RF02 · RF25 · RF26: el postulante elige emisión, revalidación o duplicado. Para los dos últimos indica su
  * licencia actual y, en el duplicado, el motivo. Con un trámite terminado se ofrece uno nuevo.
@@ -49,10 +51,17 @@ export function CrearTramite({ alCrear, anterior }: { alCrear: () => void; anter
           const elegido = tramite === t.clave;
           return (
             <button key={t.clave} type="button" role="radio" aria-checked={elegido} onClick={() => setTramite(t.clave)}
-              className={`rounded-2xl p-4 text-left ring-2 transition hover:shadow-md ${elegido ? 'bg-marca-claro/70 ring-marca' : 'bg-white ring-slate-200 hover:ring-blue-200'}`}>
-              <span className="block font-extrabold text-marca-oscuro">{t.nombre}</span>
-              <span className="mt-1 block text-sm text-slate-600">{t.detalle}</span>
-              <span className="mt-2 block text-xs font-semibold text-slate-700">{t.plazo} días hábiles</span>
+              className={`flex items-start gap-3 rounded-2xl p-4 text-left ring-2 transition hover:shadow-md sm:block ${elegido ? 'bg-gradient-to-br from-marca to-marca-oscuro text-white shadow-lg shadow-blue-900/25 ring-marca' : 'bg-white ring-slate-200 hover:ring-blue-200'}`}>
+              <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl sm:mb-3 ${elegido ? 'bg-white/15 text-white' : 'bg-marca-claro text-marca'}`} aria-hidden="true">
+                <Icono nombre={ICONO_TRAMITE[t.clave]} className="text-xl" />
+              </span>
+              <span className="min-w-0">
+                <span className={`block font-extrabold ${elegido ? 'text-white' : 'text-marca-oscuro'}`}>{t.nombre}</span>
+                <span className={`mt-1 block text-sm ${elegido ? 'text-blue-100' : 'text-slate-600'}`}>{t.detalle}</span>
+                <span className={`mt-2 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${elegido ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-700'}`}>
+                  <Icono nombre="clock" className="text-sm" />{t.plazo} días hábiles
+                </span>
+              </span>
             </button>
           );
         })}
@@ -67,14 +76,14 @@ export function CrearTramite({ alCrear, anterior }: { alCrear: () => void; anter
               role="radio"
               aria-checked={elegida}
               onClick={() => setCategoria(c)}
-              className={`group flex items-center gap-4 rounded-2xl p-4 text-left ring-2 transition hover:-translate-y-0.5 hover:shadow-lg ${elegida ? 'bg-marca-claro/70 shadow-md ring-marca' : 'bg-white ring-slate-200 hover:ring-blue-200'}`}
+              className={`group flex items-center gap-3 rounded-2xl p-3 text-left sm:gap-4 sm:p-4 ring-2 transition hover:-translate-y-0.5 hover:shadow-lg ${elegida ? 'bg-marca-claro/70 shadow-md ring-marca' : 'bg-white ring-slate-200 hover:ring-blue-200'}`}
             >
-              <img src={imagen} alt={alt} className="h-24 w-32 shrink-0 object-contain drop-shadow-md transition group-hover:scale-105 sm:h-28 sm:w-40" />
-              <span className="h-20 w-px shrink-0 bg-slate-200" aria-hidden="true" />
+              <img src={imagen} alt={alt} className="h-20 w-24 shrink-0 object-contain drop-shadow-md transition group-hover:scale-105 sm:h-28 sm:w-40" />
+              <span className="hidden h-20 w-px shrink-0 bg-slate-200 sm:block" aria-hidden="true" />
               <span className="min-w-0 flex-1">
-                <span className="block text-lg font-extrabold text-marca-oscuro">{t} · {c}</span>
+                <span className="block whitespace-nowrap text-base font-extrabold text-marca-oscuro sm:text-lg">{t} · {c}</span>
                 <span className="block text-sm text-slate-600">{d}</span>
-                <span className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-marca-claro px-3 py-1 text-sm font-bold text-marca-oscuro"><Icono nombre="payments" className="text-base" />{soles(tasaDe(tramite, c))}</span>
+                <span className="mt-2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-marca-claro px-3 py-1 text-sm font-bold text-marca-oscuro"><Icono nombre="payments" className="text-base" />{soles(tasaDe(tramite, c))}</span>
               </span>
               <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 ${elegida ? 'border-marca bg-marca text-white' : 'border-slate-300 bg-white'}`} aria-hidden="true">
                 {elegida && <Icono nombre="check" className="text-lg" />}

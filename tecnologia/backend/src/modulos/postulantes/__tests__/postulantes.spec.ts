@@ -21,6 +21,7 @@ describe('Registro del postulante con DNI (RF03, RF04)', () => {
       },
       buscarPorId: async (id) => postulantes.find((p) => p.id === id) ?? null,
       buscarVarios: async (ids) => postulantes.filter((p) => ids.includes(p.id)),
+      actualizarContacto: async () => undefined,
     };
     const usuarios = { crear: jest.fn(async (d) => d) } as never;
     return { repo, usuarios };

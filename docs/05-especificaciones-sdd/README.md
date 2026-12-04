@@ -30,11 +30,12 @@ Cada funcionalidad se escribió primero como especificación y después se progr
 | [SDD-13](sdd-13-asistente-virtual.md) | Asistente virtual con la IA de orientación | RF14, RF15 | 11 |
 | [SDD-14](sdd-14-revalidacion-y-duplicado.md) | Revalidación, duplicado y rechazo del trámite (sprint 3) | RF25, RF26 | 8 |
 | [SDD-15](sdd-15-reportes.md) | Reportes del supervisor y del administrador (sprint 3) | RF18 | 6 |
+| [SDD-16](sdd-16-mi-cuenta.md) | Mi cuenta y recuperación de la contraseña (sprint 3) | RF28 | 6 |
 
 ## Trazabilidad
 
-La [matriz de trazabilidad](matriz-trazabilidad.md) relaciona cada uno de los 80 criterios con su regla o endpoint, las pruebas que lo comprueban y el resultado de la última ejecución. Se genera desde los reportes de las pruebas ([cómo](../../tecnologia/pruebas-calidad/trazabilidad/README.md)).
+La [matriz de trazabilidad](matriz-trazabilidad.md) relaciona cada uno de los 86 criterios con su regla o endpoint, las pruebas que lo comprueban y el resultado de la última ejecución. Se genera desde los reportes de las pruebas ([cómo](../../tecnologia/pruebas-calidad/trazabilidad/README.md)).
 
 ## Flujo que conectan
 
-`Registro (SDD-02)` → `Expediente (SDD-04)` → `Documentos (SDD-05)` → `Pago (SDD-06)` → `Cita (SDD-07)` → `Evaluaciones (SDD-08)` → `Verificaciones (SDD-11)` → `Revisión y emisión (SDD-12)`, con `Notificaciones (SDD-09)` y `Auditoría (SDD-10)` en cada paso, y `Identidad (SDD-01)` protegiendo todo. El `Asistente (SDD-13)` acompaña al postulante en cualquier etapa. La `Revalidación y el duplicado (SDD-14)` reutilizan el mismo flujo con una ruta más corta, y los `Reportes (SDD-15)` leen todo el flujo sin modificarlo.
+`Registro (SDD-02)` → `Expediente (SDD-04)` → `Documentos (SDD-05)` → `Pago (SDD-06)` → `Cita (SDD-07)` → `Evaluaciones (SDD-08)` → `Verificaciones (SDD-11)` → `Revisión y emisión (SDD-12)`, con `Notificaciones (SDD-09)` y `Auditoría (SDD-10)` en cada paso, y `Identidad (SDD-01)` protegiendo todo. El `Asistente (SDD-13)` acompaña al postulante en cualquier etapa. La `Revalidación y el duplicado (SDD-14)` reutilizan el mismo flujo con una ruta más corta, los `Reportes (SDD-15)` leen todo el flujo sin modificarlo, y `Mi cuenta (SDD-16)` deja a cada usuario mantener su contacto y su contraseña.

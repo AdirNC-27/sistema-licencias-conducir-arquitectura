@@ -41,5 +41,22 @@ describe('Notificaciones · Observer (RF13)', () => {
     await listener.alCambiarEtapa({ expedienteId: 1, numero: 'EXP-2026-00001', postulanteId: 10, etapaAnterior: 'EMISION', etapaNueva: 'RECHAZADA', motivo: 'La licencia está retenida' });
     expect(servicio.enviar).toHaveBeenCalledWith(expect.objectContaining({ asunto: 'Tu trámite EXP-2026-00001 fue rechazado', texto: expect.stringContaining('Motivo: La licencia está retenida.') }));
   });
-});
 
+  it('envía el código de recuperación solo por correo, sin guardarlo como aviso (RF28)', async () => {
+    const { servicio, avisos, listener } = crear(true);
+    await listener.alPedirRecuperacion({ postulanteId: 10, codigo: '048213', minutos: 15 });
+    expect(servicio.enviar).toHaveBeenCalledWith(expect.objectContaining({ correo: 'j@c.pe', asunto: expect.stringContaining('048213'), texto: expect.stringContaining('15 minutos') }));
+    expect(avisos.guardar).not.toHaveBeenCalled();
+    const sinPostulante = crear(true, false);
+    await sinPostulante.listener.alPedirRecuperacion({ postulanteId: 99, codigo: '111111', minutos: 15 });
+    expect(sinPostulante.servicio.enviar).not.toHaveBeenCalled();
+  });
+
+  it('avisa al titular cuando su contraseña cambia (RF28)', async () => {
+    const { avisos, listener } = crear(true);
+    await listener.alCambiarClave({ postulanteId: 10, porRecuperacion: true });
+    expect(avisos.guardar).toHaveBeenLastCalledWith(expect.objectContaining({ asunto: 'Tu contraseña fue cambiada', texto: expect.stringContaining('código de recuperación') }));
+    await listener.alCambiarClave({ postulanteId: 10, porRecuperacion: false });
+    expect(avisos.guardar).toHaveBeenLastCalledWith(expect.objectContaining({ texto: expect.stringContaining('«Mi cuenta»') }));
+  });
+});

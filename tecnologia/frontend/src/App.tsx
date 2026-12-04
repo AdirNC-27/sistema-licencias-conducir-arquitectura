@@ -18,6 +18,8 @@ import { Pago } from './paginas/postulante/Pago';
 import { Resultados } from './paginas/postulante/Resultados';
 import { Login } from './paginas/publico/Login';
 import { Registro } from './paginas/publico/Registro';
+import { Recuperar } from './paginas/publico/Recuperar';
+import { MiCuenta } from './paginas/compartido/MiCuenta';
 import { Emision } from './paginas/supervisor/Emision';
 import { PorValidar } from './paginas/supervisor/PorValidar';
 import { Revision } from './paginas/supervisor/Revision';
@@ -46,6 +48,7 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
           <Route path="/registro" element={<Registro />} />
+          <Route path="/recuperar" element={<Recuperar />} />
           <Route path="/postulante" element={area('POSTULANTE')}>
             <Route index element={<Inicio />} />
             <Route path="documentos" element={<Documentos />} />
@@ -53,14 +56,17 @@ export default function App() {
             <Route path="cita" element={<Cita />} />
             <Route path="resultados" element={<Resultados />} />
             <Route path="avisos" element={<Avisos />} />
+            <Route path="cuenta" element={<MiCuenta />} />
           </Route>
           <Route path="/gestor" element={area('GESTOR')}>
             <Route index element={<Bandeja />} />
             <Route path="expedientes/:id" element={<Detalle />} />
             <Route path="consultas" element={<Consultas />} />
+            <Route path="cuenta" element={<MiCuenta />} />
           </Route>
           <Route path="/evaluador" element={area('EVALUADOR')}>
             <Route index element={<Examenes />} />
+            <Route path="cuenta" element={<MiCuenta />} />
           </Route>
           <Route path="/supervisor" element={area('SUPERVISOR')}>
             <Route index element={<PorValidar />} />
@@ -68,6 +74,7 @@ export default function App() {
             <Route path="expedientes/:id" element={<Revision />} />
             <Route path="reportes" element={<Reportes />} />
             <Route path="auditoria" element={<Auditoria />} />
+            <Route path="cuenta" element={<MiCuenta />} />
           </Route>
           <Route path="/admin" element={area('ADMINISTRADOR')}>
             <Route index element={<Usuarios />} />
@@ -75,6 +82,7 @@ export default function App() {
             <Route path="contenidos" element={<Contenidos />} />
             <Route path="reportes" element={<Reportes />} />
             <Route path="auditoria" element={<Auditoria />} />
+            <Route path="cuenta" element={<MiCuenta />} />
           </Route>
           <Route path="*" element={<Raiz />} />
         </Routes>

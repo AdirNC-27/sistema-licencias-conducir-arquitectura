@@ -4,7 +4,7 @@ import {
   CircleCheck, CircleCheckBig, ClipboardCheck, ClipboardList, ExternalLink, Eye, FilePlus, FileText, FolderOpen, History,
   IdCard, Inbox, Landmark, Lock, LogOut, Mail, MapPin, Menu, Pointer, Receipt, SquarePen, Upload, UserPlus, Users,
   Wallet, House, Bot, MessageCircleQuestionMark, Send, ShieldCheck, BookOpen, Undo2, ListTodo, TriangleAlert, X, UserRound, LogIn, ChevronsRight, type LucideIcon,
-  Search, ShieldUser, UserCheck, UserX, Clock, Hourglass, MessagesSquare, CircleX, ScrollText, Gauge, FileWarning, Minus, Download, Camera, Hospital, GraduationCap, ArrowLeftRight, Map, ChevronDown, Printer, PenLine, Info, ChartColumn,
+  Search, EyeOff, KeyRound, UserCog, ShieldUser, UserCheck, UserX, Clock, Hourglass, MessagesSquare, CircleX, ScrollText, Gauge, FileWarning, Minus, Download, Camera, Hospital, GraduationCap, ArrowLeftRight, Map, ChevronDown, Printer, PenLine, Info, ChartColumn,
 } from 'lucide-react';
 
 type Svg = (p: SVGProps<SVGSVGElement>) => React.JSX.Element;
@@ -23,7 +23,7 @@ export const ICONOS: Record<string, LucideIcon | Svg> = {
   account_balance: Landmark, home: House, description: FileText, payments: Wallet, event: CalendarDays,
   fact_check: ClipboardCheck, notifications: Bell, inbox: Inbox, quiz: ClipboardList, verified: BadgeCheck,
   badge: IdCard, history: History, group: Users, calendar_month: CalendarRange, logout: LogOut, menu: Menu,
-  visibility: Eye, upload: Upload, person_add: UserPlus, open_in_new: ExternalLink, mail: Mail, lock: Lock,
+  visibility: Eye, visibility_off: EyeOff, key: KeyRound, manage_accounts: UserCog, upload: Upload, person_add: UserPlus, open_in_new: ExternalLink, mail: Mail, lock: Lock,
   location_on: MapPin, event_available: CalendarCheck, event_busy: CalendarX, edit_note: SquarePen,
   chevron_right: ChevronRight, check_circle: CircleCheck, check: Check, arrow_forward: ArrowRight,
   arrow_back: ArrowLeft, touch_app: Pointer, task_alt: CircleCheckBig, receipt_long: Receipt,

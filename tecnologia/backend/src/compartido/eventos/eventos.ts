@@ -5,6 +5,8 @@ export const EVENTOS = {
   CITA_RESERVADA: 'cita.reservada',
   LICENCIA_REGISTRADA: 'licencia.registrada',
   CONSULTA_RESPONDIDA: 'asistente.consulta-respondida',
+  CODIGO_RECUPERACION: 'cuenta.codigo-recuperacion',
+  CLAVE_CAMBIADA: 'cuenta.clave-cambiada',
 } as const;
 
 export interface OperacionAuditable {
@@ -45,4 +47,17 @@ export interface ConsultaRespondida {
   consultaId: number;
   postulanteId: number;
   pregunta: string;
+}
+
+/** RF28: código de un solo uso para recuperar la contraseña. Solo viaja por correo, nunca se guarda como aviso. */
+export interface CodigoRecuperacion {
+  postulanteId: number;
+  codigo: string;
+  minutos: number;
+}
+
+/** RF28: aviso de seguridad al titular cuando su contraseña cambia. */
+export interface ClaveCambiada {
+  postulanteId: number;
+  porRecuperacion: boolean;
 }
