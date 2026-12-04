@@ -43,7 +43,7 @@ export function Resultados() {
                   return (
                     <div key={n} className={`flex-1 rounded-xl p-3 text-center ${!intento ? 'bg-slate-50 text-slate-500' : intento.aprobado ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
                       <p className="text-xs font-semibold">Intento {n}</p>
-                      <p className="text-xl font-extrabold">{intento ? intento.puntaje : '—'}</p>
+                      <p className="text-xl font-bold">{intento ? intento.puntaje : '—'}</p>
                     </div>
                   );
                 })}

@@ -9,7 +9,7 @@ import { useSesion } from '../../sesion/sesion';
 function Dato({ etiqueta, valor }: { etiqueta: string; valor: ReactNode }) {
   return (
     <div className="rounded-xl bg-slate-50 px-4 py-3 ring-1 ring-slate-200/70">
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{etiqueta}</p>
+      <p className="text-xs font-medium text-slate-500">{etiqueta}</p>
       <p className="mt-0.5 break-words font-semibold text-marca-oscuro">{valor}</p>
     </div>
   );

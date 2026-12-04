@@ -37,11 +37,11 @@ export function Pendientes({ titulo = 'Tus pendientes', vacio, lista = false }: 
   if (lista) {
     return (
       <section className="tarjeta" aria-label={titulo}>
-        <h2 className="mb-3 flex items-center gap-2 font-bold text-marca-oscuro"><Icono nombre="pendientes" className="text-lg" />{titulo}</h2>
-        <ul className="grid gap-2 md:grid-cols-2">
+        <h2 className="mb-2 text-sm font-semibold text-slate-900">{titulo}</h2>
+        <ul className="space-y-2">
           {datos.map((p) => (
             <li key={p.codigo}>
-              <Link to={p.ruta} className={`flex h-full items-start gap-3 rounded-xl px-3.5 py-3 text-sm transition hover:brightness-95 ${p.urgente ? 'bg-amber-50 text-amber-900 ring-1 ring-amber-200' : 'bg-fondo text-slate-700'}`}>
+              <Link to={p.ruta} className={`flex h-full items-start gap-2.5 rounded-lg px-3 py-2.5 text-sm transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca ${p.urgente ? 'bg-amber-50 text-amber-900 ring-1 ring-inset ring-amber-200' : 'bg-slate-50 text-slate-700'}`}>
                 <Icono nombre={p.urgente ? 'alerta' : 'chevron_right'} className={`mt-0.5 shrink-0 text-base ${p.urgente ? 'text-amber-600' : 'text-marca'}`} />
                 <span>{p.texto}</span>
               </Link>
@@ -53,7 +53,7 @@ export function Pendientes({ titulo = 'Tus pendientes', vacio, lista = false }: 
   }
   return (
     <section aria-label={titulo}>
-      <h2 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-slate-600"><Icono nombre="pendientes" className="text-base" />{titulo}</h2>
+      <h2 className="mb-2 text-sm font-semibold text-slate-700">{titulo}</h2>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-3">
         {datos.map((p) => {
           const { numero, etiqueta, detalle } = partes(p);
@@ -61,11 +61,11 @@ export function Pendientes({ titulo = 'Tus pendientes', vacio, lista = false }: 
           return (
             <li key={p.codigo}>
               <Link to={p.ruta} title={p.texto}
-                className={`group relative flex h-full items-center gap-3.5 rounded-2xl bg-white/95 p-4 shadow-sm ring-1 transition hover:-translate-y-0.5 hover:shadow-md ${p.urgente ? 'ring-amber-300' : 'ring-slate-200/70'}`}>
-                <Mosaico icono={icono} color={color} className="h-12 w-12 text-xl" />
+                className={`group relative flex h-full items-center gap-3 rounded-xl border bg-white p-3.5 transition hover:border-marca/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca ${p.urgente ? 'border-amber-300' : 'border-slate-200/80'}`}>
+                <Mosaico icono={icono} color={color} className="h-10 w-10 text-lg" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2">
-                    {numero && <span className="text-2xl font-extrabold leading-none text-marca-oscuro">{numero}</span>}
+                    {numero && <span className="text-xl font-semibold leading-none text-slate-900">{numero}</span>}
                     {p.urgente && <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold uppercase text-amber-800"><Icono nombre="alerta" />Urgente</span>}
                   </div>
                   <p className="mt-1 line-clamp-3 text-[13px] leading-snug text-slate-600 first-letter:uppercase">{etiqueta}</p>

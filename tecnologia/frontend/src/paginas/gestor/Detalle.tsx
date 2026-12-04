@@ -52,7 +52,7 @@ export function Detalle() {
         <div className="flex items-center gap-4">
           <Avatar nombre={p?.nombre} className="h-14 w-14 text-lg" />
           <div>
-          <p className="text-2xl font-extrabold text-marca">{e.numero}</p>
+          <p className="text-2xl font-bold text-marca">{e.numero}</p>
           <p className="font-medium capitalize">{p?.nombre.toLowerCase()} · DNI {p?.dni}</p>
           <p className="text-sm text-slate-500">{p?.correo} · {p?.celular}</p>
           </div>

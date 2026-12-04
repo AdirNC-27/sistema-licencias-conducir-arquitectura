@@ -39,7 +39,7 @@ export function Login() {
         </svg>
         <Encabezado />
         <div className="relative z-10 mx-auto mt-[3vh] max-w-xl text-center">
-          <h1 className="text-[clamp(1.9rem,4.2vh,2.6rem)] font-extrabold leading-tight">
+          <h1 className="text-[clamp(1.9rem,4.2vh,2.6rem)] font-bold leading-tight">
             <span aria-hidden="true" className="mr-2 inline-block -skew-x-12 text-red-500">/</span>Tu licencia clase B,
             <span className="mt-2 flex w-fit -skew-x-6 items-center gap-2 rounded-xl bg-white px-5 py-1 text-marca-oscuro shadow-lg sm:mx-auto">
               <span className="skew-x-6">paso a paso y en línea</span>
@@ -49,7 +49,7 @@ export function Login() {
           <p className="mx-auto mt-3 max-w-md text-blue-100">Motos (II-B) y mototaxis (II-C). Consulta tu etapa, tu plazo y tu cita sin ir en persona.</p>
           <div className="mx-auto mt-[2.5vh] grid max-w-lg grid-cols-3 gap-3 text-sm">
             {[['description', 'Requisitos TUPA'], ['event', 'Cita con cupo'], ['notifications', 'Avisos por correo']].map(([i, t]) => (
-              <div key={t} className="rounded-2xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
+              <div key={t} className="rounded-xl border border-white/20 bg-white/10 p-3 backdrop-blur-sm">
                 <Icono nombre={i} className="mx-auto mb-1 text-2xl text-amber-300" />
                 <p className="font-medium">{t}</p>
               </div>
@@ -73,7 +73,7 @@ export function Login() {
             <Escudo className="h-16 w-auto drop-shadow" />
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-blue-200">Municipalidad Provincial de Huamanga</p>
-              <h1 className="text-xl font-extrabold">Licencias Clase B</h1>
+              <h1 className="text-xl font-bold">Licencias Clase B</h1>
             </div>
           </div>
           <p className="mt-5 text-lg font-bold leading-snug">
@@ -83,9 +83,9 @@ export function Login() {
         </div>
         <div className="w-full max-w-md p-6 pt-8 lg:pt-6">
           <div className="flex items-start gap-4">
-            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-marca-claro text-marca"><Icono nombre="person" className="text-2xl" /></div>
+            <div className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-marca-claro text-marca"><Icono nombre="person" className="text-2xl" /></div>
             <div>
-              <h2 className="text-2xl font-extrabold text-marca-oscuro sm:text-3xl">Ingresa a tu cuenta</h2>
+              <h2 className="text-2xl font-bold text-marca-oscuro sm:text-3xl">Ingresa a tu cuenta</h2>
               <p className="subtitulo">Ciudadanos con su DNI; personal con su usuario de la MPH.</p>
             </div>
           </div>
@@ -123,7 +123,7 @@ export function Login() {
 /** Escudo de la MPH: si aún no está en public/escudo-huamanga.png, se muestra el ícono institucional. */
 function Escudo({ className }: { className: string }) {
   const [falta, setFalta] = useState(false);
-  if (falta) return <div className={`grid shrink-0 place-items-center rounded-2xl bg-marca text-white ${className}`}><Icono nombre="account_balance" className="text-2xl" /></div>;
+  if (falta) return <div className={`grid shrink-0 place-items-center rounded-xl bg-marca text-white ${className}`}><Icono nombre="account_balance" className="text-2xl" /></div>;
   return <img src="/escudo-huamanga.png" alt="Escudo de la Municipalidad Provincial de Huamanga" className={`shrink-0 object-contain ${className}`} onError={() => setFalta(true)} />;
 }
 

@@ -75,9 +75,9 @@ export function Usuarios() {
               <input type="search" className="campo pl-10" placeholder="Buscar por nombre o usuario" value={buscar} onChange={(e) => setBuscar(e.target.value)} />
             </label>
           </div>
-          <div className="overflow-x-auto rounded-2xl bg-white shadow-sm ring-1 ring-slate-200/70">
+          <div className="overflow-x-auto rounded-xl border border-slate-200/80 bg-white">
             <table className="w-full min-w-[760px] text-left text-sm">
-              <thead className="border-b border-slate-100 text-xs uppercase tracking-wide text-slate-500"><tr><th className="px-4 py-3">Nombre</th><th className="px-4 py-3">Usuario</th><th className="px-4 py-3">Estado</th><th className="px-4 py-3">Rol</th><th className="px-4 py-3"><span className="sr-only">Acciones</span></th></tr></thead>
+              <thead className="border-b border-slate-200 bg-slate-50/80 text-xs font-medium text-slate-500"><tr><th className="px-4 py-3">Nombre</th><th className="px-4 py-3">Usuario</th><th className="px-4 py-3">Estado</th><th className="px-4 py-3">Rol</th><th className="px-4 py-3"><span className="sr-only">Acciones</span></th></tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {visibles.map((c) => (
                   <tr key={c.id} className="hover:bg-fondo">

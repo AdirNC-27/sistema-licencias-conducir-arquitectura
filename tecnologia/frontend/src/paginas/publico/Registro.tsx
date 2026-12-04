@@ -41,7 +41,7 @@ export function Registro() {
         <div className="flex items-center gap-3">
           <div className="grid h-11 w-11 place-items-center rounded-xl bg-marca-claro text-marca"><Icono nombre="person_add" /></div>
           <div>
-            <h1 className="text-xl font-extrabold text-marca-oscuro">Crear cuenta de postulante</h1>
+            <h1 className="text-xl font-bold text-marca-oscuro">Crear cuenta de postulante</h1>
             <p className="text-sm text-slate-500">Tus nombres se completan con tu DNI (API Perú).</p>
           </div>
         </div>

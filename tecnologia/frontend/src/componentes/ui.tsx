@@ -17,7 +17,7 @@ const COLOR_ESTADO: Record<string, string> = {
 };
 
 export function Chip({ children, color = 'gris' }: { children: ReactNode; color?: string }) {
-  return <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${COLORES[color]}`}>{children}</span>;
+  return <span className={`inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${COLORES[color]}`}>{children}</span>;
 }
 
 export const ChipEstado = ({ estado }: { estado: string }) => <Chip color={COLOR_ESTADO[estado] ?? 'gris'}>{estado.charAt(0) + estado.slice(1).toLowerCase()}</Chip>;
@@ -30,12 +30,12 @@ export function Icono({ nombre, className = '' }: { nombre: string; className?: 
 
 /** Ícono en un recuadro de color: encabezados, indicadores y tarjetas. */
 export function Mosaico({ icono, color = 'azul', className = 'h-12 w-12 text-2xl' }: { icono: string; color?: ColorMosaico; className?: string }) {
-  return <span className={`grid shrink-0 place-items-center rounded-2xl ${MOSAICOS[color]} ${className}`}><Icono nombre={icono} /></span>;
+  return <span className={`grid shrink-0 place-items-center rounded-lg ${MOSAICOS[color]} ${className}`}><Icono nombre={icono} /></span>;
 }
 
 export type ColorMosaico = keyof typeof MOSAICOS;
 const MOSAICOS = {
-  azul: 'bg-gradient-to-br from-blue-500 to-marca-oscuro text-white shadow-md shadow-blue-200',
+  azul: 'bg-marca text-white',
   verde: 'bg-emerald-100 text-emerald-700',
   ambar: 'bg-amber-100 text-amber-700',
   rojo: 'bg-red-100 text-red-600',
@@ -47,9 +47,9 @@ const MOSAICOS = {
 
 export function Encabezado({ titulo, subtitulo, accion, icono }: { titulo: string; subtitulo?: string; accion?: ReactNode; icono?: string }) {
   return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-      <div className="flex min-w-0 items-center gap-4">
-        {icono && <Mosaico icono={icono} className="h-14 w-14 text-[1.7rem]" />}
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div className="flex min-w-0 items-center gap-3">
+        {icono && <Mosaico icono={icono} className="hidden h-10 w-10 text-xl sm:grid" />}
         <div className="min-w-0">
           <h1 className="titulo">{titulo}</h1>
           {subtitulo && <p className="subtitulo">{subtitulo}</p>}
@@ -64,9 +64,9 @@ export function Encabezado({ titulo, subtitulo, accion, icono }: { titulo: strin
 export function Indicador({ valor, etiqueta, icono, color = 'celeste' }: { valor: ReactNode; etiqueta: string; icono: string; color?: ColorMosaico }) {
   return (
     <div className="tarjeta flex items-center gap-4 p-4">
-      <Mosaico icono={icono} color={color} />
+      <Mosaico icono={icono} color={color} className="h-10 w-10 text-xl" />
       <div className="min-w-0">
-        <p className="text-2xl font-extrabold leading-none text-marca-oscuro">{valor}</p>
+        <p className="text-xl font-semibold leading-none text-slate-900">{valor}</p>
         <p className="mt-1 text-sm text-slate-500">{etiqueta}</p>
       </div>
     </div>
@@ -76,12 +76,12 @@ export function Indicador({ valor, etiqueta, icono, color = 'celeste' }: { valor
 /** Pestañas de filtro con contador. */
 export function Pestanas<T extends string>({ opciones, valor, alCambiar }: { opciones: { clave: T; nombre: string; cantidad?: number }[]; valor: T; alCambiar: (v: T) => void }) {
   return (
-    <div role="tablist" className="flex flex-wrap gap-1 rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-slate-200/70">
+    <div role="tablist" className="flex flex-wrap gap-1 rounded-lg border border-slate-200 bg-white p-1">
       {opciones.map((o) => {
         const activa = o.clave === valor;
         return (
           <button key={o.clave} role="tab" aria-selected={activa} onClick={() => alCambiar(o.clave)}
-            className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition ${activa ? 'bg-marca text-white shadow' : 'text-slate-600 hover:bg-fondo'}`}>
+            className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca ${activa ? 'bg-marca text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
             {o.nombre}
             {o.cantidad !== undefined && <span className={`rounded-full px-2 py-0.5 text-xs ${activa ? 'bg-white/20' : 'bg-slate-100 text-slate-500'}`}>{o.cantidad}</span>}
           </button>
@@ -104,7 +104,7 @@ export function Aviso({ tipo = 'info', children }: { tipo?: 'info' | 'error' | '
     ok: 'bg-emerald-50 text-emerald-800 ring-emerald-200',
     alerta: 'bg-amber-50 text-amber-900 ring-amber-200',
   }[tipo];
-  return <div role={tipo === 'error' ? 'alert' : 'status'} className={`rounded-xl px-4 py-3 text-sm ring-1 ${estilos}`}>{children}</div>;
+  return <div role={tipo === 'error' ? 'alert' : 'status'} className={`rounded-lg px-4 py-3 text-sm ring-1 ring-inset ${estilos}`}>{children}</div>;
 }
 
 export function Cargando({ texto = 'Cargando…' }: { texto?: string }) {
@@ -119,8 +119,8 @@ export function Cargando({ texto = 'Cargando…' }: { texto?: string }) {
 export function Vacio({ titulo, texto, icono = 'inbox' }: { titulo: string; texto?: string; icono?: string }) {
   return (
     <div className="tarjeta flex flex-col items-center py-12 text-center">
-      <Icono nombre={icono} className="mb-3 text-5xl text-slate-300" />
-      <p className="font-semibold text-slate-700">{titulo}</p>
+      <Icono nombre={icono} className="mb-3 text-4xl text-slate-300" />
+      <p className="font-medium text-slate-700">{titulo}</p>
       {texto && <p className="mt-1 max-w-sm text-sm text-slate-500">{texto}</p>}
     </div>
   );
@@ -128,7 +128,7 @@ export function Vacio({ titulo, texto, icono = 'inbox' }: { titulo: string; text
 
 export function Barra({ porcentaje, color = 'bg-marca' }: { porcentaje: number; color?: string }) {
   return (
-    <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
       <div className={`h-full rounded-full ${color} transition-all`} style={{ width: `${Math.min(100, Math.max(0, porcentaje))}%` }} />
     </div>
   );
@@ -141,7 +141,7 @@ export function CampoClave({ id, valor, alCambiar, autoComplete = 'current-passw
     <div className="relative">
       <Icono nombre="lock" className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-lg text-slate-500" />
       <input id={id} type={visible ? 'text' : 'password'} className="campo pl-11 pr-12" autoComplete={autoComplete} autoCapitalize="none" autoCorrect="off" spellCheck={false} minLength={minLength} placeholder={placeholder} value={valor} onChange={(e) => alCambiar(e.target.value)} required />
-      <button type="button" onClick={() => setVisible(!visible)} aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={visible} className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-marca">
+      <button type="button" onClick={() => setVisible(!visible)} aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'} aria-pressed={visible} className="absolute right-1.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-md text-slate-500 hover:bg-slate-100 hover:text-marca">
         <Icono nombre={visible ? 'visibility_off' : 'visibility'} className="text-lg" />
       </button>
     </div>
