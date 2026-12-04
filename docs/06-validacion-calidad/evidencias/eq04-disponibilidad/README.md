@@ -4,6 +4,8 @@
 
 Las 2 semanas de monitoreo y el reinicio en el servidor necesitan el sistema desplegado, por eso esas mediciones quedan para el **Sprint 3**. Lo que no depende del despliegue ya está medido.
 
+**Sprint 3:** el sistema se publicó el 04/12/2026 en https://licenciasclaseb.com ([despliegue](../../../09-despliegue/README.md#publicación-actual)). Desde esa fecha corren el monitoreo de UptimeRobot y la copia diaria en el servidor.
+
 ## Estado por medida
 
 | Medida | Meta | Estado | Evidencia |

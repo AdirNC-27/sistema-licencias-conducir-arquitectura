@@ -1,0 +1,62 @@
+Despliegue en producción · 04/12/2026 (hora del servidor en UTC)
+URL: https://licenciasclaseb.com
+Servidor: VM de Azure "licencias-api" · West US 2 · Standard B2als_v2 (2 vCPU, 4 GB) · Ubuntu 24.04.5 LTS · Docker Engine 29.10.1
+Los valores secretos de .env no aparecen en este registro.
+
+== Variables configuradas en despliegue/.env (solo los nombres) ==
+$ grep -o '^[A-Z_]*=.' .env | cut -d= -f1
+DOMINIO
+CORREO_ACME
+DB_CLAVE
+JWT_SECRETO
+CORREO_PROVEEDOR
+IA_MODELO
+DIAS_RESPALDO
+IA_API_KEY
+APIPERU_TOKEN
+SMTP_HOST
+SMTP_PUERTO
+SMTP_USUARIO
+SMTP_CLAVE
+SMTP_REMITENTE
+
+== Construcción y arranque ==
+$ docker compose -f docker-compose.prod.yml up -d --build
+ ✔ Image licencias-api                  Built       92.1s
+ ✔ Image licencias-portal               Built       92.2s
+ ✔ Container licencias-db-1             Healthy     15.0s
+ ✔ Container licencias-respaldo-1       Started     12.2s
+ ✔ Container licencias-api-1            Started     11.6s
+ ✔ Container licencias-portal-1         Started     11.6s
+ ✔ Container licencias-caddy-1          Started     12.1s
+
+$ docker compose -f docker-compose.prod.yml ps
+NAME                   IMAGE                SERVICE    STATUS                        PORTS
+licencias-api-1        licencias-api        api        Up About a minute (healthy)   3000/tcp
+licencias-caddy-1      caddy:2.8-alpine     caddy      Up About a minute             0.0.0.0:80->80/tcp, 0.0.0.0:443->443/tcp, 0.0.0.0:443->443/udp
+licencias-db-1         postgres:16-alpine   db         Up About a minute (healthy)   5432/tcp
+licencias-portal-1     licencias-portal     portal     Up About a minute (healthy)   80/tcp
+licencias-respaldo-1   postgres:16-alpine   respaldo   Up About a minute             5432/tcp
+
+$ docker compose -f docker-compose.prod.yml exec api wget -qO- http://localhost:3000/api/health
+{"status":"ok","info":{"postgresql":{"status":"up"}},"error":{},"details":{"postgresql":{"status":"up"}}}
+
+== Certificado de Let's Encrypt (Caddy) ==
+Los primeros intentos fallaron con NXDOMAIN porque el registro DNS aún no existía. Al crear el registro A, Caddy lo obtuvo solo:
+{"level":"info","logger":"tls.obtain","msg":"certificate obtained successfully","identifier":"licenciasclaseb.com","issuer":"acme-v02.api.letsencrypt.org-directory"}
+
+$ curl -s https://licenciasclaseb.com/api/health
+{"status":"ok","info":{"postgresql":{"status":"up"}},"error":{},"details":{"postgresql":{"status":"up"}}}
+
+== Cloudflare en modo proxy (CDN) con SSL "Full (strict)" ==
+$ getent hosts licenciasclaseb.com
+2606:4700:3031::ac43:d4e9 licenciasclaseb.com
+2606:4700:3036::6815:17bd licenciasclaseb.com
+(direcciones de Cloudflare: el dominio ya no expone la IP de la VM)
+
+$ curl -sI https://licenciasclaseb.com | grep -i -E "^server|cf-ray"
+server: cloudflare
+cf-ray: a64c4b9d3f202321-SEA
+
+$ curl -s https://licenciasclaseb.com/api/health
+{"status":"ok","info":{"postgresql":{"status":"up"}},"error":{},"details":{"postgresql":{"status":"up"}}}

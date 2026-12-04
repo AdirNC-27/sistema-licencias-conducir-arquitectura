@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><title>Despliegue en producción</title>
-<!-- Fuente del diagrama img/despliegue-produccion.png. Para regenerarlo: captura de 2000×1330 a escala 2 (Playwright). -->
+<!-- Fuente del diagrama img/despliegue-produccion.png. Para regenerarlo: captura de 2000×1450 a escala 2 (Playwright). -->
 <style>
   body{margin:0;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#222}
-  #lienzo{position:relative;width:2000px;height:1330px}
+  #lienzo{position:relative;width:2000px;height:1450px}
+  .naranja{background:#fff1e3;border:3px solid #e8731a;border-radius:14px;color:#7a3a00;display:flex;flex-direction:column;justify-content:center}
   .c{position:absolute;box-sizing:border-box;text-align:center;font-size:15px;line-height:1.35}
   .t{font-weight:bold;font-size:16px}
   .s{font-size:13px}
@@ -20,12 +21,17 @@
   svg{position:absolute;left:0;top:0}
   .et{position:absolute;background:#fff;font-size:14px;text-align:center;padding:1px 4px;line-height:1.3}
 </style></head><body><div id="lienzo">
-  <div class="c" style="left:0;top:18px;width:2000px"><div style="font-size:28px;font-weight:bold">Diagrama de despliegue · producción en un servidor (VPS)</div>
-    <div style="font-size:17px;margin-top:8px">Dominio propio con HTTPS automático, copia diaria de la base y monitoreo externo (Sprint 3 · ADR-010, ADR-011, ADR-018)</div></div>
+  <div class="c" style="left:0;top:18px;width:2000px"><div style="font-size:28px;font-weight:bold">Diagrama de despliegue · producción en Azure con Cloudflare</div>
+    <div style="font-size:17px;margin-top:8px">https://licenciasclaseb.com · dominio propio, DNS, CDN y HTTPS de punta a punta, copia diaria y monitoreo externo (Sprint 3 · ADR-010, ADR-011, ADR-018)</div></div>
 
-  <div class="c azul" style="left:570px;top:105px;width:300px;height:85px"><div class="t">Usuarios del sistema</div><div class="s">Navegador del postulante y del personal de la MPH (PC o celular)</div></div>
+  <div class="c azul" style="left:570px;top:90px;width:300px;height:80px"><div class="t">Usuarios del sistema</div><div class="s">Navegador del postulante y del personal de la MPH (PC o celular)</div></div>
 
-  <div class="c nodo" style="left:80px;top:250px;width:1380px;height:1000px"><b>«nodo» Servidor virtual (VPS)</b> · Ubuntu 24.04 LTS · 2 vCPU · 4 GB · Docker Engine · cortafuegos: solo 22, 80 y 443</div>
+  <div class="c naranja" style="left:400px;top:220px;width:640px;height:125px"><div class="t">Cloudflare (plan gratuito)</div><div class="s">[Registrador del dominio · DNS · proxy y CDN]</div><div style="margin-top:6px">Registro A <code>licenciasclaseb.com</code> → IP de la VM, en modo proxy<br>Caché de archivos estáticos en su red · certificado de borde · protección DDoS</div></div>
+  <div class="et" style="left:730px;top:181px">https://licenciasclaseb.com [HTTPS 443]</div>
+
+  <div style="position:absolute;left:0;top:120px;width:2000px;height:1330px">
+
+  <div class="c nodo" style="left:80px;top:250px;width:1380px;height:1000px"><b>«nodo» VM de Azure</b> <code>licencias-api</code> · West US 2 · B2als_v2 (2 vCPU, 4 GB) · Ubuntu 24.04</div>
   <div class="c compose" style="left:125px;top:305px;width:1290px;height:910px"><b>«entorno de ejecución» Docker Compose</b> · <code>despliegue/docker-compose.prod.yml</code> · red interna</div>
 
   <div class="c azul" style="left:560px;top:370px;width:440px;height:140px"><div class="t">licencias-caddy</div><div class="s">[Contenedor: caddy:2.8-alpine]</div><div style="margin-top:6px">Proxy inverso · HTTPS con Let's Encrypt<br>HSTS y encabezados de seguridad · gzip</div><div style="margin-top:6px"><b>Puertos 80 y 443 (los únicos publicados)</b></div></div>
@@ -34,12 +40,11 @@
 
   <div class="c ambar" style="left:640px;top:600px;width:420px;height:270px"><div class="t">licencias-api</div><div class="s">[Contenedor: node:24-alpine · imagen de 2 etapas]</div><div style="margin-top:8px">Monolito modular NestJS<br>API REST + Swagger en /api/docs<br>Ejecuta las migraciones al iniciar<br>CORS solo para el dominio · JWT con secreto propio<br>Reinicio automático (EQ-04)<br>Healthcheck: /api/health</div><div style="margin-top:8px"><b>Sin puerto publicado</b></div></div>
 
-  <div class="c nota" style="left:170px;top:830px;width:380px;height:115px;padding:8px"><div class="t" style="font-size:15px">Configuración</div><div class="s"><code>despliegue/.env</code>: dominio, claves de la base y del JWT,<br>tokens de API Perú, Brevo y Gemini<br>(fuera de Git y de las imágenes)</div></div>
+  <div class="c nota" style="left:170px;top:830px;width:380px;height:115px;padding:8px"><div class="t" style="font-size:15px">Configuración</div><div class="s"><code>despliegue/.env</code>: dominio, claves de la base y del JWT,<br>tokens de API Perú, correo y Gemini<br>(fuera de Git y de las imágenes)</div></div>
 
   <svg width="2000" height="1330"><defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#888"/></marker></defs>
     <g stroke="#444" stroke-width="2" fill="none">
-      <path d="M720 190 V365" marker-end="url(#f)"/>
-      <path d="M660 510 V565 H360 V615" marker-end="url(#f)"/>
+            <path d="M660 510 V565 H360 V615" marker-end="url(#f)"/>
       <path d="M850 510 V595" marker-end="url(#f)"/>
       <path d="M850 870 V955" marker-end="url(#f)"/>
       <path d="M550 1040 H675" marker-end="url(#f)"/>
@@ -55,8 +60,7 @@
     </g>
     <ellipse cx="850" cy="975" rx="170" ry="22" fill="#f0e9f8" stroke="#7b5ea7" stroke-width="1.5"/>
   </svg>
-  <div class="et" style="left:730px;top:205px">https://dominio [HTTPS 443]</div>
-  <div class="et" style="left:420px;top:552px">/ → portal:80</div>
+    <div class="et" style="left:420px;top:552px">/ → portal:80</div>
   <div class="et" style="left:858px;top:540px">/api/* → api:3000</div>
   <div class="et" style="left:790px;top:895px">db:5432 [SQL / TypeORM]</div>
   <div class="et" style="left:565px;top:1010px">pg_dump diario</div>
@@ -76,10 +80,16 @@
   <div class="c gris" style="left:1550px;top:310px;width:360px;height:75px"><div class="t">UptimeRobot</div><div class="s">Monitoreo externo · alerta por correo</div></div>
   <div class="c verde" style="left:1550px;top:405px;width:360px;height:75px"><div class="t">Let's Encrypt</div><div class="s">Certificado TLS gratuito, se renueva solo</div></div>
   <div class="c verde" style="left:1550px;top:640px;width:360px;height:70px"><div class="t">API Perú</div><div class="s">Consulta de datos del DNI</div></div>
-  <div class="c verde" style="left:1550px;top:730px;width:360px;height:70px"><div class="t">Correo electrónico</div><div class="s">Brevo (API) o servidor SMTP</div></div>
+  <div class="c verde" style="left:1550px;top:730px;width:360px;height:70px"><div class="t">Correo electrónico</div><div class="s">SMTP de Gmail (Brevo como alternativa)</div></div>
   <div class="c verde" style="left:1550px;top:820px;width:360px;height:70px"><div class="t">IA de orientación</div><div class="s">API de Gemini</div></div>
 
   <div class="c gris" style="left:1550px;top:1000px;width:360px;height:180px"><div class="t">GitHub</div><div class="s">[Repositorio y GitHub Actions]</div><div style="margin-top:8px;font-size:14px">El servidor actualiza con <code>git pull</code> y<br><code>docker compose up -d --build</code><br>solo desde <code>main</code>, con la CI en verde</div></div>
 
-  <div class="c" style="left:80px;top:1270px;width:1850px;height:46px;background:#f3f3f3;border:1px solid #ccc;border-radius:8px;padding-top:12px"><b>Leyenda:</b> azul = entrada (usuarios y proxy HTTPS) · verde = portal y servicios externos reales · ámbar = API (monolito) · morado = base de datos y volúmenes · gris = respaldo y monitoreo · línea discontinua ámbar = Docker Compose</div>
+  </div>
+
+  <svg width="2000" height="500" style="pointer-events:none"><defs><marker id="f0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#444"/></marker></defs>
+    <g stroke="#444" stroke-width="2" fill="none"><path d="M720 170 V215" marker-end="url(#f0)"/><path d="M970 345 V485" marker-end="url(#f0)"/></g></svg>
+  <div class="et" style="left:982px;top:392px">HTTPS al origen · SSL «Full (strict)» · NSG de Azure: 22, 80 y 443</div>
+
+  <div class="c" style="left:80px;top:1390px;width:1850px;height:46px;background:#f3f3f3;border:1px solid #ccc;border-radius:8px;padding-top:12px"><b>Leyenda:</b> naranja = Cloudflare · azul = entrada (usuarios y proxy HTTPS) · verde = portal y servicios externos reales · ámbar = API (monolito) · morado = base de datos y volúmenes · gris = respaldo y monitoreo · línea discontinua ámbar = Docker Compose</div>
 </div></body></html>

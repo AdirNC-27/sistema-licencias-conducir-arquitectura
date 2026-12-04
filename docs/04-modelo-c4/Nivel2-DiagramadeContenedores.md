@@ -41,7 +41,11 @@ Mostrar las piezas que se ejecutan por separado, su tecnología y cómo se comun
 
 | Comunicación | Medida |
 |---|---|
-| Navegador → Portal y API | HTTPS |
+| Navegador → Portal y API | HTTPS por Cloudflare hasta el servidor, con certificado validado en ambos tramos |
 | Portal → API | Token JWT con el rol en cada petición |
 | API → PostgreSQL | Solo desde la red interna; credenciales en variables de entorno |
 | API → servicios externos | Tokens de API Perú, IA y correo guardados solo en el servidor |
+
+## Dónde se ejecutan
+
+En producción los tres contenedores, más Caddy como proxy inverso y el contenedor de respaldo, corren con Docker Compose en una máquina virtual de Azure detrás de Cloudflare, en **https://licenciasclaseb.com**. El portal y la API comparten ese dominio: Caddy envía `/api/*` a la API y el resto al portal. Detalle en el [diagrama de despliegue](../02-arquitectura-software/diagrama-de-despliegue.md#producción).

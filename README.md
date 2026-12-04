@@ -18,6 +18,10 @@ Plataforma web académica para la gestión del trámite de licencias de conducir
 
 > **Prototipo académico:** no emite licencias con validez legal. Se integra con API Perú (consulta de DNI), una IA de orientación y el correo electrónico. El SNC, el SAT y el Registro Nacional de Sanciones son verificados por el gestor en sus portales oficiales.
 
+## Sistema publicado
+
+**https://licenciasclaseb.com** · API y Swagger en [`/api/docs`](https://licenciasclaseb.com/api/docs). Detalle del despliegue: [docs/09-despliegue](docs/09-despliegue/README.md).
+
 ## Arquitectura
 
 | Aspecto | Decisión |
@@ -30,7 +34,7 @@ Plataforma web académica para la gestión del trámite de licencias de conducir
 | API | REST documentada con OpenAPI (Swagger), contrato versionado y un solo formato de error |
 | Pruebas | Jest y Supertest, Postman con Newman, Playwright (E2E y accesibilidad) y k6 (carga) |
 | Base de datos | PostgreSQL |
-| Despliegue | Docker Compose (base, API y portal), Caddy con HTTPS en producción e integración continua con GitHub Actions |
+| Despliegue | Docker Compose (base, API y portal), Caddy con HTTPS, Cloudflare (DNS y CDN) y una VM de Azure en producción; integración continua con GitHub Actions |
 
 ## Estructura del repositorio
 
