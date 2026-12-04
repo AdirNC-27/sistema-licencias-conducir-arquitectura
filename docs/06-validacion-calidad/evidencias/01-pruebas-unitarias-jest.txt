@@ -2,30 +2,30 @@
 > licencias-clase-b-backend@0.0.1 test:cov
 > jest --coverage
 
-[33m[Nest] 285  - [39m12/04/2026, 5:24:02 PM [33m   WARN[39m [38;5;3m[ConsultarAsistenteUseCase] [39m[33mLa IA afirmó haber realizado una acción; se entrega el contenido aprobado[39m
-[33m[Nest] 285  - [39m12/04/2026, 5:24:02 PM [33m   WARN[39m [38;5;3m[ConsultarAsistentePersonalUseCase] [39m[33mLa IA afirmó haber realizado una acción; se entrega el contenido aprobado[39m
-[33m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [33m   WARN[39m [38;5;3m[AdaptadorIAGemini] [39m[33mLa IA respondió 429: cuota agotada[39m
-[33m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [33m   WARN[39m [38;5;3m[AdaptadorIAGemini] [39m[33mNo se pudo consultar la IA: timeout[39m
-[33m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [33m   WARN[39m [38;5;3m[ApiPeruDniAdapter] [39m[33mAPI Perú no validó el DNI 00000000: No se encontraron resultados[39m
-[33m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [33m   WARN[39m [38;5;3m[ApiPeruDniAdapter] [39m[33mAPI Perú no validó el DNI 00000000: 500[39m
-[33m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [33m   WARN[39m [38;5;3m[NotificadorBrevo] [39m[33mBREVO_API_KEY no configurada: no se envió "Tu trámite avanzó" a ana@correo.pe[39m
-[31m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [31m  ERROR[39m [38;5;3m[NotificadorBrevo] [39m[31mBrevo rechazó el correo a ana@correo.pe: HTTP 401[39m
-[31m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [31m  ERROR[39m [38;5;3m[NotificadorBrevo] [39m[31mNo se pudo enviar el correo a ana@correo.pe: timeout[39m
-[33m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [33m   WARN[39m [38;5;3m[NotificadorCorreo] [39m[33mSMTP no configurado: no se envió "Tu trámite avanzó" a ana@correo.pe[39m
-[31m[Nest] 285  - [39m12/04/2026, 5:24:05 PM [31m  ERROR[39m [38;5;3m[NotificadorCorreo] [39m[31mNo se pudo enviar el correo a ana@correo.pe: Invalid login[39m
+[33m[Nest] 2738  - [39m12/04/2026, 5:41:13 PM [33m   WARN[39m [38;5;3m[ConsultarAsistenteUseCase] [39m[33mLa IA afirmó haber realizado una acción; se entrega el contenido aprobado[39m
+[33m[Nest] 2738  - [39m12/04/2026, 5:41:14 PM [33m   WARN[39m [38;5;3m[ConsultarAsistentePersonalUseCase] [39m[33mLa IA afirmó haber realizado una acción; se entrega el contenido aprobado[39m
+[33m[Nest] 2738  - [39m12/04/2026, 5:41:15 PM [33m   WARN[39m [38;5;3m[ApiPeruDniAdapter] [39m[33mAPI Perú no validó el DNI 00000000: No se encontraron resultados[39m
+[33m[Nest] 2738  - [39m12/04/2026, 5:41:15 PM [33m   WARN[39m [38;5;3m[ApiPeruDniAdapter] [39m[33mAPI Perú no validó el DNI 00000000: 500[39m
+[33m[Nest] 2738  - [39m12/04/2026, 5:41:15 PM [33m   WARN[39m [38;5;3m[AdaptadorIAGemini] [39m[33mLa IA respondió 429: cuota agotada[39m
+[33m[Nest] 2738  - [39m12/04/2026, 5:41:15 PM [33m   WARN[39m [38;5;3m[AdaptadorIAGemini] [39m[33mNo se pudo consultar la IA: timeout[39m
+[33m[Nest] 2738  - [39m12/04/2026, 5:41:15 PM [33m   WARN[39m [38;5;3m[NotificadorCorreo] [39m[33mSMTP no configurado: no se envió "Tu trámite avanzó" a ana@correo.pe[39m
+[31m[Nest] 2738  - [39m12/04/2026, 5:41:15 PM [31m  ERROR[39m [38;5;3m[NotificadorCorreo] [39m[31mNo se pudo enviar el correo a ana@correo.pe: Invalid login[39m
+[33m[Nest] 2738  - [39m12/04/2026, 5:41:15 PM [33m   WARN[39m [38;5;3m[NotificadorBrevo] [39m[33mBREVO_API_KEY no configurada: no se envió "Tu trámite avanzó" a ana@correo.pe[39m
+[31m[Nest] 2738  - [39m12/04/2026, 5:41:15 PM [31m  ERROR[39m [38;5;3m[NotificadorBrevo] [39m[31mBrevo rechazó el correo a ana@correo.pe: HTTP 401[39m
+[31m[Nest] 2738  - [39m12/04/2026, 5:41:15 PM [31m  ERROR[39m [38;5;3m[NotificadorBrevo] [39m[31mNo se pudo enviar el correo a ana@correo.pe: timeout[39m
 -------------------------------------------|---------|----------|---------|---------|-------------------------------------
 File                                       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                   
 -------------------------------------------|---------|----------|---------|---------|-------------------------------------
-All files                                  |   99.23 |    93.12 |   98.28 |   99.62 |                                     
+All files                                  |   99.23 |    93.15 |   98.28 |   99.62 |                                     
  compartido/dominio                        |     100 |      100 |     100 |     100 |                                     
   categoria.ts                             |     100 |      100 |     100 |     100 |                                     
   errores.ts                               |     100 |      100 |     100 |     100 |                                     
   rol.ts                                   |     100 |      100 |     100 |     100 |                                     
  compartido/eventos                        |     100 |      100 |     100 |     100 |                                     
   eventos.ts                               |     100 |      100 |     100 |     100 |                                     
- compartido/presentacion                   |   96.77 |    87.17 |    87.5 |   96.55 |                                     
+ compartido/presentacion                   |   96.92 |    88.37 |    87.5 |   96.72 |                                     
   contrato.ts                              |     100 |      100 |     100 |     100 |                                     
-  filtro-errores.ts                        |   94.73 |       80 |   66.66 |   94.44 | 78-79                               
+  filtro-errores.ts                        |   95.12 |    82.75 |   66.66 |   94.87 | 81-82                               
   mensajes-validacion.ts                   |     100 |      100 |     100 |     100 |                                     
  compartido/seguridad                      |     100 |      100 |     100 |     100 |                                     
   decoradores.ts                           |     100 |      100 |     100 |     100 |                                     
@@ -159,14 +159,14 @@ All files                                  |   99.23 |    93.12 |   98.28 |   99
 -------------------------------------------|---------|----------|---------|---------|-------------------------------------
 
 =============================== Coverage summary ===============================
-Statements   : 99.23% ( 2458/2477 )
-Branches     : 93.12% ( 854/917 )
+Statements   : 99.23% ( 2461/2480 )
+Branches     : 93.15% ( 858/921 )
 Functions    : 98.28% ( 458/466 )
-Lines        : 99.62% ( 2098/2106 )
+Lines        : 99.62% ( 2101/2109 )
 ================================================================================
 
 Test Suites: 40 passed, 40 total
-Tests:       306 passed, 306 total
+Tests:       307 passed, 307 total
 Snapshots:   0 total
-Time:        7.753 s, estimated 18 s
+Time:        8.065 s, estimated 10 s
 Ran all test suites.

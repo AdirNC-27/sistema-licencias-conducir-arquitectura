@@ -109,8 +109,28 @@ describe('FiltroErrores: un solo formato de error para toda la API', () => {
   });
 
   it('convierte una restricción UNIQUE no anticipada en 409, no en 500', () => {
-    const duplicado = Object.assign(new Error('duplicate key value violates unique constraint'), { driverError: { code: '23505' } });
-    expect(filtro.traducir(duplicado)).toEqual({ estado: 409, error: 'RegistroDuplicado', mensaje: 'El registro ya existe' });
+    const duplicado = Object.assign(
+      new Error('duplicate key value violates unique constraint'),
+      { driverError: { code: '23505' } },
+    );
+    expect(filtro.traducir(duplicado)).toEqual({
+      estado: 409,
+      error: 'RegistroDuplicado',
+      mensaje: 'El registro ya existe',
+    });
+  });
+
+  it('convierte un texto con carácter nulo (PostgreSQL 22021) en 400, no en 500', () => {
+    const nulo = Object.assign(
+      new Error('invalid byte sequence for encoding "UTF8": 0x00'),
+      { driverError: { code: '22021' } },
+    );
+    expect(filtro.traducir(nulo)).toEqual({
+      estado: 400,
+      error: 'SolicitudInvalida',
+      mensaje: 'Datos de entrada inválidos',
+      detalles: ['Un texto contiene caracteres no permitidos'],
+    });
   });
 
   it('no expone detalles internos de un error inesperado', () => {

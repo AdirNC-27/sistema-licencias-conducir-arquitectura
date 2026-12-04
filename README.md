@@ -93,7 +93,7 @@ prototipo/                        # prototipo navegable (Google Stitch)
 
 | Tipo | Herramienta | Comando | Resultado |
 |---|---|---|---|
-| Unitarias del backend (dominio, casos de uso, controladores, adaptadores, seguridad, contrato) | Jest | `npm run test:cov` (backend) | 306 pruebas, 99.7 % de líneas de todo el backend salvo la persistencia |
+| Unitarias del backend (dominio, casos de uso, controladores, adaptadores, seguridad, contrato) | Jest | `npm run test:cov` (backend) | 307 pruebas, 99.6 % de líneas de todo el backend salvo la persistencia |
 | API con PostgreSQL | Jest + Supertest | `npm run test:e2e:cov` (backend) | 54 pruebas, con la matriz rol × operación (254 casos); 96.8 % de líneas de los repositorios |
 | Unitarias del portal | Vitest + Testing Library | `npm run test:cov` (frontend) | 53 pruebas, 98.8 % de líneas |
 | Funcionales y de contrato | Postman + Newman | ver [postman](tecnologia/pruebas-calidad/postman/README.md) | 188 solicitudes, 658 aserciones |

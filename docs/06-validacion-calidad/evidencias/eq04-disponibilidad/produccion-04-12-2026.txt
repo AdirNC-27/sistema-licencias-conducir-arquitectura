@@ -1,0 +1,26 @@
+EQ-04 en producción · https://licenciasclaseb.com · VM licencias-api (Azure, West US 2) · 04/12/2026 22:33 UTC
+Ejecutado en tecnologia/despliegue
+
+== Reinicio de la API hasta que /api/health responde por HTTPS ==
+$ s=$(date +%s.%N); docker compose -f docker-compose.prod.yml restart api; until curl -sf https://licenciasclaseb.com/api/health >/dev/null; do sleep 0.5; done; awk "BEGIN{print $(date +%s.%N)-$s \" s\"}"
+[+] restart 0/1
+ Container licencias-api-1 Restarting   10.3s
+12.4401 s
+
+== Copia y restauración ==
+$ docker compose -f docker-compose.prod.yml exec -T db pg_dump -Fc -U licencias licencias > ~/prueba-eq04.dump; ls -lh ~/prueba-eq04.dump
+-rw-rw-r-- 1 azureuser azureuser 64K Dec  4 22:34 /home/azureuser/prueba-eq04.dump
+
+$ time sh restaurar.sh ~/prueba-eq04.dump
+Se detiene la API para que nadie escriba durante la restauración...
+ Container licencias-api-1 Stopped   10.3s
+ Container licencias-db-1  Healthy    0.0s
+ Container licencias-api-1 Started    0.2s
+Restaurado /home/azureuser/prueba-eq04.dump.
+
+real    0m11.806s
+user    0m0.210s
+sys     0m0.103s
+
+$ sleep 5; curl -s https://licenciasclaseb.com/api/health
+{"status":"ok","info":{"postgresql":{"status":"up"}},"error":{},"details":{"postgresql":{"status":"up"}}}

@@ -61,10 +61,13 @@ const GENERICO =
  * Red de seguridad: una restricción UNIQUE de PostgreSQL (código 23505) que ningún caso de uso anticipó,
  * por ejemplo dos solicitudes simultáneas. Se reconoce por el código, sin importar TypeORM en esta capa.
  */
-function esRegistroDuplicado(error: unknown): boolean {
-  const driver = (error as { driverError?: { code?: string } } | null)?.driverError;
-  return driver?.code === '23505';
+function codigoPostgres(error: unknown): string | undefined {
+  return (error as { driverError?: { code?: string } } | null)?.driverError
+    ?.code;
 }
+
+/** Texto que PostgreSQL no acepta en UTF-8, como el carácter nulo \u0000 (22021): es un dato inválido, no una falla. */
+const TEXTO_NO_VALIDO = new Set(['22021', '22P05']);
 
 /**
  * Traduce cualquier error a ErrorRespuesta: errores del dominio (404, 409, 422, 403, 401),
@@ -120,8 +123,21 @@ export class FiltroErrores implements ExceptionFilter {
           propio ?? MENSAJE_HTTP[estado] ?? 'No se pudo atender la solicitud',
       };
     }
-    if (esRegistroDuplicado(error)) {
-      return { estado: 409, error: 'RegistroDuplicado', mensaje: 'El registro ya existe' };
+    const codigo = codigoPostgres(error);
+    if (codigo && TEXTO_NO_VALIDO.has(codigo)) {
+      return {
+        estado: 400,
+        error: 'SolicitudInvalida',
+        mensaje: 'Datos de entrada inválidos',
+        detalles: ['Un texto contiene caracteres no permitidos'],
+      };
+    }
+    if (codigo === '23505') {
+      return {
+        estado: 409,
+        error: 'RegistroDuplicado',
+        mensaje: 'El registro ya existe',
+      };
     }
     this.log.error(
       error instanceof Error ? (error.stack ?? error.message) : String(error),

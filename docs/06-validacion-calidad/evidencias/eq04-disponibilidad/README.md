@@ -10,10 +10,10 @@ Las 2 semanas de monitoreo y el reinicio en el servidor necesitan el sistema des
 
 | Medida | Meta | Estado | Evidencia |
 |---|---|---|---|
-| Restauración completa de la base de datos | ≤ 30 min | **Medido (26/11): 2.3 s** con 30 000 expedientes (138 MB); las 17 tablas con las mismas filas y la API funcionando sobre la copia | [restauracion-base-de-datos.txt](restauracion-base-de-datos.txt) |
+| Restauración completa de la base de datos | ≤ 30 min | **Medido (26/11): 2.3 s** con 30 000 expedientes (138 MB); las 17 tablas con las mismas filas y la API funcionando sobre la copia. **En producción (04/12): 11.8 s** con `restaurar.sh` sobre la copia del día (64 KB): 10.3 s para detener la API y el resto para `pg_restore`; `/api/health` respondió `ok` | [restauracion-base-de-datos.txt](restauracion-base-de-datos.txt) · [producción](produccion-04-12-2026.txt) |
 | Pérdida máxima de datos | ≤ 24 h | Configurado: contenedor `respaldo` con `pg_dump` diario a las 03:00 y 14 días de copias ([despliegue](../../../../tecnologia/despliegue/docker-compose.prod.yml)); probado el 30/11 con la base de desarrollo | Al desplegar: lista de `respaldos/` después de 2 días |
-| Reinicio automático | ≤ 2 min | Configurado: `restart: unless-stopped` en los 3 contenedores y `HEALTHCHECK` sobre `/api/health` ([docker-compose.yml](../../../../tecnologia/docker-compose.yml), [Dockerfile](../../../../tecnologia/backend/Dockerfile)). Falta medir el tiempo | Sprint 3: registro de `docker events` al detener el proceso de la API, con la hora de caída y la de `/api/health` de nuevo en 200 |
-| Disponibilidad en horario de atención | ≥ 99 % en 2 semanas | `/api/health` listo: responde el estado de la API y de PostgreSQL (`@nestjs/terminus`) | Sprint 3: reporte de UptimeRobot (chequeo cada 5 minutos, de lunes a viernes de 8:00 a 17:00) |
+| Reinicio automático | ≤ 2 min | Configurado: `restart: unless-stopped` en los 3 contenedores y `HEALTHCHECK` sobre `/api/health` ([docker-compose.yml](../../../../tecnologia/docker-compose.yml), [Dockerfile](../../../../tecnologia/backend/Dockerfile)). **Medido en producción (04/12): 12.4 s** desde `docker compose restart api` hasta que `/api/health` responde por HTTPS (10.3 s son el apagado ordenado de la API) | [produccion-04-12-2026.txt](produccion-04-12-2026.txt) |
+| Disponibilidad en horario de atención | ≥ 99 % en 2 semanas | `/api/health` listo: responde el estado de la API y de PostgreSQL (`@nestjs/terminus`) | UptimeRobot sobre https://licenciasclaseb.com/api/health cada 5 minutos desde el 04/12; el reporte de 2 semanas se captura el 18/12 |
 
 ## Prueba de restauración
 

@@ -8,7 +8,7 @@
 | Fecha de ejecución | 2026-12-04 |
 | Criterios de aceptación | 89 en 16 especificaciones |
 | Criterios con al menos una prueba ejecutada que pasa | **88 de 89** |
-| Pruebas unitarias (Jest) | 306 de 306 pasan |
+| Pruebas unitarias (Jest) | 307 de 307 pasan |
 | Pruebas de la API con PostgreSQL (Jest + Supertest) | 54 de 54 pasan |
 | Pruebas del portal (Playwright) | 22 de 22 pasan |
 
