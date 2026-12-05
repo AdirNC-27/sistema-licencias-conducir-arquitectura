@@ -177,7 +177,7 @@ test.describe.serial('Trámite de licencia II-C de inicio a fin', () => {
     await page.getByRole('button', { name: 'Autorizar emisión' }).click();
     await expect(page.getByText(/Emisión autorizada para EXP-2026-00001/)).toBeVisible();
     await page.getByRole('link', { name: 'Auditoría' }).first().click();
-    await expect(page.getByRole('cell', { name: /evaluacion/ }).first()).toBeVisible();
+    await expect(page.getByRole('cell', { name: /Evaluación n.° / }).first()).toBeVisible();
     await capturar(page, '13-supervisor-auditoria');
 
     const gestor = await browser.newPage();

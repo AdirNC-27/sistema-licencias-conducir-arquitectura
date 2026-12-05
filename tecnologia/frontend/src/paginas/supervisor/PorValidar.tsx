@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { api } from '../../api/cliente';
-import type { Evaluacion } from '../../api/tipos';
+import type { Evaluacion, Expediente } from '../../api/tipos';
+import { useNombres } from '../../componentes/useNombres';
 import { mensajeError, useDatos } from '../../componentes/useDatos';
 import { Pendientes } from '../../componentes/Pendientes';
 import { Aviso, Cargando, Chip, Encabezado, Icono, Indicador, Mosaico, Vacio } from '../../componentes/ui';
@@ -8,6 +9,10 @@ import { Aviso, Cargando, Chip, Encabezado, Icono, Indicador, Mosaico, Vacio } f
 /** RF09 y DA04: al validar, el resultado queda bloqueado y el expediente avanza si aprobó. */
 export function PorValidar() {
   const { datos, cargando, recargar } = useDatos(() => api.get<Evaluacion[]>('/evaluaciones/por-validar'));
+  const ids = [...new Set((datos ?? []).map((d) => d.expedienteId))].join(',');
+  const expedientes = useDatos(() => Promise.all(ids ? ids.split(',').map((id) => api.get<Expediente>(`/expedientes/${id}`)) : []), [ids]);
+  const nombres = useNombres(expedientes.datos);
+  const delExpediente = (id: number) => expedientes.datos?.find((e) => e.id === id);
   const [mensaje, setMensaje] = useState<{ tipo: 'ok' | 'error'; texto: string } | null>(null);
 
   const validar = async (ev: Evaluacion) => {
@@ -34,17 +39,20 @@ export function PorValidar() {
       <Pendientes />
       {mensaje && <Aviso tipo={mensaje.tipo}>{mensaje.texto}</Aviso>}
       {cargando ? <Cargando /> : !datos?.length ? <Vacio titulo="No hay resultados pendientes" texto="Cuando el evaluador registre una nota aparecerá aquí." icono="task_alt" /> : (
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" data-trabajo tabIndex={-1}>
           {datos.map((ev) => {
             const manejo = ev.tipo === 'MANEJO';
+            const exp = delExpediente(ev.expedienteId);
+            const persona = exp ? nombres.get(exp.postulanteId) : undefined;
             const aprobado = !!ev.resultadoActual?.aprobado;
             return (
               <div key={ev.id} className="tarjeta flex flex-col">
                 <div className="flex items-center gap-3">
                   <Mosaico icono={manejo ? 'two_wheeler' : 'quiz'} color={manejo ? 'naranja' : 'violeta'} className="h-11 w-11 text-xl" />
                   <div className="min-w-0 flex-1">
-                    <p className="font-bold text-marca-oscuro">Examen de {manejo ? 'manejo' : 'conocimientos'}</p>
-                    <p className="text-xs text-slate-500">Expediente #{ev.expedienteId} · intento {ev.intentos} de 3</p>
+                    <p className="font-semibold text-slate-900">Examen de {manejo ? 'manejo' : 'conocimientos'}</p>
+                    <p className="truncate text-sm capitalize text-slate-700">{persona?.nombre.toLowerCase() ?? '…'}</p>
+                    <p className="text-xs text-slate-500">{exp?.numero ?? `Expediente ${ev.expedienteId}`} · {exp?.categoria ?? ''} · intento {ev.intentos} de 3</p>
                   </div>
                 </div>
                 <div className={`mt-4 flex items-center justify-between rounded-xl px-4 py-3 ${aprobado ? 'bg-emerald-50' : 'bg-red-50'}`}>

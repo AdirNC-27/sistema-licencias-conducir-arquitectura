@@ -107,7 +107,7 @@ export function Examenes() {
       <Encabezado icono="quiz" titulo="Exámenes por calificar" subtitulo="Postulantes con cita de conocimientos o de manejo" />
       <Pendientes />
       {conocimientos.cargando || manejo.cargando ? <Cargando /> : !deConocimientos.length && !deManejo.length ? <Vacio titulo="No hay postulantes en examen" texto="Cuando un postulante reserve su cita aparecerá aquí." icono="quiz" /> : (
-        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_320px]" data-trabajo tabIndex={-1}>
           <div className="min-w-0 space-y-4">
             <Pestanas<Filtro>
               opciones={[

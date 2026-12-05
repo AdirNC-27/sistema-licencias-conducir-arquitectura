@@ -20,6 +20,12 @@
   .subtitulo { @apply mt-0.5 text-sm text-slate-600; }
 }
 
+/* Al pulsar un pendiente que apunta a la misma pantalla, la lista de trabajo se resalta un momento. */
+[data-trabajo] { scroll-margin-top: 1.5rem; outline: none; border-radius: 0.75rem; }
+.resaltar { animation: resaltar 1.4s ease-out; }
+@keyframes resaltar { 0% { box-shadow: 0 0 0 4px rgba(30, 79, 216, 0.35); } 100% { box-shadow: 0 0 0 4px rgba(30, 79, 216, 0); } }
+@media (prefers-reduced-motion: reduce) { .resaltar { animation: none; } }
+
 /* Lucía, la asistente virtual */
 .lucia-fondo {
   background-color: #f3f6fc;

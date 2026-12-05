@@ -44,7 +44,7 @@ export function Revision() {
 
   return (
     <div className="space-y-6">
-      <Link to="/supervisor/emision" className="inline-flex items-center gap-1 text-sm font-semibold text-marca"><Icono nombre="arrow_back" className="text-lg" />Por emitir</Link>
+      <Link to="/supervisor/emision" className="inline-flex items-center gap-1 text-sm font-medium text-marca hover:underline"><Icono nombre="arrow_back" className="text-lg" />Volver a autorizar emisión</Link>
       <div className="tarjeta flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <Avatar nombre={postulante.datos?.nombre} className="h-14 w-14 text-lg" />
@@ -132,9 +132,15 @@ export function Revision() {
             ) : (
               <>
                 {r.pendientes.length > 0 ? (
-                  <ul className="mb-3 space-y-1 text-sm text-amber-900">{r.pendientes.map((p) => <li key={p}>• {p}</li>)}</ul>
+                  <div className="mb-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900 ring-1 ring-inset ring-amber-200">
+                    <p className="font-medium">Aún no puedes autorizar la emisión:</p>
+                    <ul className="mt-1 space-y-0.5">{r.pendientes.map((p) => <li key={p}>• {p}</li>)}</ul>
+                    <p className="mt-2 text-xs text-amber-800">
+                      {abierta ? 'Devolviste este expediente. Cuando el gestor lo atienda, volverá a estar listo.' : noConforme ? 'Con una verificación no conforme puedes rechazar el trámite.' : 'El gestor debe registrar la verificación en los portales oficiales.'}
+                    </p>
+                  </div>
                 ) : (
-                  <p className="mb-3 text-sm text-emerald-800">Todo conforme: puedes autorizar la emisión.</p>
+                  <p className="mb-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800 ring-1 ring-inset ring-emerald-200">Todo conforme: puedes autorizar la emisión.</p>
                 )}
                 <button className="btn-acento w-full" disabled={!r.listoParaEmitir} onClick={() => actuar(() => api.patch(`/expedientes/${id}/emision`), `Emisión autorizada para ${e.numero}. Se notificó al postulante.`)}>
                   <Icono nombre="verified" className="text-lg" />Autorizar emisión

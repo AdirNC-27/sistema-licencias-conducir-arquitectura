@@ -1,3 +1,4 @@
+import type React from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api/cliente';
 import type { Pendiente } from '../api/tipos';
@@ -31,6 +32,19 @@ function partes(p: Pendiente) {
 export function Pendientes({ titulo = 'Tus pendientes', vacio, lista = false }: { titulo?: string; vacio?: string; lista?: boolean }) {
   const { datos } = useDatos(() => api.get<Pendiente[]>('/asistente/pendientes'));
   if (!datos) return null;
+  /** Si el pendiente apunta a la pantalla actual, se baja a la lista de trabajo en lugar de no hacer nada. */
+  const alElegir = (ruta: string) => (ev: React.MouseEvent) => {
+    const { pathname, search } = window.location;
+    if (ruta !== pathname + search && ruta !== pathname) return;
+    ev.preventDefault();
+    const destino = document.querySelector<HTMLElement>('[data-trabajo]');
+    if (!destino) return;
+    destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    destino.focus({ preventScroll: true });
+    destino.classList.remove('resaltar');
+    void destino.offsetWidth; // reinicia la animación si se pulsa dos veces
+    destino.classList.add('resaltar');
+  };
   if (datos.length === 0) {
     return vacio ? <p className="flex items-center gap-2 text-sm text-emerald-700"><Icono nombre="check_circle" className="text-lg" />{vacio}</p> : null;
   }
@@ -41,7 +55,7 @@ export function Pendientes({ titulo = 'Tus pendientes', vacio, lista = false }: 
         <ul className="space-y-2">
           {datos.map((p) => (
             <li key={p.codigo}>
-              <Link to={p.ruta} className={`flex h-full items-start gap-2.5 rounded-lg px-3 py-2.5 text-sm transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca ${p.urgente ? 'bg-amber-50 text-amber-900 ring-1 ring-inset ring-amber-200' : 'bg-slate-50 text-slate-700'}`}>
+              <Link to={p.ruta} onClick={alElegir(p.ruta)} className={`flex h-full items-start gap-2.5 rounded-lg px-3 py-2.5 text-sm transition hover:brightness-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca ${p.urgente ? 'bg-amber-50 text-amber-900 ring-1 ring-inset ring-amber-200' : 'bg-slate-50 text-slate-700'}`}>
                 <Icono nombre={p.urgente ? 'alerta' : 'chevron_right'} className={`mt-0.5 shrink-0 text-base ${p.urgente ? 'text-amber-600' : 'text-marca'}`} />
                 <span>{p.texto}</span>
               </Link>
@@ -60,7 +74,7 @@ export function Pendientes({ titulo = 'Tus pendientes', vacio, lista = false }: 
           const [icono, color] = estilo(p.codigo);
           return (
             <li key={p.codigo}>
-              <Link to={p.ruta} title={p.texto}
+              <Link to={p.ruta} onClick={alElegir(p.ruta)} title={p.texto}
                 className={`group relative flex h-full items-center gap-3 rounded-xl border bg-white p-3.5 transition hover:border-marca/40 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca ${p.urgente ? 'border-amber-300' : 'border-slate-200/80'}`}>
                 <Mosaico icono={icono} color={color} className="h-10 w-10 text-lg" />
                 <div className="min-w-0 flex-1">

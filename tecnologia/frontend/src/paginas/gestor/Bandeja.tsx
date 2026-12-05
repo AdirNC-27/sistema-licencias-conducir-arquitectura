@@ -49,7 +49,7 @@ export function Bandeja() {
           </ul>
         </div>
       )}
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3" data-trabajo tabIndex={-1}>
         <Pestanas
           opciones={[{ clave: '', corto: 'Todas' }, ...ETAPAS].map((e) => ({ clave: e.clave as string, nombre: e.corto, cantidad: conteos.datos?.[e.clave] }))}
           valor={etapa}

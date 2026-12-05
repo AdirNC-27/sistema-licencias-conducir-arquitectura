@@ -110,7 +110,7 @@ function ComoSonLosExamenes({ etapa }: { etapa?: string }) {
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         {examenes.map((e, i) => (
-          <div key={e.titulo} className="rounded-xl bg-white p-4 opacity-90 ring-1 ring-slate-200">
+          <div key={e.titulo} className="rounded-xl bg-white p-4 ring-1 ring-slate-200">
             <p className="flex items-center gap-2 font-bold text-marca-oscuro">
               <span className="grid h-6 w-6 place-items-center rounded-full bg-marca text-xs text-white">{i + 1}</span>
               <Icono nombre={e.icono} className="text-lg text-marca" />{e.titulo}
