@@ -1,5 +1,5 @@
 /**
- * Datos de demostración: 20 postulantes ficticios, cada uno en una etapa distinta del trámite,
+ * Datos de demostración: 25 postulantes ficticios repartidos en todas las etapas del trámite,
  * para que el gestor, el evaluador, el supervisor y el administrador tengan trabajo a la vista.
  *
  * - Las cuentas de postulante se insertan por SQL (como la migración de datos iniciales), porque
@@ -69,6 +69,11 @@ const PERSONAS: Persona[] = [
   { dni: '73129604', nombres: 'Nancy', apellidos: 'Velarde Curo', celular: '986503217', categoria: 'II-C', paso: 'EMISION_OBSERVADA', dias: 18 },
   { dni: '75281047', nombres: 'César Augusto', apellidos: 'Lozano Mitma', celular: '945176382', categoria: 'II-B', paso: 'EMITIDA_SIN_LICENCIA', dias: 20 },
   { dni: '70985236', nombres: 'Marleny', apellidos: 'Cisneros Auccasi', celular: '972814560', categoria: 'II-C', paso: 'EMITIDA_CON_LICENCIA', dias: 22, preguntas: ['¿Cuándo recojo mi licencia?'] },
+  { dni: '71450286', nombres: 'Juan Pablo', apellidos: 'Gamboa Huayhua', celular: '963410857', categoria: 'II-B', paso: 'SIN_DOCUMENTOS', dias: 0 },
+  { dni: '73862051', nombres: 'Elizabeth', apellidos: 'Mendieta Sosa', celular: '948152306', categoria: 'II-B', paso: 'DOCUMENTOS_POR_REVISAR', dias: 2, preguntas: ['¿En cuánto tiempo revisan mis documentos?'] },
+  { dni: '70598317', nombres: 'Teodoro', apellidos: 'Quicaño Llamocca', celular: '957238140', categoria: 'II-C', paso: 'PAGO_POR_VERIFICAR', dias: 4 },
+  { dni: '74215960', nombres: 'Deysi', apellidos: 'Palomino Ccente', celular: '982604713', categoria: 'II-B', paso: 'CITA_CONOCIMIENTOS', dias: 7 },
+  { dni: '72987104', nombres: 'Raúl', apellidos: 'Tenorio Gálvez', celular: '939471625', categoria: 'II-C', paso: 'CONOCIMIENTOS_POR_VALIDAR', dias: 9 },
 ];
 
 /** Orden en que avanza el trámite; cada persona se detiene en su paso. */
